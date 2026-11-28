@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Add a Home resume option and preserve the previous problem, format, answers and feedback on this device; verify all formats.
+
 - [x] Fix the failed build's optional session field and server-only feedback import; verify tests and the preview.
 
 - [x] Reframe brand, navigation and Home around general problem-solving; place Debate last.

@@ -12,6 +12,7 @@ import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
 import { meta } from "@/components/app/GameShell";
 import { getProblemLabLlmFeedback, type ProblemLabLlmFeedback } from "@/lib/placeholders";
+import { emptyOpenPractice, readPracticeSession, savePracticeSession, type Challenge, type PracticeMode } from "@/lib/practice-session";
 
 export const Route = createFileRoute("/practice")({
   head: () => meta("Problem lab", "Practise defining problems, finding causes and choosing sensible next steps."),
@@ -23,15 +24,12 @@ export const Route = createFileRoute("/practice")({
   component: ProblemLab,
 });
 
-type Mode = "guided" | "critique" | "socratic";
+type Mode = PracticeMode;
 const modes: { id: Mode; label: string; hint: string }[] = [
   { id: "guided", label: "Guided steps", hint: "Pick the best option at each step" },
   { id: "critique", label: "Open critique", hint: "Write your approach, get a deep review" },
   { id: "socratic", label: "Socratic drill", hint: "Write, get reviewed, then adapt to a twist" },
 ];
-
-type ChallengeStep = { stage: string; prompt: string; options: string[]; answer: number; explanation: string; technique: string };
-type Challenge = { id: string; title: string; scenario: string; steps: ChallengeStep[] };
 
 const starterChallenges: Challenge[] = [
   {
@@ -68,7 +66,10 @@ const starterChallenges: Challenge[] = [
 
 function ProblemLab() {
   const search = Route.useSearch();
-  const mode: Mode = search.mode ?? "guided";
+  const [savedMode, setSavedMode] = useState<Mode>("guided");
+  const mode: Mode = search.mode ?? savedMode;
+  const [ready, setReady] = useState(false);
+  const [open, setOpen] = useState(() => ({ critique: emptyOpenPractice(), socratic: emptyOpenPractice() }));
   const navigate = Route.useNavigate();
   const [challenges, setChallenges] = useState<Challenge[]>(starterChallenges);
   const [generating, setGenerating] = useState(false);
@@ -80,16 +81,32 @@ function ProblemLab() {
   const [complete, setComplete] = useState(false);
   const [feedback, setFeedback] = useState<ProblemLabLlmFeedback | null>(null);
   const [loadingFeedback, setLoadingFeedback] = useState(false);
-  const challenge = challenges[challengeIndex]!;
-  const step = challenge.steps[stepIndex]!;
+  const challenge = challenges[challengeIndex];
+  const step = challenge?.steps[stepIndex];
+
+  useEffect(() => {
+    const saved = readPracticeSession();
+    if (saved) {
+      setChallenges(saved.challenges); setChallengeIndex(saved.challengeIndex);
+      setStepIndex(saved.stepIndex); setPicked(saved.picked); setCorrect(saved.correct);
+      setComplete(saved.complete); setFeedback(saved.feedback); setOpen(saved.open); setSavedMode(saved.mode);
+    }
+    setReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!ready || generating || search.fresh) return;
+    savePracticeSession({ version: 1, challenges, challengeIndex, mode, stepIndex, picked, correct, complete, feedback, open });
+  }, [ready, generating, search.fresh, challenges, challengeIndex, mode, stepIndex, picked, correct, complete, feedback, open]);
 
   function choose(index: number) {
-    if (picked !== null) return;
+    if (picked !== null || !step) return;
     setPicked(index);
     if (index === step.answer) setCorrect((n) => n + 1);
   }
 
   async function next() {
+    if (!challenge || !step) return;
     if (stepIndex === challenge.steps.length - 1) {
       setComplete(true);
       setLoadingFeedback(true);
@@ -108,6 +125,7 @@ function ProblemLab() {
       const created: Challenge = { id: `ai-${challenges.length}`, ...result.challenge };
       setChallenges((list) => [...list, created]);
       setChallengeIndex(challenges.length);
+      setOpen({ critique: emptyOpenPractice(), socratic: emptyOpenPractice() });
       setStepIndex(0); setPicked(null); setCorrect(0); setComplete(false); setFeedback(null); setLoadingFeedback(false);
     } catch {
       toast.error("Couldn't create a new challenge right now.");
@@ -116,17 +134,23 @@ function ProblemLab() {
 
   const freshStarted = useRef(false);
   useEffect(() => {
-    if (!search.fresh || freshStarted.current) return;
+    if (!search.fresh) { freshStarted.current = false; return; }
+    if (!ready || freshStarted.current) return;
     freshStarted.current = true;
     void navigate({ to: ".", search: (prev) => (prev.mode ? { mode: prev.mode } : {}), replace: true });
     void newChallenge();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [search.fresh]);
+  }, [search.fresh, ready]);
 
   function reset(nextChallenge = false) {
-    if (nextChallenge) setChallengeIndex((n) => (n + 1) % challenges.length);
+    if (nextChallenge) {
+      setChallengeIndex((n) => (n + 1) % challenges.length);
+      setOpen({ critique: emptyOpenPractice(), socratic: emptyOpenPractice() });
+    }
     setStepIndex(0); setPicked(null); setCorrect(0); setComplete(false); setFeedback(null); setLoadingFeedback(false);
   }
+
+  if (!ready || !challenge || !step) return <p role="status" className="text-muted-foreground">Loading your problem…</p>;
 
   return (
     <div className="mx-auto max-w-4xl">
@@ -150,7 +174,7 @@ function ProblemLab() {
         <p className="mt-2 text-lg leading-relaxed">{challenge.scenario}</p>
       </CardContent></Card>
       {mode !== "guided" ? (
-        <OpenPractice key={`${mode}-${challenge.id}`} scenario={challenge.scenario} socratic={mode === "socratic"} onNext={() => reset(true)} />
+        <OpenPractice key={`${mode}-${challenge.id}`} scenario={challenge.scenario} socratic={mode === "socratic"} onNext={() => reset(true)} state={open[mode]} onChange={(state) => setOpen((current) => ({ ...current, [mode]: state }))} />
       ) : complete ? (
         <Card><CardContent className="p-8 text-center">
           <Target className="mx-auto mb-4 h-9 w-9 text-primary" />
