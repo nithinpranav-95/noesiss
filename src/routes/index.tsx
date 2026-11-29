@@ -40,7 +40,14 @@ function Home() {
         <p className="mt-4 max-w-xl text-muted-foreground">{todaysSession.detail}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild size="lg"><Link to="/practice" search={{ fresh: true }}>Throw me a problem <ArrowRight className="h-4 w-4" /></Link></Button>
-          {previous && <Button asChild size="lg" variant="outline"><Link to="/practice" search={{ mode: previous.mode }}><Play className="h-4 w-4" />Continue previous problem</Link></Button>}
+          {previous ? (
+            <Button asChild size="lg" variant="outline"><Link to="/practice" search={{ mode: previous.mode }}><Play className="h-4 w-4" />Continue previous problem</Link></Button>
+          ) : (
+            <div className="space-y-1">
+              <Button size="lg" variant="outline" disabled><Play className="h-4 w-4" />Continue previous problem</Button>
+              <p className="text-xs text-muted-foreground">No saved problem on this device yet.</p>
+            </div>
+          )}
           <Button asChild size="lg" variant="outline"><Link to="/plan">See this week's plan</Link></Button>
         </div>
         <div aria-hidden className="pointer-events-none absolute -right-6 -bottom-10 font-display text-[11rem] leading-none text-primary/10">?</div>
