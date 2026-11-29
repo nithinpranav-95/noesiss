@@ -37,3 +37,4 @@ use the editor.
 - AI calls go through `generateJson` in `src/lib/llm.server.ts`: Lovable AI gateway, then OpenAI via `OPENAI_API_KEY`, then a local fallback/null. Why: one provider-failover chain for every AI feature.
 - Problem Lab offers three formats via `?mode=` (guided | critique | socratic) while the user compares them; open formats live in `src/components/app/OpenPractice.tsx`. Why: user is A/B-testing formats before keeping one.
 - Persist the latest Problem Lab snapshot through the validated browser-only `practice-session` helper after hydration; keep open responses controlled by the route. Why: resuming restores the generated scenario, selected format, answers and feedback without another AI request.
+- The user's external Supabase project is reached only through `src/integrations/external/client.ts`; Lovable Cloud remains the primary backend. Why: keep both connections without touching managed Cloud files.
