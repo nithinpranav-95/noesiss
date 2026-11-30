@@ -5,6 +5,7 @@ const inputSchema = z.object({
   correct: z.number().int().min(0),
   total: z.number().int().positive(),
   techniques: z.array(z.string()).min(1),
+  gradedAnswers: z.array(z.object({ stage: z.string().max(100), technique: z.string().max(200).nullable(), answer: z.string().max(6000), sound: z.boolean(), score: z.number().min(0).max(5) })).max(20).optional(),
 });
 
 export const getProblemLabLlmFeedbackServer = createServerFn({ method: "POST" })
@@ -49,10 +50,13 @@ const libraryStep = z.object({ stage: z.string(), prompt: z.string(), technique:
 async function readLibrary() {
   const { getExternalSupabase } = await import("@/integrations/external/client");
   const { problemMeta } = await import("./pathways");
+  const { rigorousSteps, authoredChoicesSchema } = await import("./rigorous-content");
+  const { default: content } = await import("./content/rigorous-options.json");
+  const authored = authoredChoicesSchema.parse(content);
   const { data: rows, error } = await getExternalSupabase().from("problem_scenarios").select("id,title,scenario,steps,category,difficulty,recommended_framework_id");
   if (error || !rows) { console.error("problem library read failed", error?.message); return null; }
   return (rows as { id: string; title: string; scenario: string; steps: unknown; category: string | null; difficulty: string | null; recommended_framework_id: string | null }[])
-    .flatMap((r) => { const s = z.array(libraryStep).length(3).safeParse(r.steps); return s.success ? [{ id: r.id, title: r.title, scenario: r.scenario, steps: s.data, meta: problemMeta(r) }] : []; });
+    .flatMap((r) => { const s = z.array(libraryStep).length(3).safeParse(r.steps); return s.success ? [{ id: r.id, title: r.title, scenario: r.scenario, steps: rigorousSteps(r.id, s.data, authored[r.id]), meta: problemMeta(r) }] : []; });
 }
 
 const pathwayInput = z.enum(["consulting", "systems", "daily_drill"]).optional();

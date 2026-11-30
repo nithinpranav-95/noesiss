@@ -1,0 +1,1902 @@
+{
+  "pickup-counter": [
+    {
+      "options": [
+        "Where between receiving an order and handing it over does the longest waiting time accumulate?",
+        "How can the lunch operation improve overall throughput using the staff and equipment already available?",
+        "How much additional kitchen staffing would bring lunchtime preparation capacity into line with customer demand?"
+      ],
+      "feedback": [
+        "Locating the longest wait identifies the constraint despite substantial spare grill capacity.",
+        "Overall throughput matters, but this framing does not isolate where orders actually wait.",
+        "Additional kitchen staffing targets preparation even though the grill already has spare capacity."
+      ]
+    },
+    {
+      "options": [
+        "Orders accumulate at bagging because one person must bag, check, and hand over every completed order.",
+        "Lunch demand creates uneven workloads across stations, so comparing staffing patterns could reveal opportunities to rebalance work.",
+        "Kitchen preparation cannot absorb lunchtime demand consistently, causing delays that continue through subsequent order handling steps."
+      ],
+      "feedback": [
+        "One person performing three handover tasks explains why completed orders accumulate downstream.",
+        "Workload comparisons could help, but stop short of identifying the single-person handover constraint.",
+        "The preparation explanation conflicts with the grill operating at only sixty percent capacity."
+      ]
+    },
+    {
+      "options": [
+        "Add a second bagger during peak periods for one week and measure changes in handover times.",
+        "Track preparation and handover times for a month before choosing which operational improvement to pilot.",
+        "Hire two kitchen staff for lunch shifts and measure whether increased preparation capacity reduces delays."
+      ],
+      "feedback": [
+        "A short bagging trial directly tests the suspected constraint with limited commitment.",
+        "More timing data helps, but delays a reversible test of the suspected bottleneck.",
+        "Hiring cooks adds capacity upstream rather than relieving the overloaded order handover step."
+      ]
+    }
+  ],
+  "subscription-renewal": [
+    {
+      "options": [
+        "Why do customers stop using the product months before renewal, and what prevents sustained adoption?",
+        "Which customer segments account for the renewal decline, and how do their commercial needs differ?",
+        "How should renewal pricing change to make the product more competitive against discounted alternatives?"
+      ],
+      "feedback": [
+        "Usage declines precede cancellations, making disengagement the earlier problem worth investigating first.",
+        "Segmentation can locate losses, but does not directly explain why customers stop using.",
+        "Pricing targets the renewal negotiation even though customer disengagement begins months earlier."
+      ]
+    },
+    {
+      "options": [
+        "Compare usage during the first ninety days for customers who later churned versus those who renewed.",
+        "Interview sales representatives about renewal objections and compare the themes across different customer account sizes.",
+        "Compare competitor discounts with renewal losses to identify where matching market prices could recover accounts."
+      ],
+      "feedback": [
+        "Early usage comparisons test whether unsuccessful adoption distinguishes customers who eventually leave.",
+        "Sales interviews reveal stated objections, but may miss disengagement that predates renewal discussions.",
+        "Competitor pricing comparisons do not establish why customers stopped logging in months earlier."
+      ]
+    },
+    {
+      "options": [
+        "Pilot guided onboarding for new accounts and track their product activity over the first ninety days.",
+        "Introduce additional renewal checkins for existing accounts and monitor whether more frequent contact improves retention.",
+        "Offer a renewal discount to inactive accounts and measure how many accept another annual contract."
+      ],
+      "feedback": [
+        "Guided onboarding targets early adoption and produces measurable activity signals before annual renewal.",
+        "Renewal checkins may help relationships, but intervene after the earlier disengagement pattern develops.",
+        "Discounts can secure contracts while leaving the underlying lack of product usage unresolved."
+      ]
+    }
+  ],
+  "deploy-rollbacks": [
+    {
+      "options": [
+        "What weaknesses in the release process allow broken changes to reach users across different deployment days?",
+        "How can release scheduling and team availability reduce the customer disruption caused by production outages?",
+        "Which deployment day provides the strongest staffing coverage and lowest exposure to customer service interruptions?"
+      ],
+      "feedback": [
+        "Outages moving to Monday indicate release weaknesses rather than a uniquely dangerous weekday.",
+        "Better coverage can reduce disruption, but does not explain why broken releases escape.",
+        "Choosing another day repeats the scheduling intervention that already displaced rather than solved outages."
+      ]
+    },
+    {
+      "options": [
+        "Review each outage to identify failures in testing, migrations, or the use of staged rollouts.",
+        "Compare incident duration and recovery effort across releases to identify where response procedures need improvement.",
+        "Compare deployment times with customer traffic patterns to identify scheduling conditions associated with production outages."
+      ],
+      "feedback": [
+        "Tracing failed safeguards reveals how defective changes reached production across different release days.",
+        "Recovery comparisons improve incident handling, but focus after defects have already reached users.",
+        "Traffic correlations emphasize deployment conditions rather than the process failures admitting broken changes."
+      ]
+    },
+    {
+      "options": [
+        "Automate database migrations and initially release changes to five percent of traffic before expanding exposure.",
+        "Strengthen release checklists and require another engineer to review deployment plans before each production release.",
+        "Consolidate changes into monthly releases so the team can dedicate more preparation time to deployment."
+      ],
+      "feedback": [
+        "Automation reduces migration errors while limited exposure contains failures before a full rollout.",
+        "Additional reviews help, but retain manual execution and expose all users during deployment.",
+        "Monthly batches change frequency while preserving release weaknesses and potentially increasing change complexity."
+      ]
+    }
+  ],
+  "ghosting-candidates": [
+    {
+      "options": [
+        "At which hiring stage do strong candidates withdraw, and what specifically drives their decision to leave?",
+        "How does the overall candidate experience compare with the expectations of people applying for these roles?",
+        "How far below market are proposed salaries, and which increases would make these roles competitive?"
+      ],
+      "feedback": [
+        "Pinpointing withdrawal timing and reasons tests explanations before committing to compensation changes.",
+        "Candidate experience matters, but a broad comparison may obscure the concentrated prefinal withdrawal point.",
+        "Salary benchmarking centers the recruiter's theory rather than investigating why candidates leave before offers."
+      ]
+    },
+    {
+      "options": [
+        "Map interview stages and elapsed time, then ask withdrawn candidates directly about their reasons for leaving.",
+        "Survey recent hires about their interview experience and identify improvements they would recommend to recruiters.",
+        "Benchmark compensation against competing employers and compare salary ranges with the seniority of withdrawing candidates."
+      ],
+      "feedback": [
+        "Process timing and withdrawal interviews jointly test whether delays or repetition explain departures.",
+        "Recent hires provide useful feedback, but exclude candidates whose withdrawal needs explaining most.",
+        "Compensation comparisons establish competitiveness, but cannot distinguish salary concerns from hiring process friction."
+      ]
+    },
+    {
+      "options": [
+        "Trial a three-stage hiring process completed within ten days across the next five open roles.",
+        "Add recruiter checkins before final interviews and track whether stronger candidate communication reduces withdrawal rates.",
+        "Increase advertised salary ranges across open roles and track whether more candidates complete final interviews."
+      ],
+      "feedback": [
+        "A limited faster-process trial tests withdrawal reduction before changing hiring practices more broadly.",
+        "Checkins improve communication, but leave potentially excessive interview stages and elapsed time intact.",
+        "Higher salaries commit resources to the recruiter's explanation before establishing why candidates withdraw."
+      ]
+    }
+  ],
+  "cafe-weekend": [
+    {
+      "options": [
+        "Did weekend revenue fall because fewer customers visited, or because each customer spent less per visit?",
+        "How have weekend customers' preferences changed, and which parts of the café experience need improvement?",
+        "Which menu prices should fall to restore weekend demand while keeping the café competitive locally?"
+      ],
+      "feedback": [
+        "Separating customer counts from spending identifies which revenue component explains the weekend decline.",
+        "Preference research may help later, but does not first locate the missing revenue.",
+        "Price reductions presuppose a pricing problem before distinguishing lower traffic from smaller purchases."
+      ]
+    },
+    {
+      "options": [
+        "Compare weekend footfall, average order values, and local events before and after the sales decline.",
+        "Review weekend product sales and customer feedback to identify menu items that may need attention.",
+        "Compare café prices with nearby competitors to identify products where lower prices could attract customers."
+      ],
+      "feedback": [
+        "These comparisons test both revenue components and contextual changes specific to affected weekends.",
+        "Product feedback can suggest improvements, but cannot fully explain changes in total weekend footfall.",
+        "Competitor prices test one possible explanation while leaving traffic and spending changes unseparated."
+      ]
+    },
+    {
+      "options": [
+        "Test one weekend offer and measure its effect on footfall, average order value, and profit.",
+        "Survey weekend customers about possible offers and use their preferences to develop a broader promotional plan.",
+        "Introduce a permanent fifteen percent menu discount and evaluate its effect on total weekend sales."
+      ],
+      "feedback": [
+        "A limited offer reveals whether extra visits and spending actually improve weekend profit.",
+        "Offer preferences provide direction, but stated interest does not establish actual purchasing or profitability.",
+        "Permanent discounts risk sacrificing margin before showing that weekend demand responds profitably."
+      ]
+    }
+  ],
+  "support-load": [
+    {
+      "options": [
+        "What changed in the redesign that could be generating additional support requests from app users?",
+        "How can support improve response times and customer satisfaction while managing the higher ticket volume?",
+        "What outsourcing arrangement would provide enough additional support capacity to handle the increased ticket volume?"
+      ],
+      "feedback": [
+        "Investigating redesign-related demand may eliminate tickets instead of permanently expanding support capacity.",
+        "Response improvements address service performance, but leave the source of additional tickets unexplained.",
+        "Outsourcing treats ticket volume as fixed despite its emergence after a specific redesign."
+      ]
+    },
+    {
+      "options": [
+        "Break tickets down by issue category, user segment, and the screen associated with each request.",
+        "Group tickets by resolution time and escalation level to identify opportunities for improving support efficiency.",
+        "Group tickets by agent workload and shift coverage to identify where additional staffing would help."
+      ],
+      "feedback": [
+        "Issue, segment, and screen splits can isolate a broken redesigned flow driving requests.",
+        "Resolution complexity helps support operations, but does not pinpoint which redesigned experience creates demand.",
+        "Agent workloads describe who handles tickets rather than what generated the additional requests."
+      ]
+    },
+    {
+      "options": [
+        "Fix the largest source of additional tickets and monitor support volume over the following two weeks.",
+        "Improve help articles for frequently reported issues and measure whether customers use them before contacting support.",
+        "Contract an outsourced support team to absorb the higher volume and protect existing service targets."
+      ],
+      "feedback": [
+        "Removing the leading ticket driver directly tests whether redesign-related demand can be reduced.",
+        "Help articles may deflect contacts, but can leave the underlying broken user flow unchanged.",
+        "Outsourcing expands handling capacity while preserving the product problem that generates avoidable tickets."
+      ]
+    }
+  ],
+  "cloud-bill": [
+    {
+      "options": [
+        "Which cloud cost components grew faster than customer usage, and what explains the difference this month?",
+        "How can the infrastructure team improve overall cloud efficiency while preserving service reliability and performance?",
+        "Which cloud provider offers pricing better aligned with the company's current customer base and growth?"
+      ],
+      "feedback": [
+        "The mismatch between billing and customer growth calls for identifying disproportionate cost increases.",
+        "General efficiency is useful, but does not focus investigation on the sudden spending divergence.",
+        "Provider comparison presumes pricing is responsible before identifying what actually drove the increase."
+      ]
+    },
+    {
+      "options": [
+        "Separate compute, storage, and data transfer costs, then break each category down by individual service.",
+        "Compare total infrastructure spending with customer growth and revenue to assess changes in overall efficiency.",
+        "Compare current provider rates with competing offers to estimate savings available through a platform migration."
+      ],
+      "feedback": [
+        "Cost categories followed by services localize the specific component responsible for disproportionate growth.",
+        "Aggregate ratios confirm deteriorating efficiency, but do not identify the service creating excess costs.",
+        "Provider rates may reveal savings, but do not explain the sudden within-provider billing jump."
+      ]
+    },
+    {
+      "options": [
+        "Address the largest cost outlier first and configure budget alerts to detect similar increases early.",
+        "Run a broader infrastructure efficiency review and prioritize improvements by estimated savings and implementation effort.",
+        "Begin migrating to a lower-priced cloud provider and negotiate discounts based on expected future usage."
+      ],
+      "feedback": [
+        "Fixing the largest outlier targets excess spending while alerts shorten detection of future spikes.",
+        "A broad review can find savings, but delays addressing the unusually large current increase.",
+        "Migration adds disruption before establishing whether provider pricing caused the unexplained cost growth."
+      ]
+    }
+  ],
+  "team-velocity": [
+    {
+      "options": [
+        "Where does planned sprint work lose time between commitment and completion despite the team's regular overtime?",
+        "How can the team improve planning accuracy and distribute its workload more sustainably across developers?",
+        "How many additional junior developers would provide enough capacity to meet the team's sprint commitments?"
+      ],
+      "feedback": [
+        "Tracing lost time distinguishes waiting and scope disruption from a genuine execution capacity shortage.",
+        "Planning and workload matter, but this framing does not isolate where sprint time disappears.",
+        "Hiring presupposes insufficient execution capacity despite possible blocking, rework, or changing sprint scope."
+      ]
+    },
+    {
+      "options": [
+        "Separate delays into blocked or waiting time, execution time, and work added during the sprint.",
+        "Compare estimated effort with completed work across recent sprints to identify recurring planning accuracy problems.",
+        "Compare individual task completion rates to identify where additional developers could increase overall delivery capacity."
+      ],
+      "feedback": [
+        "The breakdown distinguishes actual development effort from queues and disruptive changes to committed work.",
+        "Estimate comparisons reveal forecasting errors, but may conceal waiting and work added after commitment.",
+        "Individual throughput can misattribute system delays to developer capacity and encourage premature hiring."
+      ]
+    },
+    {
+      "options": [
+        "Freeze scope during each of the next two sprints and measure the effect on goal completion.",
+        "Reduce planned commitments for two sprints and assess whether lower workloads improve delivery reliability sustainably.",
+        "Hire additional junior developers and assign smaller tasks to increase the team's available execution capacity."
+      ],
+      "feedback": [
+        "A short scope freeze tests whether changing commitments drive missed goals despite overtime.",
+        "Lower commitments may improve completion rates, but do not test whether scope changes cause misses.",
+        "More developers add coordination demands and cannot directly remove blocking or mid-sprint scope disruption."
+      ]
+    }
+  ],
+  "packaging-trap": [
+    {
+      "options": [
+        "How can packaging protect products against shock and moisture at the lowest practical total cost?",
+        "How can the brand improve packaging economics while preserving the quality of the customer experience?",
+        "How can custom rigid boxes be sourced more cheaply while maintaining their existing protective specifications?"
+      ],
+      "feedback": [
+        "Functional protection requirements allow cheaper packaging designs instead of preserving an expensive box format.",
+        "Customer experience matters, but broad quality considerations can obscure the essential protective functions.",
+        "Cheaper sourcing preserves rigid boxes as necessary before testing other ways to prevent damage."
+      ]
+    },
+    {
+      "options": [
+        "Does preventing product damage actually require rigid boxes, or could other protective packaging perform comparably?",
+        "Would customers value the current packaging enough to support a price increase that recovers its cost?",
+        "Would ordering custom rigid boxes in larger quantities reduce unit costs enough to restore margins?"
+      ],
+      "feedback": [
+        "Challenging rigid-box necessity opens alternatives that could preserve protection at substantially lower cost.",
+        "Willingness to pay matters commercially, but does not test whether rigid packaging is necessary.",
+        "Volume discounts optimize the existing format while leaving its necessity and protective alternatives untested."
+      ]
+    },
+    {
+      "options": [
+        "Ship two hundred orders in standard boxes with inserts and printed tape, then compare damage rates.",
+        "Negotiate a smaller packaging specification with the current supplier and compare estimated savings against customer preferences.",
+        "Commit to a larger annual rigid-box order to secure lower unit pricing and protect packaging consistency."
+      ],
+      "feedback": [
+        "The shipment trial tests cheaper protection directly using actual damage rather than packaging preferences.",
+        "Supplier changes may reduce costs, but preference comparisons cannot establish equivalent protection during shipping.",
+        "An annual commitment increases exposure to rigid packaging before validating whether it is needed."
+      ]
+    }
+  ],
+  "sales-demo": [
+    {
+      "options": [
+        "How can the demo demonstrate that the product solves the buyer's most valuable business problem?",
+        "How can the sales team increase prospect engagement and maintain attention throughout the product demonstration?",
+        "How can the forty-slide deck communicate product breadth more compellingly and retain prospects until completion?"
+      ],
+      "feedback": [
+        "A demo should establish buyer value rather than maximize attention to the existing presentation.",
+        "Engagement supports selling, but attention alone does not demonstrate relevance to the buyer's problem.",
+        "Improving the deck preserves presentation breadth even when prospects need focused proof of value."
+      ]
+    },
+    {
+      "options": [
+        "Learn each prospect's most important workflow before the demo so the demonstration addresses their priorities.",
+        "Analyze where prospects disengage during current demos and identify sections that could be shortened or clarified.",
+        "Ask prospects which presentation formats they prefer and use their feedback to refresh the slide deck."
+      ],
+      "feedback": [
+        "Knowing the priority workflow lets the demo prove relevance to that specific buyer.",
+        "Dropoff analysis improves pacing, but cannot establish which business outcome matters most to prospects.",
+        "Format preferences optimize presentation style rather than whether the demonstrated product solves a valuable problem."
+      ]
+    },
+    {
+      "options": [
+        "Run ten demos focused on one buyer workflow, keep each under twenty minutes, and compare conversion.",
+        "Shorten the existing deck and add audience questions, then track attendance through the full demonstration.",
+        "Redesign all forty slides with stronger visuals and animation, then measure how long prospects remain engaged."
+      ],
+      "feedback": [
+        "Focused short demos test buyer relevance using conversion rather than mere presentation completion.",
+        "Shortening helps attention, but completion rates remain an indirect proxy for actual buying value.",
+        "Visual redesign targets entertainment while preserving the long, potentially irrelevant presentation causing disengagement."
+      ]
+    }
+  ],
+  "conference-booth": [
+    {
+      "options": [
+        "How can the agency secure trusted meetings with buyers who have authority to sign contracts?",
+        "Which marketing activities generate qualified opportunities, and how should the agency compare their commercial contribution?",
+        "How can conference booths attract more visitors and strengthen the agency's visibility among industry peers?"
+      ],
+      "feedback": [
+        "Buyer access and trust connect event spending to commercial outcomes rather than industry convention.",
+        "Channel comparison is useful, but less specifically defines the buyer interactions the agency needs.",
+        "Visitor numbers and peer visibility can rise while the agency still closes no deals."
+      ]
+    },
+    {
+      "options": [
+        "Do conference booths reliably produce meetings with buyers who can authorize the agency's services?",
+        "Does the agency follow up conference conversations effectively enough to convert promising contacts into opportunities?",
+        "Would a more prominent booth location attract enough additional visitors to improve the agency's commercial results?"
+      ],
+      "feedback": [
+        "The weakest link is whether booth spending creates access to actual decision makers.",
+        "Followup could matter, but first requires evidence that booths reach buyers worth pursuing.",
+        "Prominence tests visitor volume while retaining the unsupported link between booth traffic and buyers."
+      ]
+    },
+    {
+      "options": [
+        "Host one small dinner for ten target buyers and track the sales pipeline it generates.",
+        "Review past conference contacts and improve followup before deciding how much event spending to retain.",
+        "Reserve a larger booth at the strongest conference and track visitor numbers and contact acquisition."
+      ],
+      "feedback": [
+        "A small targeted dinner tests trusted buyer access through measurable pipeline rather than booth attendance.",
+        "Better followup may recover opportunities, but does not test an alternative route to buyer relationships.",
+        "A larger booth scales the channel that generated no deals and rewards contact-volume proxies."
+      ]
+    }
+  ],
+  "monolith-micro": [
+    {
+      "options": [
+        "Which architecture will let a team of three engineers deliver changes quickly and operate reliably?",
+        "Which architecture best balances future growth, technical flexibility, and the team's current software development needs?",
+        "How should the application be divided into services to match architectures used by major technology companies?"
+      ],
+      "feedback": [
+        "Architecture should fit three engineers' delivery and reliability needs rather than another company's scale.",
+        "Future flexibility matters, but broad ambitions can dilute the immediate constraint of team size.",
+        "Copying large-company structures substitutes architectural prestige for the startup's actual coordination and delivery requirements."
+      ]
+    },
+    {
+      "options": [
+        "Each additional service introduces coordination and deployment overhead that a three-engineer team must continually manage.",
+        "A service split requires clear module boundaries, making an assessment of existing code dependencies useful.",
+        "Keeping the application together limits opportunities to adopt specialized frameworks independently across different product capabilities."
+      ],
+      "feedback": [
+        "Twelve services multiply operating and coordination burdens across a team of only three engineers.",
+        "Dependency analysis supports design, but does not capture the continuing overhead of separately operated services.",
+        "Framework flexibility emphasizes a potential benefit while missing the question's neglected operating cost."
+      ]
+    },
+    {
+      "options": [
+        "Keep a modular monolith and extract an individual service only when a clear bottleneck justifies it.",
+        "Prototype a service boundary in a limited area and assess the development experience before selecting an architecture.",
+        "Split the application into twelve services now so each capability can evolve independently as demand grows."
+      ],
+      "feedback": [
+        "Modularity preserves delivery simplicity while allowing targeted extraction when a real constraint emerges.",
+        "A prototype adds learning, but creates architecture work before a service-level bottleneck is established.",
+        "Immediate decomposition commits a tiny team to distributed overhead for speculative future benefits."
+      ]
+    }
+  ],
+  "office-location": [
+    {
+      "options": [
+        "Agree weighted criteria for cost, commute, hiring reach, and collaboration before comparing the location options.",
+        "Clarify the company's workplace goals and collect employee preferences before discussing specific office arrangements further.",
+        "Set a maximum property budget first, then compare locations that provide the strongest employee appeal."
+      ],
+      "feedback": [
+        "Explicit weights make the tradeoffs between suburban, central, and remote arrangements consistently comparable.",
+        "Goals and preferences help, but do not specify how conflicting criteria will be balanced.",
+        "Budget and appeal exclude hiring reach and collaboration from the initial decision structure."
+      ]
+    },
+    {
+      "options": [
+        "Score every location option against each agreed criterion, then combine the scores using the agreed weights.",
+        "Visit the physical spaces and survey remote workers to build a fuller picture of employee preferences.",
+        "Compare headline rent and available floor space to identify which option offers the strongest financial value."
+      ],
+      "feedback": [
+        "Consistent scoring applies the same agreed priorities to all three fundamentally different workplace options.",
+        "Visits and surveys supply inputs, but do not themselves create a fair comparative decision.",
+        "Rent and floor space favor property metrics over commute, hiring reach, and collaboration tradeoffs."
+      ]
+    },
+    {
+      "options": [
+        "Choose the highest-scoring option and favor short or flexible commitments that preserve room to adapt.",
+        "Discuss the leading options with employees and seek broad agreement before negotiating a workplace arrangement.",
+        "Secure a long lease on the most attractive affordable space to lock in favorable property terms."
+      ],
+      "feedback": [
+        "The top weighted option meets priorities while flexible terms limit exposure to changing needs.",
+        "Consultation supports adoption, but consensus does not replace the agreed comparison or preserve flexibility.",
+        "Long terms optimize property pricing while increasing commitment before workplace needs are proven stable."
+      ]
+    }
+  ],
+  "logistics-partner": [
+    {
+      "options": [
+        "Compare total costs including returns and refunds, delivery speed, reliability, and software integration with existing operations.",
+        "Compare quoted prices and service coverage, then gather operational feedback from the teams managing fulfillment.",
+        "Prioritize the lowest delivery quote so savings can fund improvements to the store's wider customer experience."
+      ],
+      "feedback": [
+        "Total economics and service quality capture hidden consequences omitted from headline shipping quotes.",
+        "Quotes and coverage matter, but do not explicitly include return costs or delivery reliability.",
+        "The cheapest quote can produce higher overall costs through errors, refunds, and integration problems."
+      ]
+    },
+    {
+      "options": [
+        "Obtain reference data on each partner's delivery errors and late shipments to strengthen the comparison.",
+        "Ask each partner to demonstrate its systems and explain how account management handles service problems.",
+        "Compare advertised delivery promises and published service coverage to estimate which partner will perform most consistently."
+      ],
+      "feedback": [
+        "Reference performance data tests actual reliability instead of relying on each partner's sales claims.",
+        "Demonstrations show capabilities, but do not establish how consistently deliveries succeed in practice.",
+        "Advertised promises describe intended service rather than observed errors and late-delivery performance."
+      ]
+    },
+    {
+      "options": [
+        "Trial the highest-scoring logistics partner in one region for a month before expanding the relationship.",
+        "Negotiate detailed service commitments with the leading partner and establish regular reviews before starting deliveries.",
+        "Move all shipments to the lowest-priced partner to maximize purchasing leverage and simplify logistics management."
+      ],
+      "feedback": [
+        "A regional trial validates the leading partner's real performance before exposing all shipments.",
+        "Service commitments clarify expectations, but cannot substitute for observing execution on actual customer deliveries.",
+        "Moving everything prioritizes quoted savings and scales exposure before reliability and integration are validated."
+      ]
+    }
+  ],
+  "tech-stack": [
+    {
+      "options": [
+        "Agree comparison criteria covering migration risk, hiring, maintainability, and delivery speed before choosing a technical approach.",
+        "Document current technical frustrations and future requirements so engineers can discuss the tradeoffs more concretely.",
+        "Compare framework popularity and developer enthusiasm to identify the platform most likely to attract future talent."
+      ],
+      "feedback": [
+        "Shared criteria turn competing technical preferences into explicit tradeoffs relevant to the internal tool.",
+        "Requirements clarify needs, but do not establish how migration risks and benefits will be weighed.",
+        "Popularity and enthusiasm privilege ecosystem appeal over migration safety, maintainability, and actual delivery speed."
+      ]
+    },
+    {
+      "options": [
+        "Rewrite one small module as a technical spike and use the results to inform criterion scores.",
+        "Review documentation and interview engineers experienced with both approaches to clarify implementation and maintenance tradeoffs.",
+        "Compare community activity and package availability to estimate which framework offers the strongest development ecosystem."
+      ],
+      "feedback": [
+        "A small rewrite produces tool-specific evidence about effort, risk, and maintainability for scoring.",
+        "External experience helps, but may not reflect this tool's codebase or migration challenges.",
+        "Ecosystem measures cannot establish the practical cost and risk of rewriting this particular tool."
+      ]
+    },
+    {
+      "options": [
+        "If the weighted comparison favors migration, replace the system incrementally rather than committing to a complete rewrite.",
+        "Continue patching the existing tool while collecting more detailed estimates for migration and future maintenance.",
+        "Rewrite the entire tool in the newer framework to eliminate the overhead of supporting two approaches."
+      ],
+      "feedback": [
+        "Conditional incremental migration follows the evidence while limiting disruption and preserving opportunities to adjust.",
+        "Further estimates may help, but can postpone action after the comparison already supports migration.",
+        "A complete rewrite concentrates delivery risk to avoid temporary coexistence before benefits are demonstrated."
+      ]
+    }
+  ],
+  "roadmap-priority": [
+    {
+      "options": [
+        "How can stakeholders agree on a shared method for comparing competing features before selecting priorities?",
+        "How can the team clarify each stakeholder's goals and identify opportunities to combine related feature requests?",
+        "How can next quarter's capacity be divided fairly so every stakeholder receives a meaningful feature commitment?"
+      ],
+      "feedback": [
+        "The deadlock requires shared comparison rules rather than five competing claims of urgency.",
+        "Clarifying goals may reveal overlap, but leaves distinct features without a common ranking method.",
+        "Equal representation allocates capacity politically rather than according to customer impact and delivery effort."
+      ]
+    },
+    {
+      "options": [
+        "Score each proposed feature consistently on reach, impact, confidence, and effort to support a comparable ranking.",
+        "Estimate delivery effort for every feature and discuss dependencies to identify a feasible sequence of work.",
+        "Rank requests by stakeholder seniority and organizational visibility to ensure the roadmap supports executive alignment."
+      ],
+      "feedback": [
+        "Reach, impact, confidence, and effort compare expected value while accounting for uncertainty and cost.",
+        "Effort and dependencies establish feasibility, but omit how much value each feature could deliver.",
+        "Seniority and visibility substitute internal influence for comparative feature value and implementation effort."
+      ]
+    },
+    {
+      "options": [
+        "Build the highest-scoring feature and revisit the comparative scores next quarter as new information becomes available.",
+        "Schedule discovery work across the leading features and reconvene stakeholders once estimates become more detailed.",
+        "Allocate equal development capacity to all five requests so each stakeholder sees progress during the quarter."
+      ],
+      "feedback": [
+        "Acting on the ranking breaks deadlock while periodic rescoring keeps priorities responsive to evidence.",
+        "Discovery can reduce uncertainty, but spreads effort and postpones selecting the current strongest option.",
+        "Equal allocation preserves stakeholder symmetry rather than concentrating scarce capacity on the highest-value feature."
+      ]
+    }
+  ],
+  "app-launch": [
+    {
+      "options": [
+        "What could make a new user delete the app within the first sixty seconds of trying it?",
+        "What could prevent the launch campaign from attracting enough users to evaluate the app's initial reception?",
+        "What could make the launch feel less exciting than competing retail apps promoted by major influencers?"
+      ],
+      "feedback": [
+        "Immediate deletion focuses inversion on product failures that promotional activity cannot compensate for.",
+        "Acquisition failures matter, but this question misses what happens once customers actually open the app.",
+        "Launch excitement reinforces the promotional focus instead of anticipating immediate product experience failures."
+      ]
+    },
+    {
+      "options": [
+        "Check forced signup, slow startup, crashes, and broken checkout as reasons users might abandon immediately.",
+        "Check product discovery, navigation clarity, and help content to identify broader usability improvements before launch.",
+        "Check campaign links, promotional messaging, and influencer scheduling to prevent gaps in launch audience coverage."
+      ],
+      "feedback": [
+        "These failures can block immediate value or purchasing during a new user's first interaction.",
+        "Broader usability matters, but is less targeted at acute failures causing immediate abandonment.",
+        "Campaign readiness protects acquisition while leaving startup, access, and checkout failures untested."
+      ]
+    },
+    {
+      "options": [
+        "Run a beta with fifty customers and fix the main causes of abandonment before launching.",
+        "Conduct an internal usability review and improve the most visible screens before beginning the launch campaign.",
+        "Increase influencer promotion and introductory incentives to generate enough downloads for a strong first impression."
+      ],
+      "feedback": [
+        "Real customer testing exposes actual abandonment points before promotion sends larger audiences into them.",
+        "Internal reviews help, but employees may miss barriers encountered by genuine first-time customers.",
+        "More downloads amplify exposure to unresolved product failures rather than preventing immediate user loss."
+      ]
+    }
+  ],
+  "onboarding-flow": [
+    {
+      "options": [
+        "What could make a new hire want to quit within the first two weeks here?",
+        "What could prevent new hires from reaching expected productivity during their first ninety days here?",
+        "What could make competing employers appear more attractive to new hires during their initial employment period?"
+      ],
+      "feedback": [
+        "Early quitting inversion identifies preventable onboarding failures before they damage ninety-day retention.",
+        "Productivity barriers overlap with onboarding, but do not directly identify experiences driving early resignation.",
+        "Competitor attractiveness shifts attention toward external offers rather than preventable failures in joining the company."
+      ]
+    },
+    {
+      "options": [
+        "Check whether missing laptops, unclear goals, or absent mentors could undermine the first weeks of employment.",
+        "Check whether training materials and team introductions provide enough context for new hires to become productive.",
+        "Check whether compensation and promotion messaging could leave new hires uncertain about their longer-term earning potential."
+      ],
+      "feedback": [
+        "Equipment, clear expectations, and support are immediate foundations whose absence can sour joining.",
+        "Training content is useful, but narrower than ensuring basic readiness, direction, and personal support.",
+        "Longer-term compensation messaging targets career attractiveness rather than the immediate onboarding failures being anticipated."
+      ]
+    },
+    {
+      "options": [
+        "Create a checklist that removes each identified onboarding failure and schedule a checkin after thirty days.",
+        "Build a comprehensive training program and survey new hires after they complete their first ninety days.",
+        "Offer an additional retention payment at ninety days to strengthen new hires' incentives to remain employed."
+      ],
+      "feedback": [
+        "A failure-focused checklist prevents avoidable problems while the thirty-day checkin enables timely correction.",
+        "Training helps development, but waiting ninety days can miss problems causing departures much earlier.",
+        "A retention payment changes incentives while leaving missing equipment, unclear goals, and weak support unresolved."
+      ]
+    }
+  ],
+  "cash-runway": [
+    {
+      "options": [
+        "Which commitments could exhaust our cash if revenue fell twenty percent before the business reached breakeven?",
+        "Which operating activities could improve profitability most quickly if revenue remains flat over the coming quarters?",
+        "Which financing delays could prevent us from funding the current business plan through the next year?"
+      ],
+      "feedback": [
+        "Downside inversion exposes commitments that become dangerous before the business can reach breakeven.",
+        "Profitability improvements help, but a flat-revenue frame does not stress-test cash under further decline.",
+        "Financing delays focus on obtaining funds rather than commitments that make the business fragile."
+      ]
+    },
+    {
+      "options": [
+        "Review recurring fixed costs, contractual commitments, and payment timing to understand cash exposure under weaker revenue.",
+        "Review departmental budgets and recent spending trends to identify areas where operating efficiency could improve.",
+        "Review sales forecasts and prospect pipelines to estimate how much additional revenue could support existing commitments."
+      ],
+      "feedback": [
+        "Fixed obligations and payment dates determine how quickly cash leaves under a revenue downturn.",
+        "Budget trends can reveal savings, but may miss cancellation restrictions and cash payment timing.",
+        "Pipeline estimates emphasize possible inflows instead of testing unavoidable obligations under weaker revenue."
+      ]
+    },
+    {
+      "options": [
+        "Pause or renegotiate nonessential retainers and update the cash runway model monthly as conditions change.",
+        "Reduce discretionary spending across departments and review the next quarterly forecast before making further changes.",
+        "Increase sales investment to accelerate revenue growth and cover the company's current recurring cost commitments."
+      ],
+      "feedback": [
+        "Reducing recurring commitments preserves cash while monthly modeling keeps the remaining runway visible.",
+        "Discretionary cuts help, but quarterly reviews react more slowly and may leave retainers untouched.",
+        "Additional sales spending consumes cash now in exchange for uncertain future revenue before breakeven."
+      ]
+    }
+  ],
+  "cross-team-meetings": [
+    {
+      "options": [
+        "How could we design this meeting to guarantee wasted time and prevent useful decisions from emerging?",
+        "How could we make cross-team communication less repetitive while preserving awareness of current projects and dependencies?",
+        "How could we increase attendance and participation so every team feels represented in the weekly discussion?"
+      ],
+      "feedback": [
+        "Inverting usefulness exposes meeting design choices that consume time while preventing actual decisions.",
+        "Reducing repetition helps communication, but does not necessarily reveal why the meeting produces no decisions.",
+        "Increasing representation can intensify the existing eighteen-person meeting's duration and lack of decision focus."
+      ]
+    },
+    {
+      "options": [
+        "Look for missing agendas, unclear decision ownership, and status reporting that displaces discussion of actual decisions.",
+        "Look for duplicated updates and uneven participation that may make the meeting less useful for attendees.",
+        "Look for insufficient meeting time and incomplete representation that may prevent every team from contributing fully."
+      ],
+      "feedback": [
+        "Agendas, ownership, and decision focus directly explain why attendance produces discussion but no resolution.",
+        "Participation problems affect usefulness, but fixing them does not establish ownership or decision requirements.",
+        "More time and representation treat insufficient discussion as the issue despite existing overruns and size."
+      ]
+    },
+    {
+      "options": [
+        "Trial written updates, decision-only agendas, named item owners, and eight attendees maximum for four weeks.",
+        "Shorten verbal updates and circulate meeting notes with action items to improve followthrough across all teams.",
+        "Extend the meeting and rotate presenters so all eighteen participants have time to explain their priorities."
+      ],
+      "feedback": [
+        "The trial removes status reporting, clarifies accountability, and reduces coordination overhead around specific decisions.",
+        "Shorter updates and notes help efficiency, but leave attendance size and decision ownership insufficiently addressed.",
+        "Longer presentations expand the status-sharing format already consuming time while producing no decisions."
+      ]
+    }
+  ],
+  "discount-growth": [
+    {
+      "options": [
+        "Does a thirty percent discount increase long-term customer value rather than merely generating more initial signups?",
+        "Does a thirty percent discount attract enough additional customers to improve near-term sales and acquisition efficiency?",
+        "Does a thirty percent discount make the offer more compelling than competing products for prospective customers?"
+      ],
+      "feedback": [
+        "The long-term growth claim requires valuable retained customers, not just a temporary acquisition spike.",
+        "Near-term economics matter, but do not establish whether discounted customers remain valuable over time.",
+        "Competitive appeal measures purchase attractiveness rather than the lasting customer value the claim implies."
+      ]
+    },
+    {
+      "options": [
+        "Compare retention and lifetime value across previous discounted customer cohorts to evaluate their longer-term commercial contribution.",
+        "Compare signup rates and acquisition costs during previous promotions to understand the discount's immediate marketing impact.",
+        "Survey prospective customers about purchase intent at discounted prices to estimate demand for the proposed offer."
+      ],
+      "feedback": [
+        "Cohort retention and value test whether discounted acquisition translates into durable customer economics.",
+        "Acquisition metrics reveal immediate efficiency but cannot establish whether those customers stay or generate value.",
+        "Stated purchase intent predicts interest at best, not actual retention or long-term commercial contribution."
+      ]
+    },
+    {
+      "options": [
+        "Run a limited discount cohort and compare its ninety-day retention and customer value with a comparable group.",
+        "Launch a short promotion and track acquisition costs and initial spending before deciding whether to repeat it.",
+        "Introduce the discount across acquisition channels and optimize campaign spending around the resulting increase in signups."
+      ],
+      "feedback": [
+        "A limited comparison tests retained value while containing exposure to potentially unprofitable discounted acquisition.",
+        "Initial spending and acquisition costs help, but stop before measuring whether customers remain valuable.",
+        "Broad rollout scales the discount while signup optimization rewards the proxy rather than durable growth."
+      ]
+    }
+  ],
+  "remote-productivity": [
+    {
+      "options": [
+        "Does remote work reduce measurable team output and quality compared with the relevant office-based working arrangements?",
+        "Does remote work affect employees' collaboration experience and their ability to coordinate effectively across different teams?",
+        "Does remote work reduce managers' visibility into how consistently employees remain available during working hours?"
+      ],
+      "feedback": [
+        "Output and quality translate the slacking claim into results that working arrangements should support.",
+        "Collaboration experience matters, but perceived coordination difficulty does not directly establish reduced productive output.",
+        "Managerial visibility measures observability rather than whether employees actually deliver less or lower-quality work."
+      ]
+    },
+    {
+      "options": [
+        "Compare output, quality, and customer metrics across remote and office days for the teams being assessed.",
+        "Survey teams about collaboration difficulties and compare manager assessments of productivity under different working arrangements.",
+        "Compare attendance, online availability, and meeting participation across remote and office days to assess work intensity."
+      ],
+      "feedback": [
+        "Delivered work and customer outcomes examine productivity more directly than presence or managerial impressions.",
+        "Surveys add context, but perceptions remain weaker evidence than measured output and quality.",
+        "Availability and attendance are activity proxies that can improve while actual team productivity declines."
+      ]
+    },
+    {
+      "options": [
+        "Agree measurable output goals at team level and review performance data after a quarter of working.",
+        "Trial coordinated office days for selected teams and survey whether employees report better collaboration and focus.",
+        "Require full-time office attendance and track presence consistently to establish a stronger baseline for productivity management."
+      ],
+      "feedback": [
+        "Team goals establish outcome accountability and allow time to assess actual performance patterns.",
+        "Coordinated days may help collaboration, but surveys do not directly test the original productivity claim.",
+        "Mandatory presence acts on the executive's explanation while measuring attendance rather than delivered results."
+      ]
+    }
+  ],
+  "bounce-redesign": [
+    {
+      "options": [
+        "The proposed rebrand implies that the website's visual identity is causing visitors to leave the landing page.",
+        "The proposed rebrand implies that the landing page is not communicating the offer clearly enough to visitors.",
+        "The proposed rebrand implies that attracting more visually engaged visitors will improve the website's commercial performance."
+      ],
+      "feedback": [
+        "A visual redesign treats appearance as the cause of the observed bounce rate.",
+        "Messaging clarity is another possible cause, but is not the specific causal claim behind rebranding.",
+        "Audience attraction concerns who arrives rather than why current landing-page visitors immediately leave."
+      ]
+    },
+    {
+      "options": [
+        "Compare bounce rates by device and loading speed, then examine heatmaps for signs of visitor friction.",
+        "Interview recent visitors about messaging clarity and review how prominently the page communicates its main offer.",
+        "Collect aesthetic preferences from target customers and compare the current brand with visually successful competitors."
+      ],
+      "feedback": [
+        "Device, speed, and interaction patterns test alternative explanations before attributing departures to brand appearance.",
+        "Messaging research can uncover confusion, but leaves device performance and loading friction insufficiently tested.",
+        "Aesthetic preferences reinforce the appearance theory rather than checking whether technical friction explains bouncing."
+      ]
+    },
+    {
+      "options": [
+        "Improve mobile loading speed first, then measure bounce rates again before deciding whether broader changes are justified.",
+        "Test clearer headlines and calls to action on the landing page and compare subsequent visitor engagement.",
+        "Refresh the visual identity across the website and evaluate whether the new presentation reduces visitor departures."
+      ],
+      "feedback": [
+        "A targeted speed intervention tests a concrete abandonment cause before committing to a full rebrand.",
+        "Messaging tests are reversible, but do not address the specified mobile loading opportunity first.",
+        "A full visual refresh commits broad effort before establishing that appearance causes the bounce rate."
+      ]
+    }
+  ],
+  "competitor-panic": [
+    {
+      "options": [
+        "The proposed feature copying rests on the claim that this competitor accounts for most lost deals.",
+        "The proposed feature copying rests on the claim that recent losses reveal a meaningful competitive weakness.",
+        "The proposed feature copying rests on the claim that broader feature coverage would improve the product's market positioning."
+      ],
+      "feedback": [
+        "The proposed response generalizes two losses into a claim about the dominant loss pattern.",
+        "Some weakness may exist, but that narrower claim does not justify broad competitive reprioritization.",
+        "General positioning benefits do not capture the implied claim that this competitor explains most losses."
+      ]
+    },
+    {
+      "options": [
+        "Review win and loss reasons across all forty recent opportunities to test how widespread the competitor's impact is.",
+        "Interview the two lost prospects in depth to understand which capabilities most influenced their purchase decisions.",
+        "Compare the competitor's feature list with the current product to identify the most visible capability gaps."
+      ],
+      "feedback": [
+        "The full opportunity set tests whether two salient losses represent the broader commercial pattern.",
+        "Lost-prospect interviews add detail, but remain restricted to the same potentially unrepresentative two deals.",
+        "Feature gaps establish differences between products rather than why the broader set of opportunities was lost."
+      ]
+    },
+    {
+      "options": [
+        "Use the complete opportunity data to identify the leading loss reason and prioritize action against that cause.",
+        "Develop focused recovery plans for the two lost accounts and use their feedback to shape improvements.",
+        "Accelerate the competitor's most prominent features to close visible product gaps before the next sales cycle."
+      ],
+      "feedback": [
+        "Prioritizing the largest verified loss driver aligns product or commercial action with representative evidence.",
+        "Account recovery may help those deals, but can overweight two losses relative to broader findings.",
+        "Prominent features may not explain losses and could divert effort from the actual leading cause."
+      ]
+    }
+  ],
+  "case-airline": [
+    {
+      "options": [
+        "Structure profit as passenger volume times yield, minus fuel, airport fees, crew, maintenance, and other costs.",
+        "Compare route profitability and customer segments to identify where the airline's commercial performance has weakened.",
+        "Separate passenger service expenses into essential and discretionary categories to prioritize immediate opportunities for cost reduction."
+      ],
+      "feedback": [
+        "The profit equation separates revenue yield from major costs while recognizing stable passenger volumes.",
+        "Route comparisons can localize weakness, but lack a complete decomposition of revenue and cost drivers.",
+        "Starting with service expenses narrows the case toward the CEO's preferred lever before sizing causes."
+      ]
+    },
+    {
+      "options": [
+        "Examine yield per seat and major cost lines, especially fuel and airport fees, while passenger volumes remain flat.",
+        "Compare profitability across routes and departure times to identify where further investigation should be concentrated.",
+        "Review onboard food and service spending per passenger to identify savings achievable with limited operational disruption."
+      ],
+      "feedback": [
+        "Flat volumes shift initial attention toward revenue per seat and the largest cost movements.",
+        "Route analysis provides useful segmentation, but does not first distinguish falling yield from rising major costs.",
+        "Food spending may be controllable, but its contribution to the margin decline has not been established."
+      ]
+    },
+    {
+      "options": [
+        "Address the largest verified profit driver, such as route pricing or fuel exposure, before pursuing smaller savings.",
+        "Launch a broad cost review across departments and set savings targets while the commercial analysis continues.",
+        "Remove inflight food across the network immediately to establish a visible cost reduction and protect margins."
+      ],
+      "feedback": [
+        "Sizing the main driver ensures the recommendation tackles enough value to reverse the margin decline.",
+        "Broad targets can generate savings, but may spread effort away from the biggest verified cause.",
+        "Visible food cuts may deliver small savings while leaving yield or major cost deterioration unresolved."
+      ]
+    }
+  ],
+  "case-department-store": [
+    {
+      "options": [
+        "Break flagship revenue into footfall, conversion, and basket size, segmented by merchandise category and customer type.",
+        "Compare flagship and suburban sales by department to identify which parts of the assortment are underperforming.",
+        "Separate store and online revenue to assess how rapidly customers are shifting purchases into digital channels."
+      ],
+      "feedback": [
+        "The decomposition separates visitor losses from purchasing changes and enables targeted customer and category analysis.",
+        "Department comparisons locate sales weakness, but cannot distinguish fewer visitors from lower conversion or baskets.",
+        "Channel analysis follows the board's explanation before accounting for the flagship's divergence from suburban growth."
+      ]
+    },
+    {
+      "options": [
+        "Test whether tourist footfall declined at the flagship, helping explain its divergence from suburban store performance.",
+        "Test whether conversion rates declined across flagship departments, indicating problems with service, availability, or product relevance.",
+        "Test whether online shopping displaced physical purchases across the chain, reflecting a broader change in customer behavior."
+      ],
+      "feedback": [
+        "Tourist traffic is a targeted hypothesis for weakness concentrated at the flagship rather than suburbs.",
+        "Conversion is a valid branch, but less directly distinguishes flagship-specific visitor exposure from suburban performance.",
+        "A chainwide online shift fits poorly with suburban stores growing while the flagship declines."
+      ]
+    },
+    {
+      "options": [
+        "Lead with the main driver and supporting evidence, then present two targeted actions and their principal risks.",
+        "Present the analysis by revenue component, then discuss possible initiatives and invite the board to prioritize them.",
+        "Recommend a comprehensive digital expansion first, then use flagship performance data to illustrate the wider market opportunity."
+      ],
+      "feedback": [
+        "An answer-first recommendation connects the diagnosed cause to focused actions while making implementation risks explicit.",
+        "Analytical sequencing supplies detail, but leaves the board to infer the conclusion and choose actions.",
+        "Digital expansion predetermines the solution instead of anchoring the recommendation in the verified flagship driver."
+      ]
+    }
+  ],
+  "case-bank-branches": [
+    {
+      "options": [
+        "Which branches generate value through advice and sales rather than primarily handling routine customer transactions?",
+        "How has mobile adoption changed branch demand, and where could the network operate more efficiently?",
+        "How many branches can close next quarter to align physical operating costs with rapid mobile growth?"
+      ],
+      "feedback": [
+        "Advice and originated sales distinguish valuable branches from locations vulnerable to routine transaction migration.",
+        "Demand and efficiency matter, but aggregate usage can miss branches creating substantial advisory or sales value.",
+        "A closure target treats mobile transaction growth as sufficient evidence that particular branches lack value."
+      ]
+    },
+    {
+      "options": [
+        "Segment branches by transaction mix, originated revenue, and overlap with nearby locations to distinguish their economic roles.",
+        "Segment branches by operating cost and visitor volume to identify locations that merit closer commercial review.",
+        "Segment branches by local mobile adoption and customer age to identify locations most ready for digital migration."
+      ],
+      "feedback": [
+        "These dimensions reveal service role, commercial contribution, and substitutability before identifying closure or conversion candidates.",
+        "Costs and visits help screening, but can undervalue low-traffic branches producing high-value advice and sales.",
+        "Digital readiness does not establish whether a branch's advisory revenue or geographic coverage remains valuable."
+      ]
+    },
+    {
+      "options": [
+        "Close or convert low-value branches in stages and track customer losses before expanding the program.",
+        "Pilot shorter opening hours across selected branches and assess operating savings alongside changes in customer satisfaction.",
+        "Close the proposed hundred and fifty branches next quarter and redirect savings into mobile service improvements."
+      ],
+      "feedback": [
+        "Staged changes target low-value locations while customer-loss monitoring tests whether expected savings remain worthwhile.",
+        "Shorter hours are reversible, but may preserve structurally low-value locations rather than address network configuration.",
+        "Rapid mass closure locks in customer exposure before branch-level value and migration consequences are tested."
+      ]
+    }
+  ],
+  "case-ev-charging": [
+    {
+      "options": [
+        "Assess market attractiveness, company capabilities, site economics, and entry modes before committing to highway charging investment.",
+        "Assess vehicle adoption trends and corridor demand to determine where a charging network could attract customers.",
+        "Assess how quickly the company can deploy charging equipment across its existing North American property footprint."
+      ],
+      "feedback": [
+        "The four-part structure tests demand, competitive fit, financial viability, and the appropriate route into charging.",
+        "Demand analysis is necessary, but does not establish capabilities, investment returns, or the best entry mode.",
+        "Deployment speed emphasizes footprint expansion before determining which sites offer viable charging economics."
+      ]
+    },
+    {
+      "options": [
+        "Focus on charger utilization and grid connection timing at each site because both shape investment returns.",
+        "Focus on equipment costs and maintenance requirements to estimate the ongoing expense of operating the charging network.",
+        "Focus on total highway traffic and charging speed to estimate the network's potential visibility and customer appeal."
+      ],
+      "feedback": [
+        "Utilization drives revenue while grid delays postpone earning against committed site and equipment investment.",
+        "Equipment and maintenance costs matter, but cannot compensate for weak usage or delayed electrical connection.",
+        "Traffic and speed indicate appeal, but do not establish actual charging demand or connection readiness."
+      ]
+    },
+    {
+      "options": [
+        "Begin on busy corridors through partnerships involving the company's fuel stations and rest stops before expanding further.",
+        "Acquire a small charging operator to gain operating experience before selecting a broader geographic expansion strategy.",
+        "Deploy across the widest possible station footprint immediately to establish brand visibility ahead of competing networks."
+      ],
+      "feedback": [
+        "Busy-corridor partnerships use existing locations while limiting initial exposure to uncertain site-level charging economics.",
+        "An acquisition offers experience, but adds commitment before testing the company's strongest corridor-based location advantages.",
+        "Maximum footprint prioritizes visibility while scaling the risk of underutilized or grid-constrained charging sites."
+      ]
+    }
+  ],
+  "case-telehealth-eu": [
+    {
+      "options": [
+        "Can the clinic's US model operate successfully within each country's healthcare payment arrangements and regulatory requirements?",
+        "Which country offers the strongest patient demand and competitive position for the clinic's virtual care services?",
+        "How quickly can the clinic replicate its successful US acquisition channels across Germany and France?"
+      ],
+      "feedback": [
+        "Local payment and regulatory systems determine whether the US operating model can function at all.",
+        "Demand and competition matter, but attractiveness alone does not establish legal or reimbursable service delivery.",
+        "Replicating acquisition channels presumes the underlying care and payment model transfers across national systems."
+      ]
+    },
+    {
+      "options": [
+        "Check insurer reimbursement, patient data requirements, and physician licensing separately for each proposed destination market.",
+        "Compare patient preferences and competing virtual care offers to understand how services should be positioned locally.",
+        "Compare digital marketing costs and English-language usage to estimate how efficiently the existing service could acquire patients."
+      ],
+      "feedback": [
+        "Reimbursement, data compliance, and licensing are foundational feasibility conditions that differ between the target countries.",
+        "Positioning research improves market fit, but cannot resolve whether clinicians may practice or insurers will pay.",
+        "Acquisition efficiency targets customer access before establishing compliant, financially viable delivery of medical services."
+      ]
+    },
+    {
+      "options": [
+        "Pilot with local partners in the market where reimbursement is clearer before expanding the operating model.",
+        "Conduct patient research in both countries and develop localized service propositions before choosing the launch sequence.",
+        "Launch simultaneously in Germany and France using the US operating playbook to maximize early market presence."
+      ],
+      "feedback": [
+        "Clearer reimbursement and local partners reduce critical transfer risks within a limited initial launch.",
+        "Patient research informs demand, but delays testing the payment and operational conditions central to feasibility.",
+        "Simultaneous replication multiplies exposure to country-specific rules and payment differences before validating either market."
+      ]
+    }
+  ],
+  "case-oat-milk": [
+    {
+      "options": [
+        "Should the company build an oat-milk brand internally, acquire an existing brand, or partner with a co-packer?",
+        "Which consumer segments and retail channels offer the strongest opportunity for a differentiated oat-milk product?",
+        "How should the company adapt its existing beverage marketing to introduce an internally developed oat-milk brand?"
+      ],
+      "feedback": [
+        "Build, buy, and partner frame the entry decision around meaningfully different capabilities and commitments.",
+        "Segment and channel choices matter, but do not compare the alternative routes into the market.",
+        "Adapting marketing selects internal development before comparing acquisition or partnership as potentially better entry routes."
+      ]
+    },
+    {
+      "options": [
+        "Compare options on speed to shelf, costs, brand credibility, and fit with the company's distribution network.",
+        "Compare consumer taste preferences and packaging expectations to identify product characteristics that support a successful launch.",
+        "Compare production unit costs and available factory capacity to determine which option offers the strongest manufacturing efficiency."
+      ],
+      "feedback": [
+        "These criteria distinguish entry routes on timing, economics, consumer trust, and existing commercial advantages.",
+        "Product preferences inform the offer, but do not adequately rank building, buying, or partnering.",
+        "Manufacturing efficiency narrows the comparison and can overlook credibility and speed needed to win target consumers."
+      ]
+    },
+    {
+      "options": [
+        "Acquire an established brand if credibility and speed rank highest, then use the company's existing distribution network.",
+        "Pilot an internally developed product in selected stores to learn about consumer preferences before choosing an entry mode.",
+        "Build dedicated manufacturing capacity immediately to maximize production control and capture the full long-term operating margin."
+      ],
+      "feedback": [
+        "Conditional acquisition secures credibility and speed while exploiting distribution capabilities the company already possesses.",
+        "A pilot generates consumer learning, but starts building internally before the entry-mode comparison is resolved.",
+        "Dedicated capacity creates irreversible commitment while prioritizing control over potentially more important speed and credibility."
+      ]
+    }
+  ],
+  "case-saas-diligence": [
+    {
+      "options": [
+        "Is the software company's growth durable enough to justify paying three hundred million dollars at fourteen times revenue?",
+        "What operational improvements could the investor make to increase the software company's growth after the acquisition?",
+        "How does the purchase multiple compare with recent software deals offering similar headline revenue growth rates?"
+      ],
+      "feedback": [
+        "A premium revenue multiple requires confidence that growth quality and persistence support the purchase price.",
+        "Improvement opportunities affect upside, but do not establish whether existing growth justifies the acquisition valuation.",
+        "Comparable multiples show market pricing rather than whether this company's revenue deserves that price."
+      ]
+    },
+    {
+      "options": [
+        "Examine net revenue retention, cohort churn, and customer concentration to assess the durability and concentration of revenue.",
+        "Examine product development plans and sales productivity to estimate opportunities for improving growth after the acquisition.",
+        "Examine total market size and recent valuation multiples to assess how much investors currently favor the sector."
+      ],
+      "feedback": [
+        "Retention, cohort losses, and concentration expose whether reported growth rests on durable customer relationships.",
+        "Plans and sales efficiency indicate upside, but provide weaker evidence about persistence of current revenue.",
+        "Sector size and valuation sentiment can remain attractive even when this company's customer economics deteriorate."
+      ]
+    },
+    {
+      "options": [
+        "Proceed, renegotiate the price, or walk away according to the investment's assessed risk-adjusted value.",
+        "Request additional management forecasts and develop an operational improvement plan before finalizing the acquisition recommendation.",
+        "Proceed at the proposed valuation if comparable transactions support the multiple and the addressable market remains large."
+      ],
+      "feedback": [
+        "The recommendation must link price to durable cash-generating potential and the specific risks uncovered.",
+        "More forecasts can refine analysis, but do not themselves resolve whether the proposed price is justified.",
+        "Comparable pricing and market size cannot compensate for weak retention or concentrated customer revenue risk."
+      ]
+    }
+  ],
+  "case-rural-clinics": [
+    {
+      "options": [
+        "What could turn the acquisition of these clinics into a recurring annual loss for the network?",
+        "What could prevent the clinics from generating the referral growth expected by the hospital network?",
+        "What could delay completing all twelve purchases and allow competing hospital networks to secure these locations?"
+      ],
+      "feedback": [
+        "Loss-focused inversion tests whether the acquisition's full operating economics could overwhelm expected referral benefits.",
+        "Referral shortfalls matter, but represent only one way the clinics could become financially damaging.",
+        "Competitive completion risk centers deal access rather than whether ownership creates recurring operating losses."
+      ]
+    },
+    {
+      "options": [
+        "Examine physician attrition, billing integration challenges, and low reimbursement as threats to the acquisition's ongoing economics.",
+        "Examine referral patterns and local patient demand to estimate the additional hospital activity each clinic could generate.",
+        "Examine competing acquisition interest and property availability to assess the risk of losing access to these markets."
+      ],
+      "feedback": [
+        "Doctor departures, billing disruption, and weak reimbursement can directly undermine clinic revenue and operating viability.",
+        "Referral analysis estimates strategic upside, but underweights integration and reimbursement risks capable of creating annual losses.",
+        "Acquisition competition affects deal timing rather than the postpurchase operating failures the inversion seeks."
+      ]
+    },
+    {
+      "options": [
+        "Acquire a few clinics first, implement physician retention and integration plans, and expand after assessing results.",
+        "Negotiate performance-linked purchase terms across the clinics and conduct detailed operational planning before completing the acquisitions.",
+        "Acquire all twelve clinics together to secure the referral footprint and achieve integration scale more quickly."
+      ],
+      "feedback": [
+        "A limited start tests integration and retention while containing exposure to potentially loss-making clinic operations.",
+        "Protective terms and planning help, but still expose the network to simultaneous integration across the portfolio.",
+        "Buying all twelve scales the very physician and billing risks that could undermine expected referral gains."
+      ]
+    }
+  ],
+  "case-freemium": [
+    {
+      "options": [
+        "Would a hard paywall increase revenue while keeping the resulting loss of users within acceptable limits?",
+        "Which improvements could persuade more free users to adopt the existing ten-dollar paid subscription plan?",
+        "Would restricting basic features make the paid plan more visible to the five million free users?"
+      ],
+      "feedback": [
+        "The paywall claim requires balancing additional payments against users lost when basic access disappears.",
+        "Conversion improvements are relevant, but do not directly test the proposed restriction's revenue and attrition tradeoff.",
+        "Visibility of the paid plan is a proxy that can increase while users leave rather than pay."
+      ]
+    },
+    {
+      "options": [
+        "Compare the features paying users value most with the needs and behavior of free users.",
+        "Survey free users about pricing and payment objections to identify possible barriers to upgrading their accounts.",
+        "Measure how frequently free users access basic features to identify restrictions that would expose the most users."
+      ],
+      "feedback": [
+        "Differences in valued features reveal where limits could align payment with genuine customer value.",
+        "Payment objections provide context, but stated reasons may not reveal which capabilities sustain actual willingness to pay.",
+        "Restricting frequently used basics maximizes exposure to friction rather than identifying value that supports upgrading."
+      ]
+    },
+    {
+      "options": [
+        "Test value-based limits, such as team seats, within one user segment and measure the commercial response.",
+        "Improve paid-plan messaging for a sample of free users and measure whether more discover premium benefits.",
+        "Apply a hard paywall to basic features across all users to accelerate movement into paid subscriptions."
+      ],
+      "feedback": [
+        "A segmented value-based test measures monetization while limiting damage to the broad free-user base.",
+        "Messaging may improve discovery, but does not test whether appropriately designed usage limits increase revenue.",
+        "A universal hard paywall risks widespread user loss before the conversion and retention tradeoff is known."
+      ]
+    }
+  ],
+  "case-theme-park": [
+    {
+      "options": [
+        "How can the park address demand concentrated on Saturdays while substantial Tuesday capacity remains unused?",
+        "How can the park reduce waiting times and improve the visitor experience during its busiest periods?",
+        "How much should admission prices increase to reflect strong Saturday demand and improve overall park profitability?"
+      ],
+      "feedback": [
+        "The contrast between crowded Saturdays and quiet Tuesdays identifies demand distribution as the central problem.",
+        "Peak experience matters, but this framing does not explicitly consider shifting visitors into unused weekday capacity.",
+        "A general price increase treats all visits similarly despite sharply different capacity conditions by day."
+      ]
+    },
+    {
+      "options": [
+        "Understand how price sensitivity varies across visitor groups and days before designing changes to admission pricing.",
+        "Analyze queue lengths and ride throughput by hour to identify operational improvements during the busiest periods.",
+        "Compare admission prices with competing attractions to estimate how much additional spending current visitors might tolerate."
+      ],
+      "feedback": [
+        "Day-specific visitor elasticity reveals which prices can redistribute demand without unnecessarily suppressing quieter-day attendance.",
+        "Throughput analysis can reduce queues, but does not establish how pricing might shift visits between days.",
+        "Competitor pricing informs positioning, but obscures differences between flexible weekday visitors and committed Saturday visitors."
+      ]
+    },
+    {
+      "options": [
+        "Introduce differentiated peak and off-peak admission prices alongside optional skip-the-line passes to better manage uneven demand.",
+        "Extend Saturday opening hours and promote Tuesday visits while measuring changes in queues and attendance.",
+        "Raise admission prices by twenty percent every day to reduce crowding and increase revenue per visitor."
+      ],
+      "feedback": [
+        "Differentiated pricing encourages demand shifts while optional passes monetize differing willingness to pay for shorter waits.",
+        "Hours and promotion may help, but do not directly use price differences to redistribute visitor demand.",
+        "A flat rise also discourages Tuesday visitors when the park already has substantial unused capacity."
+      ]
+    }
+  ],
+  "case-port-gridlock": [
+    {
+      "options": [
+        "Map the full cargo journey through berthing, cranes, yard storage, customs, trucks, and rail connections.",
+        "Assess ship arrival patterns and vessel sizes to understand the demand being placed on the port.",
+        "Compare the port's berth count with competing ports to estimate how much additional docking capacity is required."
+      ],
+      "feedback": [
+        "End-to-end mapping prevents offshore queues from being mistaken for proof of insufficient berth capacity.",
+        "Arrival analysis describes demand, but cannot reveal downstream restrictions preventing cargo from leaving the port.",
+        "Berth comparison presumes the visible offshore queue originates at docking rather than another constrained stage."
+      ]
+    },
+    {
+      "options": [
+        "Compare queues and throughput at every stage to identify which constraint limits the port's total flow.",
+        "Compare average vessel turnaround times across shipping lines to identify which customers experience the greatest delays.",
+        "Compare berth occupancy with incoming vessel schedules to determine where additional docking slots would reduce offshore waiting."
+      ],
+      "feedback": [
+        "Stage-level flow and accumulation reveal where limited capacity actually restricts the whole port system.",
+        "Customer turnaround comparisons locate affected groups, but do not identify the process step causing delays.",
+        "Docking analysis may miss yard, customs, or inland transport constraints that keep berths occupied longer."
+      ]
+    },
+    {
+      "options": [
+        "Relieve the binding constraint first, whether truck chassis, yard space, or another verified limit on throughput.",
+        "Coordinate arrival schedules with shipping lines and improve status reporting while assessing the port's operating performance.",
+        "Expand berth capacity immediately so more waiting ships can enter the port and begin cargo operations."
+      ],
+      "feedback": [
+        "Only relieving the binding constraint increases total flow rather than moving congestion to another stage.",
+        "Scheduling and visibility can manage disruption, but do not necessarily increase capacity at the limiting step.",
+        "Additional berths may push more cargo into an already constrained yard or inland transport system."
+      ]
+    }
+  ],
+  "case-er-overcrowding": [
+    {
+      "options": [
+        "Why do patients remain in the emergency department so long, and where does their progress stall?",
+        "How can the emergency department improve patient experience and reduce the workload contributing to doctor burnout?",
+        "How many additional emergency beds would accommodate current patient demand and bring waiting times within target?"
+      ],
+      "feedback": [
+        "Patient-flow framing tests whether long stays reflect downstream blockages rather than insufficient emergency room space.",
+        "Experience and burnout matter, but do not identify which step keeps patients occupying emergency beds.",
+        "Additional-bed framing selects construction before determining why existing emergency capacity cannot turn over."
+      ]
+    },
+    {
+      "options": [
+        "Admitted patients remain in the emergency department because ward beds become available only after late discharges.",
+        "High emergency demand creates uneven clinical workloads, so staffing and arrival patterns should be compared carefully.",
+        "Limited emergency bed capacity forces patients to wait, increasing pressure on doctors and slowing the department."
+      ],
+      "feedback": [
+        "Late ward discharges block admitted patients upstream and keep emergency beds unavailable for new arrivals.",
+        "Workload analysis is useful, but does not trace the specific downstream cause of prolonged emergency occupancy.",
+        "The capacity explanation restates overcrowding without explaining why patients remain in emergency beds so long."
+      ]
+    },
+    {
+      "options": [
+        "Pilot morning discharge targets on two wards and measure whether emergency department waiting times improve.",
+        "Adjust emergency staffing to match arrival peaks and monitor whether workload and patient experience improve.",
+        "Begin planning the forty-bed emergency wing to provide enough space for the department's growing patient demand."
+      ],
+      "feedback": [
+        "Earlier ward capacity tests the downstream blockage directly through a limited, measurable intervention.",
+        "Peak staffing may help treatment, but cannot free beds occupied by patients awaiting ward admission.",
+        "Construction adds expensive emergency space while leaving late ward discharges and blocked patient transfers unresolved."
+      ]
+    }
+  ],
+  "warehouse-stockouts": [
+    {
+      "options": [
+        "Examine the recurring month-end stockout pattern across the year before focusing on individual staffing decisions.",
+        "Compare stock availability across key products and warehouses to identify which areas experience the greatest disruption.",
+        "Assess whether overtime and recent hiring provide enough warehouse capacity for the busiest days each month."
+      ],
+      "feedback": [
+        "The repeated calendar pattern suggests a recurring system driver rather than isolated staffing incidents.",
+        "Product and location comparisons locate exposure, but may miss the shared month-end mechanism across periods.",
+        "Capacity assessment starts with handling the peak instead of investigating why demand repeatedly concentrates then."
+      ]
+    },
+    {
+      "options": [
+        "Monthly sales bonus deadlines likely concentrate orders in the final week, creating recurring pressure on stock.",
+        "Customers may follow monthly purchasing routines, so comparing order timing across accounts could clarify the demand pattern.",
+        "Warehouse staffing schedules likely provide insufficient final-week capacity, allowing normal order demand to overwhelm fulfillment resources."
+      ],
+      "feedback": [
+        "Monthly incentive deadlines explain why sales activity and resulting orders bunch at a predictable boundary.",
+        "Customer routines are plausible, but do not identify the internal incentive structure most directly suggested.",
+        "Staffing affects processing capacity, whereas the diagnosed pattern is an actual spike in incoming orders."
+      ]
+    },
+    {
+      "options": [
+        "Spread sales incentives across the month to reduce deadline-driven order spikes and stabilize demand for stock.",
+        "Increase safety stock on key items before month-end and review whether availability improves over subsequent cycles.",
+        "Add a third warehouse shift during the final week to process the concentrated orders more quickly."
+      ],
+      "feedback": [
+        "Smoother incentives address the recurring demand surge rather than repeatedly adding resources to absorb it.",
+        "Safety stock buffers shortages, but ties up inventory while preserving the deadline-driven demand pattern.",
+        "A third shift increases peak handling capacity while leaving the incentive-generated order concentration intact."
+      ]
+    }
+  ],
+  "client-churn-features": [
+    {
+      "options": [
+        "What common characteristics or experiences distinguish the clients who repeatedly leave after approximately six months?",
+        "How do recently released features affect engagement and satisfaction across the firm's different customer segments?",
+        "Which additional capabilities would make the product more competitive for the client type that keeps leaving?"
+      ],
+      "feedback": [
+        "Recurring churn among similar clients calls for a shared-pattern investigation before selecting another product intervention.",
+        "Feature analysis may help, but restricts attention to releases instead of the full departing-client experience.",
+        "More capabilities repeat the current response despite monthly releases failing to stop this churn pattern."
+      ]
+    },
+    {
+      "options": [
+        "The belief that additional features retain customers may divert attention from clients who never complete setup.",
+        "The belief that customers can configure the product independently may lead the team to underinvest in onboarding.",
+        "The belief that monthly releases match customer expectations may lead the team to underestimate competitors' development pace."
+      ],
+      "feedback": [
+        "Feature-led retention thinking sustains continued shipping while the actual barrier is unfinished client setup.",
+        "Self-service expectations could matter, but are less directly reflected in the firm's repeated feature-focused response.",
+        "Competitive release pace redirects attention toward more development rather than the established failure to complete setup."
+      ]
+    },
+    {
+      "options": [
+        "Invest in guided setup during each client's first thirty days and measure whether more complete implementation.",
+        "Introduce regular account reviews before the six-month point to identify clients needing additional support or attention.",
+        "Accelerate development of features requested by departing clients to improve the product's appeal to similar accounts."
+      ],
+      "feedback": [
+        "Early guided setup targets the common failure before clients spend months unable to realize value.",
+        "Later account reviews may detect risk, but intervene long after incomplete setup first prevents adoption.",
+        "Additional features cannot retain clients who never finish implementing the capabilities already available."
+      ]
+    }
+  ],
+  "viral-outrage": [
+    {
+      "options": [
+        "This is a chaotic situation: immediate instability makes containment more urgent than establishing a complete causal picture.",
+        "This is a complex situation: reactions may emerge unpredictably and require learning through several limited experiments.",
+        "This is a complicated situation: expert analysis can identify the correct response once available facts are assembled."
+      ],
+      "feedback": [
+        "Fast-moving outrage and immediate media pressure require stabilization before a complete understanding is available.",
+        "Unpredictable reactions suggest complexity, but immediate instability leaves insufficient room for deliberate exploratory experiments first.",
+        "Expert analysis may help later, but waiting for it allows an unstable public crisis to escalate."
+      ]
+    },
+    {
+      "options": [
+        "Act first to stabilize the situation, then gather signals and adapt the response as facts become clearer.",
+        "Run several small response experiments and compare audience reactions before selecting the most effective communication strategy.",
+        "Commission expert analysis of the advertisement and public reaction before choosing the company's formal response."
+      ],
+      "feedback": [
+        "Containment creates breathing room to understand the crisis while reducing further exposure and escalation.",
+        "Experiments suit learning under uncertainty, but competing public responses can intensify an already unstable crisis.",
+        "Analysis-first sequencing postpones containment while the advertisement and emerging narrative continue generating reactions."
+      ]
+    },
+    {
+      "options": [
+        "Pause the advertisement and acknowledge concerns promptly while the team establishes the facts and next steps.",
+        "Prepare a detailed holding statement and monitor reactions closely while internal teams coordinate a response.",
+        "Publish the advertisement's intended message and expand positive brand content to rebalance the emerging public narrative."
+      ],
+      "feedback": [
+        "Pausing removes the immediate trigger while acknowledgment responds to concern without claiming unsettled facts.",
+        "Coordination helps accuracy, but preparation alone leaves the advertisement active and public concerns unanswered.",
+        "Explaining intent and adding positive content can look defensive while the triggering advertisement remains exposed."
+      ]
+    }
+  ],
+  "new-market-pilot": [
+    {
+      "options": [
+        "This is a complex situation because adult learners' preferences and behavior must emerge through interaction and experimentation.",
+        "This is a complicated situation because specialists can analyze adult education demand and identify the strongest offer.",
+        "This is a clear situation because established tutoring practices can be adapted to a different age group."
+      ],
+      "feedback": [
+        "Unknown willingness to pay and behavior require discovering patterns through actual interactions with adult learners.",
+        "Specialists can contribute, but analysis cannot fully resolve preferences and behaviors not yet observed.",
+        "Existing tutoring practices do not establish that adult learners will buy or use the same offer."
+      ]
+    },
+    {
+      "options": [
+        "Use small, safe-to-fail experiments to discover which offers adult learners will actually choose and pay for.",
+        "Conduct extensive interviews and competitor research to develop a detailed view of adult learners' stated preferences.",
+        "Apply the company's existing tutoring model consistently so differences in adult participation can be measured at scale."
+      ],
+      "feedback": [
+        "Small experiments expose real choices while limiting losses when unfamiliar adult-learning offers prove unattractive.",
+        "Research helps generate offers, but stated preferences do not establish actual payment or participation behavior.",
+        "Scaling the existing model concentrates exposure before learning whether its offer suits adult customers."
+      ]
+    },
+    {
+      "options": [
+        "Run three small paid pilots with different offers and compare actual demand, participation, and learning behavior.",
+        "Develop one prototype offer from customer interviews and seek detailed feedback before deciding whether to charge.",
+        "Launch the existing tutoring package broadly to adults and optimize marketing based on initial enrollment volume."
+      ],
+      "feedback": [
+        "Different paid pilots reveal both offer fit and willingness to pay through bounded real-world tests.",
+        "Prototype feedback helps refine an offer, but free reactions cannot establish actual payment willingness.",
+        "Broad launch scales an unvalidated offer while enrollment alone misses continued participation and adult-learning behavior."
+      ]
+    }
+  ],
+  "unlimited-sick-leave": [
+    {
+      "options": [
+        "Employees initially feel trusted and gain greater freedom to rest when illness makes working inappropriate.",
+        "Employees initially spend less time tracking leave allowances and discussing remaining entitlements with their managers.",
+        "Employees initially become more productive because a generous leave policy increases the organization's appeal and motivation."
+      ],
+      "feedback": [
+        "The direct policy effect is greater trust and permission to recover when employees are ill.",
+        "Less entitlement tracking is plausible, but secondary to the policy's immediate wellbeing and trust effects.",
+        "Productivity gains require additional behavioral effects rather than following directly from removing the leave limit."
+      ]
+    },
+    {
+      "options": [
+        "Highly committed employees may take less leave themselves while absorbing additional work to cover absent colleagues.",
+        "Teams may need more active scheduling coordination as employees learn how the new leave arrangement operates.",
+        "Employees may become more comfortable requesting leave, steadily increasing usage across the workforce as trust develops."
+      ],
+      "feedback": [
+        "Uneven leave-taking and coverage can shift hidden burdens onto the most committed employees over time.",
+        "Coordination is relevant, but does not capture the unequal workload feedback that threatens employee wellbeing.",
+        "Uniformly rising usage extends the intended effect rather than anticipating uneven behavior and concentrated coverage burdens."
+      ]
+    },
+    {
+      "options": [
+        "Create explicit coverage plans and track workload distribution so committed employees do not absorb disproportionate burdens.",
+        "Explain the policy clearly to managers and employees, then survey whether people feel comfortable taking leave.",
+        "Promote the unlimited allowance more prominently so employees recognize its value and the company strengthens recruitment."
+      ],
+      "feedback": [
+        "Coverage planning and workload monitoring directly counter the risk that conscientious staff shoulder others' absence.",
+        "Clarity supports leave-taking, but comfort surveys do not show whether coverage work becomes unfairly concentrated.",
+        "Promotion improves perceived generosity while leaving uneven workload and underuse among committed employees unaddressed."
+      ]
+    }
+  ],
+  "free-delivery": [
+    {
+      "options": [
+        "Removing delivery fees initially makes ordering more attractive, increasing the number of grocery orders customers place.",
+        "Removing delivery fees initially improves customers' perception of the grocer's value compared with competing delivery services.",
+        "Removing delivery fees initially encourages customers to consolidate shopping into larger baskets to maximize household convenience."
+      ],
+      "feedback": [
+        "Lower ordering costs directly encourage customers to place more orders with the grocer.",
+        "Perceived value supports demand, but is less direct than the immediate increase in order volume.",
+        "Removing per-order charges reduces rather than strengthens the financial incentive to consolidate purchases."
+      ]
+    },
+    {
+      "options": [
+        "Customers may place many small orders whose delivery costs exceed the contribution earned from their baskets.",
+        "Higher order volumes may require additional delivery coordination and more careful scheduling to maintain service quality.",
+        "Customers may become more loyal over time, lowering acquisition spending enough to improve the economics of delivery."
+      ],
+      "feedback": [
+        "Free delivery removes incentives to consolidate, creating small baskets that may not cover fulfillment costs.",
+        "Scheduling pressure is plausible, but misses how changed basket behavior can make each delivery loss-making.",
+        "Loyalty benefits emphasize hoped-for upside rather than the adverse ordering behavior created by unrestricted free delivery."
+      ]
+    },
+    {
+      "options": [
+        "Offer free delivery only above a minimum basket value that supports sustainable economics for each order.",
+        "Pilot free delivery in selected areas and monitor delivery costs and customer ordering patterns before expanding.",
+        "Offer free delivery on every order and encourage frequent purchasing to strengthen customer habits and loyalty."
+      ],
+      "feedback": [
+        "A minimum basket preserves the incentive while discouraging orders too small to cover delivery economics.",
+        "A geographic pilot limits exposure, but does not itself prevent unprofitable small baskets within test areas.",
+        "Encouraging frequency reinforces the small-order behavior that can make unrestricted free delivery financially damaging."
+      ]
+    }
+  ],
+  "onboarding-logjam": [
+    {
+      "options": [
+        "Client setup is the constraint because deals close faster than the organization can onboard the resulting customers.",
+        "The handoff between sales and implementation deserves examination because coordination may affect the overall customer experience.",
+        "Sales capacity is the constraint because more closed contracts would increase resources available for expanding client setup."
+      ],
+      "feedback": [
+        "Eight-week setup limits realized customer throughput despite sales already closing enterprise deals quickly.",
+        "The handoff may contribute, but does not explicitly identify setup as the currently limiting capacity.",
+        "More contracts feed an existing implementation queue rather than increasing the rate clients become operational."
+      ]
+    },
+    {
+      "options": [
+        "Remove administrative work and unnecessary meetings from setup engineers so more existing capacity goes toward client implementation.",
+        "Document common setup tasks and improve customer guidance so implementation work becomes more consistent across accounts.",
+        "Increase sales activity to create a larger implementation pipeline and justify investment in additional setup resources."
+      ],
+      "feedback": [
+        "Protecting engineers' time exploits existing constrained capacity before adding resources or redesigning the wider process.",
+        "Documentation can improve consistency, but less directly frees the scarce engineering time currently needed for setup.",
+        "A larger pipeline increases pressure on the constraint instead of extracting more throughput from existing engineers."
+      ]
+    },
+    {
+      "options": [
+        "Pace new deals to available setup capacity and collect implementation information early to reduce avoidable onboarding delays.",
+        "Keep closing deals while giving customers clearer setup estimates and regular updates about their place in line.",
+        "Hire more salespeople immediately to maintain commercial momentum while the implementation team works through its backlog."
+      ],
+      "feedback": [
+        "Aligning sales with setup capacity limits queue growth while early information reduces wasted implementation time.",
+        "Clear expectations help customers, but continued unconstrained sales allow the underlying setup backlog to grow.",
+        "Additional sales capacity sends more work into the bottleneck and can lengthen already slow client setup."
+      ]
+    }
+  ],
+  "clinic-waits": [
+    {
+      "options": [
+        "Which step has the longest queue immediately before it, indicating where patient flow is most constrained?",
+        "How long does each patient spend in the clinic, and which parts of the visit cause dissatisfaction?",
+        "How many reception staff and waiting seats would make current patient volumes easier to manage comfortably?"
+      ],
+      "feedback": [
+        "The queue before each step reveals where limited capacity restricts the flow of patients.",
+        "Total visit time and dissatisfaction describe consequences, but do not reliably locate the limiting step.",
+        "Reception and seating expand arrival handling and comfort before establishing which clinical activity causes waiting."
+      ]
+    },
+    {
+      "options": [
+        "Move paperwork away from the nurse so existing nursing time is concentrated on completing patients' vitals checks.",
+        "Standardize the nurse's vitals routine and review appointment timing to reduce variation in the clinical queue.",
+        "Assign additional reception staff to manage arrivals so patients reach the vitals queue more quickly and consistently."
+      ],
+      "feedback": [
+        "Removing paperwork frees the sole vitals nurse to spend more existing capacity on the constrained task.",
+        "Standardization may help, but does not directly remove nonclinical work consuming the identified nurse's time.",
+        "Faster arrivals increase the queue before the nurse rather than raising vitals-checking throughput."
+      ]
+    },
+    {
+      "options": [
+        "Train a second person to perform vitals checks, increasing capacity at the constraint after initial process improvements.",
+        "Adjust appointment spacing and encourage early completion of forms to make demand easier for the nurse to manage.",
+        "Add reception staff and waiting chairs to improve patient handling and reduce pressure in the waiting area."
+      ],
+      "feedback": [
+        "Once existing nursing capacity is better used, another trained person directly increases the constrained activity's throughput.",
+        "Spacing and forms can smooth demand, but do not elevate vitals capacity when waits persist.",
+        "Reception and chairs improve handling or comfort while leaving the one-person vitals constraint unchanged."
+      ]
+    }
+  ],
+  "saas-churn-spike": [
+    {
+      "options": [
+        "Why did renewal churn rise from five to fifteen percent this quarter, and how can we reverse it?",
+        "Which customer segments experienced higher churn, and how should account teams prioritize their immediate retention efforts?",
+        "How can the company make renewal offers more attractive so fewer accounts choose to leave this quarter?"
+      ],
+      "feedback": [
+        "The framing specifies the size and timing of deterioration while keeping its cause open.",
+        "Segmentation and triage help, but narrow the problem before explaining why churn suddenly tripled.",
+        "More attractive offers select a commercial remedy before establishing the cause of increased account losses."
+      ]
+    },
+    {
+      "options": [
+        "Check whether the accounts that churned actually received the price increase before investigating its possible effects.",
+        "Ask departing customers how pricing compared with other concerns to understand the context behind their renewal decisions.",
+        "Compare competitor prices with the new rates to estimate whether the increase weakened the product's market position."
+      ],
+      "feedback": [
+        "Accounts cannot leave because of an increase they never received, making exposure a decisive first check.",
+        "Exit interviews offer context, but are slower and less direct than checking actual price-rise exposure.",
+        "Competitor comparisons assess relative pricing but cannot establish whether churned accounts experienced the proposed cause."
+      ]
+    },
+    {
+      "options": [
+        "Reject the price-rise explanation as the leading cause and test the next hypothesis about the churn increase.",
+        "Segment the normal-churning price-rise accounts further to check whether a smaller group experienced unusual renewal behavior.",
+        "Reverse the price increase for remaining accounts to reduce perceived renewal risk while the investigation continues."
+      ],
+      "feedback": [
+        "Normal churn among exposed accounts contradicts the leading explanation and redirects effort toward stronger alternatives.",
+        "Further segmentation might reveal nuance, but risks prolonging a hypothesis that failed its initial discriminating test.",
+        "Reversing prices acts on an explanation the exposure comparison did not support and sacrifices revenue unnecessarily."
+      ]
+    }
+  ],
+  "bakery-margins": [
+    {
+      "options": [
+        "Ingredient and energy costs may have risen faster than selling prices, reducing margins despite growing sales.",
+        "The growing chain may have experienced operational inefficiencies that increased spending faster than overall sales revenue.",
+        "Sales growth may have shifted toward lower-priced products, weakening margins through a less favorable product mix."
+      ],
+      "feedback": [
+        "The hypothesis directly explains margin compression through unit input inflation not recovered in selling prices.",
+        "Operational inefficiency is plausible, but broader and less specific than the initial cost-versus-price hypothesis.",
+        "Lower prices alone do not establish lower margins without evidence about product mix and unit contribution."
+      ]
+    },
+    {
+      "options": [
+        "Ingredient and energy costs per unit must have increased while selling prices failed to rise sufficiently.",
+        "Ingredient and energy spending must represent a substantial share of costs across the chain's store network.",
+        "Total ingredient and energy spending must have increased as the bakery chain generated more sales revenue."
+      ],
+      "feedback": [
+        "Both rising unit costs and inadequate price recovery must hold for the proposed explanation to work.",
+        "Material cost shares establish importance, but do not show those costs rose faster than selling prices.",
+        "Total spending can rise simply because sales volumes grow, leaving per-unit margins entirely unchanged."
+      ]
+    },
+    {
+      "options": [
+        "Investigate new-store operations because the cost increase is concentrated there rather than across the established estate.",
+        "Compare new and established stores' product mix and prices to understand differences in their overall economics.",
+        "Raise prices across all thirty stores to recover the chain's lost margin from higher operating costs."
+      ],
+      "feedback": [
+        "The localized increase redirects diagnosis toward new-store operating conditions instead of chainwide input inflation.",
+        "Mix and pricing comparisons provide context, but do not directly investigate the localized operational cost increase.",
+        "Chainwide price increases treat a concentrated new-store problem as though all stores experienced similar cost pressure."
+      ]
+    }
+  ],
+  "autonomous-delivery": [
+    {
+      "options": [
+        "Use self-driving regulation and battery costs as the two uncertainties shaping distinct futures for the fleet investment.",
+        "Use customer demand and financing conditions as uncertainties affecting the affordability and scale of fleet expansion.",
+        "Use fleet size and purchase timing as the two uncertainties determining the company's future investment requirements."
+      ],
+      "feedback": [
+        "The named regulatory and battery-cost uncertainties directly shape ten-year fleet feasibility and investment economics.",
+        "Demand and financing matter generally, but omit the two explicit uncertainties defining this investment decision.",
+        "Fleet size and purchase timing are management choices rather than the external uncertainties scenarios should explore."
+      ]
+    },
+    {
+      "options": [
+        "Create four distinct, plausible futures from the uncertainty combinations, each internally coherent enough to test investment choices.",
+        "Create several forecasts around the expected outcome, varying assumptions enough to show a reasonable range of returns.",
+        "Create four investment plans ranked from conservative to ambitious, each reflecting a different level of management commitment."
+      ],
+      "feedback": [
+        "Distinct plausible combinations expose how each strategy performs under materially different regulatory and battery-cost conditions.",
+        "Variations around one expected outcome can underrepresent qualitatively different futures created by interacting uncertainties.",
+        "Investment plans are strategic responses, not external worlds against which the same strategy should be tested."
+      ]
+    },
+    {
+      "options": [
+        "Choose flexible leasing arrangements that remain workable across all four futures rather than relying on one forecast.",
+        "Phase vehicle purchases over several years and review emerging regulation and battery prices before each investment round.",
+        "Commit to the full fleet purchase now to secure supplier pricing and capture anticipated autonomous operating savings."
+      ],
+      "feedback": [
+        "Flexible leasing preserves adaptability across uncertain rules and costs while avoiding a single irreversible fleet commitment.",
+        "Phased purchases retain some flexibility, but owned vehicles still create longer-lived exposure than adjustable leasing.",
+        "A full purchase locks capital into equipment economics that may deteriorate under unfavorable regulation or battery developments."
+      ]
+    }
+  ],
+  "university-future": [
+    {
+      "options": [
+        "Use online learning adoption and student demand as the two uncertain dimensions shaping the university's future.",
+        "Use funding availability and faculty recruitment as the two uncertain dimensions affecting future university operating capacity.",
+        "Use building size and course launch timing as the two uncertain dimensions defining the university's investment plan."
+      ],
+      "feedback": [
+        "Learning format and enrollment demand are the stated uncertainties most directly shaping buildings and course requirements.",
+        "Funding and recruitment matter, but do not represent the two explicit uncertainties the university must explore.",
+        "Building size and launch timing are decisions the university controls rather than uncertain external future conditions."
+      ]
+    },
+    {
+      "options": [
+        "New lecture halls could remain underused because fewer students attend and more learning takes place online.",
+        "Campus services could require redesign because fewer students would need traditional facilities and face-to-face support.",
+        "Online teaching platforms could become underused because lower student demand reduces the audience for digital courses."
+      ],
+      "feedback": [
+        "High online adoption and low enrollment jointly undermine the need for additional fixed lecture-hall capacity.",
+        "Service redesign is relevant, but less directly exposes the stranded building investment central to planning.",
+        "Low demand creates pressure, but high online adoption makes new physical halls the clearer concentrated capacity risk."
+      ]
+    },
+    {
+      "options": [
+        "Invest in adaptable physical spaces and modular online courses that remain useful across different enrollment and adoption futures.",
+        "Delay major construction and expand selected online courses while monitoring enrollment and student preferences more closely.",
+        "Build new lecture halls now to strengthen the campus experience and attract students away from online alternatives."
+      ],
+      "feedback": [
+        "Adaptable spaces and modular courses preserve usefulness as both student numbers and learning formats change.",
+        "Waiting preserves capital, but offers less proactive capability building across both physical and digital future needs.",
+        "New dedicated halls depend on strong campus attendance and risk becoming stranded under high-online, low-demand conditions."
+      ]
+    }
+  ],
+  "secure-checkout": [
+    {
+      "options": [
+        "Increasing checkout security adds customer friction, while making checkout easier can reduce protection against fraudulent orders.",
+        "Reducing fraud requires better customer information, while collecting that information adds operational work for the retailer.",
+        "Improving checkout conversion increases order volume, while higher volume raises the total number of potentially fraudulent purchases."
+      ],
+      "feedback": [
+        "The stated contradiction directly links additional security steps with greater customer abandonment during checkout.",
+        "Information collection may create work, but retailer workload is not the customer-friction contradiction described.",
+        "Order volume changes exposure, but misses the opposing effects of security checks on protection and checkout ease."
+      ]
+    },
+    {
+      "options": [
+        "Separate requirements by condition, applying additional verification to risky orders rather than treating every checkout identically.",
+        "Simplify the verification interface so customers can complete the existing security steps with less effort.",
+        "Standardize a single stronger verification step across all orders to balance predictable security with consistent customer experience."
+      ],
+      "feedback": [
+        "Conditional separation reserves friction for orders where the fraud risk justifies additional security checks.",
+        "Interface simplification reduces burden, but still subjects low-risk shoppers to the same verification requirements.",
+        "A universal compromise preserves the conflict by imposing added friction on every customer regardless of risk."
+      ]
+    },
+    {
+      "options": [
+        "Use invisible risk scoring and request additional verification only when an order's risk warrants stronger checks.",
+        "Improve instructions and form design throughout checkout so customers can complete existing verification requirements more easily.",
+        "Require the same concise identity check for every customer so security coverage remains consistent across all purchases."
+      ],
+      "feedback": [
+        "Invisible screening protects routine purchases while targeted step-up checks concentrate friction on higher-risk orders.",
+        "Clearer forms help usability, but cannot remove unnecessary verification from the low-risk majority of transactions.",
+        "Uniform checks favor consistency over risk differentiation and continue creating abandonment pressure for low-risk customers."
+      ]
+    }
+  ],
+  "hot-coffee-cup": [
+    {
+      "options": [
+        "The cup must retain heat in the coffee while keeping the surface comfortable for customers to hold.",
+        "The café must serve coffee at a satisfying temperature while limiting the time customers wait before drinking.",
+        "The cup must feel sturdy in customers' hands while using little enough material to remain economical."
+      ],
+      "feedback": [
+        "The requirement is simultaneously hot contents and a cooler gripping surface on the same cup.",
+        "Drinking readiness is related to temperature, but does not describe the hand-burning problem during holding.",
+        "Sturdiness and material cost form a different tradeoff from retaining heat while protecting customers' hands."
+      ]
+    },
+    {
+      "options": [
+        "Separate the requirements spatially by placing an insulating layer between the hot coffee and the customer's hand.",
+        "Improve the cup material so its overall thermal performance better balances heat retention and handling comfort.",
+        "Separate the requirements in time by letting coffee cool before customers begin holding and drinking it."
+      ],
+      "feedback": [
+        "Spatial insulation allows hot coffee and a comfortable exterior to coexist at the same time.",
+        "Material improvement may help, but does not explicitly resolve the conflict through separate thermal regions.",
+        "Waiting for cooling protects hands by surrendering the requirement to keep coffee hot during holding."
+      ]
+    },
+    {
+      "options": [
+        "Use a double-wall cup or insulating sleeve to retain coffee heat while protecting the customer's hand.",
+        "Test alternative cup materials and compare heat retention with customers' reported comfort during normal handling.",
+        "Serve coffee at a lower initial temperature so customers can hold the existing cup comfortably from handover."
+      ],
+      "feedback": [
+        "A second wall or sleeve creates the insulating separation needed for heat retention and comfortable handling.",
+        "Material tests provide useful evidence, but postpone a direct design that separates hot contents from hands.",
+        "Lowering coffee temperature reduces burning risk by compromising the required benefit of keeping the drink hot."
+      ]
+    }
+  ]
+}

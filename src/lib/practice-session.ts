@@ -3,7 +3,9 @@ import { z } from "zod";
 const stepSchema = z.object({
   stage: z.string(), prompt: z.string(), options: z.array(z.string()).min(1),
   answer: z.number().int().nonnegative(), explanation: z.string(), technique: z.string(),
-}).refine((step) => step.answer < step.options.length);
+  optionScores: z.array(z.number().min(1).max(5)).optional(),
+  optionFeedback: z.array(z.string()).optional(),
+}).refine((step) => step.answer < step.options.length && (!step.optionScores || step.optionScores.length === step.options.length) && (!step.optionFeedback || step.optionFeedback.length === step.options.length));
 const metaSchema = z.object({ pathway: z.enum(["consulting", "systems", "daily_drill"]), difficulty: z.string(), estimatedMinutes: z.number(), frameworks: z.array(z.string()), problemType: z.string(), tags: z.array(z.string()) });
 const challengeSchema = z.object({ id: z.string(), title: z.string(), scenario: z.string(), steps: z.array(stepSchema).min(1), meta: metaSchema.optional() });
 const feedbackSchema = z.object({ score: z.number(), strengths: z.array(z.string()), focusNext: z.string(), nextPractice: z.string() });
@@ -22,6 +24,7 @@ const sessionSchema = z.object({
   complete: z.boolean(), feedback: feedbackSchema.nullable(),
   open: z.object({ critique: openSchema, socratic: openSchema }),
   own: ownSchema.optional(),
+  completedAnswers: z.array(z.object({ stage: z.string(), technique: z.string().nullable(), answer: z.string(), sound: z.boolean(), score: z.number().min(0).max(5) })).max(20).optional(),
 }).refine((session) => {
   const step = session.challenges[session.challengeIndex]?.steps[session.stepIndex];
   return !!step && (session.picked === null || session.picked < step.options.length);

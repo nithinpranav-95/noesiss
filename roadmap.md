@@ -1,4 +1,8 @@
 # Roadmap
+- [x] Add fact maps and full-text access to Problem Lab.
+- [x] Upgrade all library choices with plausible, balanced alternatives and partial credit.
+- [x] Require own-words answers for harder problems and apply a strict evidence-based review rubric.
+- [x] Preserve graded answers on resume, save accurate scores, and verify the full learning flow.
 - [x] Save every completed Problem Lab and Investigation budget session, show real progress stats, and add pathway/difficulty/framework filters with a next-problem recommendation.
 
 

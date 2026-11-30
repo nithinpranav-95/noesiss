@@ -9,7 +9,7 @@ const saveSchema = z.object({
   itemTitle: z.string().max(300),
   pathway: z.string().max(40),
   mode: z.string().max(40).nullable(),
-  answers: z.array(z.object({ stage: z.string().max(100), technique: z.string().max(200).nullable(), answer: z.string().max(6000), sound: z.boolean() })).max(20),
+  answers: z.array(z.object({ stage: z.string().max(100), technique: z.string().max(200).nullable(), answer: z.string().max(6000), sound: z.boolean(), score: z.number().min(0).max(5).optional() })).max(20),
   score: z.number().min(0).max(5),
   techniques: z.array(z.string().max(200)).max(20),
   durationSeconds: z.number().int().min(0).max(86400),

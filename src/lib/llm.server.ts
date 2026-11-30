@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { generateResponse } from "@lovable.dev/ai-gateway";
+import { practiceScore, REASONING_RUBRIC, type GradedAnswer } from "./practice-rigor";
 
 export const ProblemLabLlmFeedbackSchema = z.object({
   score: z.number().min(1).max(5),
@@ -19,7 +20,9 @@ export const GeneratedChallengeSchema = z.object({
     options: z.array(z.string().min(1)).length(3),
     answer: z.number().int().min(0).max(2),
     explanation: z.string().min(1),
-  })).length(3),
+    optionScores: z.array(z.number().min(1).max(5)).length(3),
+    optionFeedback: z.array(z.string().min(1)).length(3),
+  }).refine((s) => s.optionScores[s.answer] === 5 && [...s.optionScores].sort().join(",") === "1,3,5")).length(3),
 });
 export type GeneratedChallenge = z.infer<typeof GeneratedChallengeSchema>;
 
@@ -35,8 +38,8 @@ const challengeJsonSchema: JsonSchema = {
     title: str, scenario: str,
     steps: { type: "array", items: {
       type: "object", additionalProperties: false,
-      required: ["stage", "prompt", "technique", "options", "answer", "explanation"],
-      properties: { stage: { type: "string", enum: ["Define", "Diagnose", "Decide"] }, prompt: str, technique: str, options: { type: "array", items: str }, answer: { type: "integer" }, explanation: str },
+      required: ["stage", "prompt", "technique", "options", "answer", "explanation", "optionScores", "optionFeedback"],
+      properties: { stage: { type: "string", enum: ["Define", "Diagnose", "Decide"] }, prompt: str, technique: str, options: { type: "array", items: str }, answer: { type: "integer" }, explanation: str, optionScores: { type: "array", items: { type: "number" } }, optionFeedback: { type: "array", items: str } },
     } },
   },
 };
@@ -82,29 +85,30 @@ function extractResponseText(response: unknown): string {
   return (r.output ?? []).flatMap((o) => o.content ?? []).filter((c) => c.type === "output_text").map((c) => c.text ?? "").join("");
 }
 
-export async function generateProblemLabLlmFeedback(input: { correct: number; total: number; techniques: string[] }): Promise<ProblemLabLlmFeedback> {
+export async function generateProblemLabLlmFeedback(input: { correct: number; total: number; techniques: string[]; gradedAnswers?: GradedAnswer[] | undefined }): Promise<ProblemLabLlmFeedback> {
   const result = await generateJson({
     name: "problem_lab_feedback",
-    system: "You are a practical problem-solving coach. Evaluate the learner's completed Problem Lab exercise. score is 1-5; give 1-3 strengths. Keep feedback specific, encouraging and concise, about the process, not intelligence or personality.",
-    input: `The learner completed ${input.correct} of ${input.total} decisions correctly. Techniques practised: ${input.techniques.join(", ")}.`,
+    system: `You are a rigorous practical problem-solving coach. Evaluate the submitted answers and their preassigned grades. Do not change those grades or infer mastery from selecting options. Give 1-3 concrete strengths and focus on the weakest actual answer. ${REASONING_RUBRIC}`,
+    input: `The learner made ${input.correct} of ${input.total} sound decisions. Techniques practised: ${input.techniques.join(", ")}.\nSubmitted answers and grades: ${JSON.stringify(input.gradedAnswers ?? [])}`,
     schema: feedbackJsonSchema,
     parse: (v) => ProblemLabLlmFeedbackSchema.parse(v),
   });
-  return result ?? fallbackFeedback(input);
+  const feedback = result ?? fallbackFeedback(input);
+  return { ...feedback, score: input.gradedAnswers?.length ? practiceScore(input.gradedAnswers.map((a) => a.score)) : feedback.score };
 }
 
 export async function generateProblemLabChallenge(input: { avoidTitles: string[] }): Promise<GeneratedChallenge | null> {
   return generateJson({
     name: "problem_lab_challenge",
-    system: "You write short, realistic everyday problem-solving exercises (work, small business, home, community). Each has a 2-3 sentence scenario where someone is tempted to jump to a solution, and exactly 3 steps in order: Define, Diagnose, Decide. Each step has a question, a named technique (e.g. Problem framing, Issue tree, Five Whys, Decision matrix, Inversion, Small experiments), exactly 3 plausible options, the 0-based index of the best one (vary its position), and a one-to-two sentence explanation. No debate topics.",
+    system: "You write challenging realistic problem-solving exercises. Include competing explanations and a meaningful constraint in a 2-3 sentence scenario. Exactly 3 steps: Define, Diagnose, Decide. Each step has a question, named technique, 3 professional choices of similar length (12-22 words, no length cue), the best index (vary position), an explanation, optionScores and optionFeedback arrays aligned to options. Best earns 5, a useful but incomplete approach 3, a plausible weak approach 1; each score occurs once. Distractors should involve proxy metrics, confounded evidence, premature scaling or a tempting trade-off, never cartoon incompetence. optionFeedback explains specifically what each choice addresses and misses. No debate topics. Never use wrong-choice wording that admits its flaw.",
     input: `Create one new challenge. Avoid these existing titles: ${input.avoidTitles.join("; ") || "none"}.`,
     schema: challengeJsonSchema,
     parse: (v) => GeneratedChallengeSchema.parse(v),
   });
 }
 
-function fallbackFeedback(input: { correct: number; total: number; techniques: string[] }): ProblemLabLlmFeedback {
-  const score = Math.max(1, Math.round((input.correct / Math.max(input.total, 1)) * 5 * 10) / 10);
+function fallbackFeedback(input: { correct: number; total: number; techniques: string[]; gradedAnswers?: GradedAnswer[] | undefined }): ProblemLabLlmFeedback {
+  const score = input.gradedAnswers?.length ? practiceScore(input.gradedAnswers.map((a) => a.score)) : Math.max(1, Math.round((input.correct / Math.max(input.total, 1)) * 5 * 10) / 10);
   return {
     score,
     strengths: input.correct > 0 ? [`You made ${input.correct} evidence-based choice${input.correct === 1 ? "" : "s"}.`, `You practised ${input.techniques.join(", ")}.`] : ["You completed the exercise and exposed where the reasoning needs more practice."],
@@ -144,7 +148,7 @@ const twistJsonSchema: JsonSchema = {
 export async function critiqueApproach(input: { scenario: string; approach: string }): Promise<ApproachCritique | null> {
   return generateJson({
     name: "approach_critique",
-    system: "You are a demanding but kind problem-solving coach. The learner wrote, in their own words, their first approach to a scenario. Judge their actual text. score 1-5. strengths: 1-3 specific things they did well (quote or paraphrase them). blindSpots: 1-3 concrete gaps (e.g. jumped to a solution, untested assumption, symptom vs cause, missing data, confirmation bias). technique: the single most useful named technique (Problem framing, Issue tree, Five Whys, First principles, Decision matrix, Inversion, Small experiments). techniqueWalkthrough: 2-5 short steps applying that technique to THIS scenario concretely. betterFirstMove: one sentence describing a stronger first move. twist: one realistic new fact (1-2 sentences) that challenges their approach, ending with a question. If the text is empty or off-topic, score 1 and say so. Never write debate content.",
+    system: `You are a demanding but kind problem-solving coach. ${REASONING_RUBRIC} strengths: 1-3 specific things done well. blindSpots: 1-3 concrete gaps. technique: the single most useful named framework including advanced systems frameworks when relevant. techniqueWalkthrough: 2-5 short steps applying it to THIS scenario. betterFirstMove: one concrete sentence. twist: one clearly hypothetical new fact that challenges their reasoning, ending with a question. Never write debate content.`,
     input: `Scenario: ${input.scenario}\n\nLearner's approach:\n${input.approach}`,
     schema: critiqueJsonSchema,
     parse: (v) => ApproachCritiqueSchema.parse(v),
@@ -154,7 +158,7 @@ export async function critiqueApproach(input: { scenario: string; approach: stri
 export async function reviewTwistResponse(input: { scenario: string; approach: string; twist: string; revision: string }): Promise<TwistReview | null> {
   return generateJson({
     name: "twist_review",
-    system: "You are a problem-solving coach. The learner gave a first approach, then got a new fact (the twist) and revised their plan. Judge how well they updated their thinking using their actual words. adaptabilityScore 1-5. whatImproved, stillMissing, keyLesson: one or two concrete sentences each.",
+    system: `You are a demanding problem-solving coach. ${REASONING_RUBRIC} Judge whether the revised plan actually responds to the twist, abandons contradicted assumptions and specifies a new test. Repeating the first plan is not adaptation. adaptabilityScore 1-5. whatImproved, stillMissing, keyLesson: one or two concrete sentences each.`,
     input: `Scenario: ${input.scenario}\n\nFirst approach:\n${input.approach}\n\nTwist: ${input.twist}\n\nRevised approach:\n${input.revision}`,
     schema: twistJsonSchema,
     parse: (v) => TwistReviewSchema.parse(v),
@@ -176,7 +180,7 @@ const stepReviewJsonSchema: JsonSchema = {
 export async function reviewStepAnswer(input: { scenario: string; stage: string; prompt: string; technique: string; answer: string }): Promise<StepReview | null> {
   return generateJson({
     name: "step_review",
-    system: "You are a kind but rigorous problem-solving coach. The learner answered one step of an exercise in their own words instead of picking an option. Judge their actual text against the step's question and technique. score 1-5 (3+ means a sound answer). strength: one specific thing done well. blindSpot: one concrete gap or untested assumption. techniqueTip: one sentence showing how to apply the named technique to this scenario. If off-topic or empty, score 1 and say so.",
+    system: `You are a kind but rigorous problem-solving coach. ${REASONING_RUBRIC} Judge the actual answer against this stage's question and technique; assess the stage only, not later steps. 3+ means sound reasoning. strength: one specific thing done well. blindSpot: one concrete gap. techniqueTip: one sentence applying the framework to this scenario.`,
     input: `Scenario: ${input.scenario}\nStage: ${input.stage}\nQuestion: ${input.prompt}\nTechnique: ${input.technique}\n\nLearner's answer:\n${input.answer}`,
     schema: stepReviewJsonSchema,
     parse: (v) => StepReviewSchema.parse(v),

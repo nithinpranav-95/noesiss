@@ -24,6 +24,7 @@ export async function getProblemLabLlmFeedback(input: {
   correct: number;
   total: number;
   techniques: string[];
+  gradedAnswers?: import("./practice-rigor").GradedAnswer[];
 }): Promise<ProblemLabLlmFeedback> {
   return getProblemLabLlmFeedbackServer({ data: input });
 }

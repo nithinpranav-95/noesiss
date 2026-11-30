@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { VoiceButton } from "@/components/app/VoiceButton";
+import { ReasoningStandards } from "@/components/app/ReasoningStandards";
 
 const prompts = ["What is the real problem, in measurable terms?", "What are you assuming?", "What would you check first, and what would prove you wrong?"];
 
@@ -61,6 +62,7 @@ export function OpenPractice({ scenario, socratic, onNext, state, onChange, onCo
           <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm">{critique.techniqueWalkthrough.map((s) => <li key={s}>{s}</li>)}</ol>
         </div>
         <div><p className="font-medium">A stronger first move</p><p className="mt-1 text-sm text-muted-foreground">{critique.betterFirstMove}</p></div>
+        <ReasoningStandards />
       </CardContent></Card>}
 
       {critique && socratic && <Card><CardContent className="space-y-4 p-6 sm:p-8">
