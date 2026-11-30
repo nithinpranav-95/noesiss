@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Add an interactive token-budget investigation example to Reasoning Games and verify its budget rules and browser flow.
+
 - [x] Add a Home resume option and preserve the previous problem, format, answers and feedback on this device; verify all formats.
 
 - [x] Fix the failed build's optional session field and server-only feedback import; verify tests and the preview.

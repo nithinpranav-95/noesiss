@@ -23,6 +23,7 @@ import { Route as GamesChartTrapsRouteImport } from './routes/games.chart-traps'
 import { Route as GamesEvidenceRouteImport } from './routes/games.evidence'
 import { Route as GamesHeadlinesRouteImport } from './routes/games.headlines'
 import { Route as GamesPatternsRouteImport } from './routes/games.patterns'
+import { Route as GamesTokenBudgetRouteImport } from './routes/games.token-budget'
 import { Route as LearnIndexRouteImport } from './routes/learn.index'
 import { Route as LearnFrameworkIdRouteImport } from './routes/learn.$frameworkId'
 import { Route as SettingsNotificationsRouteImport } from './routes/settings.notifications'
@@ -97,6 +98,11 @@ const GamesPatternsRoute = GamesPatternsRouteImport.update({
   path: '/games/patterns',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GamesTokenBudgetRoute = GamesTokenBudgetRouteImport.update({
+  id: '/games/token-budget',
+  path: '/games/token-budget',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LearnIndexRoute = LearnIndexRouteImport.update({
   id: '/learn/',
   path: '/learn/',
@@ -126,6 +132,7 @@ export interface FileRoutesByFullPath {
   '/games/evidence': typeof GamesEvidenceRoute
   '/games/headlines': typeof GamesHeadlinesRoute
   '/games/patterns': typeof GamesPatternsRoute
+  '/games/token-budget': typeof GamesTokenBudgetRoute
   '/learn/$frameworkId': typeof LearnFrameworkIdRoute
   '/settings/notifications': typeof SettingsNotificationsRoute
   '/debate/': typeof DebateIndexRoute
@@ -145,6 +152,7 @@ export interface FileRoutesByTo {
   '/games/evidence': typeof GamesEvidenceRoute
   '/games/headlines': typeof GamesHeadlinesRoute
   '/games/patterns': typeof GamesPatternsRoute
+  '/games/token-budget': typeof GamesTokenBudgetRoute
   '/learn/$frameworkId': typeof LearnFrameworkIdRoute
   '/settings/notifications': typeof SettingsNotificationsRoute
   '/debate': typeof DebateIndexRoute
@@ -165,6 +173,7 @@ export interface FileRoutesById {
   '/games/evidence': typeof GamesEvidenceRoute
   '/games/headlines': typeof GamesHeadlinesRoute
   '/games/patterns': typeof GamesPatternsRoute
+  '/games/token-budget': typeof GamesTokenBudgetRoute
   '/learn/$frameworkId': typeof LearnFrameworkIdRoute
   '/settings/notifications': typeof SettingsNotificationsRoute
   '/debate/': typeof DebateIndexRoute
@@ -186,6 +195,7 @@ export interface FileRouteTypes {
     | '/games/evidence'
     | '/games/headlines'
     | '/games/patterns'
+    | '/games/token-budget'
     | '/learn/$frameworkId'
     | '/settings/notifications'
     | '/debate/'
@@ -205,6 +215,7 @@ export interface FileRouteTypes {
     | '/games/evidence'
     | '/games/headlines'
     | '/games/patterns'
+    | '/games/token-budget'
     | '/learn/$frameworkId'
     | '/settings/notifications'
     | '/debate'
@@ -224,6 +235,7 @@ export interface FileRouteTypes {
     | '/games/evidence'
     | '/games/headlines'
     | '/games/patterns'
+    | '/games/token-budget'
     | '/learn/$frameworkId'
     | '/settings/notifications'
     | '/debate/'
@@ -244,6 +256,7 @@ export interface RootRouteChildren {
   GamesEvidenceRoute: typeof GamesEvidenceRoute
   GamesHeadlinesRoute: typeof GamesHeadlinesRoute
   GamesPatternsRoute: typeof GamesPatternsRoute
+  GamesTokenBudgetRoute: typeof GamesTokenBudgetRoute
   LearnFrameworkIdRoute: typeof LearnFrameworkIdRoute
   SettingsNotificationsRoute: typeof SettingsNotificationsRoute
   DebateIndexRoute: typeof DebateIndexRoute
@@ -351,6 +364,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GamesPatternsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/games/token-budget': {
+      id: '/games/token-budget'
+      path: '/games/token-budget'
+      fullPath: '/games/token-budget'
+      preLoaderRoute: typeof GamesTokenBudgetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn/': {
       id: '/learn/'
       path: '/learn'
@@ -388,6 +408,7 @@ const rootRouteChildren: RootRouteChildren = {
   GamesEvidenceRoute: GamesEvidenceRoute,
   GamesHeadlinesRoute: GamesHeadlinesRoute,
   GamesPatternsRoute: GamesPatternsRoute,
+  GamesTokenBudgetRoute: GamesTokenBudgetRoute,
   LearnFrameworkIdRoute: LearnFrameworkIdRoute,
   SettingsNotificationsRoute: SettingsNotificationsRoute,
   DebateIndexRoute: DebateIndexRoute,
