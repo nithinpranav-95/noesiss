@@ -36,3 +36,11 @@ export const reviewTwistServer = createServerFn({ method: "POST" })
     const review = await reviewTwistResponse(data);
     return review ? { review, error: null } : { review: null, error: "Couldn't review your revision right now. Please try again." };
   });
+
+export const reviewStepAnswerServer = createServerFn({ method: "POST" })
+  .inputValidator(z.object({ scenario: text, stage: text, prompt: text, technique: text, answer: z.string().trim().min(10, "Write a little more.").max(4000) }))
+  .handler(async ({ data }) => {
+    const { reviewStepAnswer } = await import("./llm.server");
+    const review = await reviewStepAnswer(data);
+    return review ? { review, error: null } : { review: null, error: "Couldn't review your answer right now. Please try again." };
+  });

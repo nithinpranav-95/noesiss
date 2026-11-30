@@ -7,6 +7,7 @@ import { emptyOpenPractice, type OpenPracticeState } from "@/lib/practice-sessio
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
+import { VoiceButton } from "@/components/app/VoiceButton";
 
 const prompts = ["What is the real problem, in measurable terms?", "What are you assuming?", "What would you check first, and what would prove you wrong?"];
 
@@ -40,7 +41,7 @@ export function OpenPractice({ scenario, socratic, onNext, state, onChange }: { 
         <h2 className="text-2xl font-semibold leading-snug">How would you tackle this? Describe your first moves in your own words.</h2>
         <ul className="space-y-1 text-sm text-muted-foreground">{prompts.map((p) => <li key={p} className="flex gap-2"><Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-primary" />{p}</li>)}</ul>
         <Textarea aria-label="Your approach" value={approach} onChange={(e) => onChange({ ...state, approach: e.target.value })} disabled={!!critique || busy} rows={6} placeholder="First I would…" />
-        {!critique && <div className="flex justify-end"><Button onClick={submit} disabled={busy || approach.trim().length < 10}><Send className="h-4 w-4" />{busy ? "Reviewing…" : "Get feedback"}</Button></div>}
+        {!critique && <div className="flex flex-wrap justify-between gap-3"><VoiceButton value={approach} onChange={(v) => onChange({ ...state, approach: v })} disabled={busy} /><Button className="ml-auto" onClick={submit} disabled={busy || approach.trim().length < 10}><Send className="h-4 w-4" />{busy ? "Reviewing…" : "Get feedback"}</Button></div>}
       </CardContent></Card>
 
       {critique && <Card><CardContent className="space-y-5 p-6 sm:p-8">
@@ -58,7 +59,7 @@ export function OpenPractice({ scenario, socratic, onNext, state, onChange }: { 
         <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-primary"><Zap className="h-4 w-4" />New information</p>
         <p className="text-lg leading-relaxed">{critique.twist}</p>
         <Textarea aria-label="Your revised approach" value={revision} onChange={(e) => onChange({ ...state, revision: e.target.value })} disabled={!!review || busy} rows={5} placeholder="Given this, I would now…" />
-        {!review && <div className="flex justify-end"><Button onClick={submitRevision} disabled={busy || revision.trim().length < 10}><Send className="h-4 w-4" />{busy ? "Reviewing…" : "Submit revision"}</Button></div>}
+        {!review && <div className="flex flex-wrap justify-between gap-3"><VoiceButton value={revision} onChange={(v) => onChange({ ...state, revision: v })} disabled={busy} /><Button className="ml-auto" onClick={submitRevision} disabled={busy || revision.trim().length < 10}><Send className="h-4 w-4" />{busy ? "Reviewing…" : "Submit revision"}</Button></div>}
         {review && <div className="space-y-3 rounded-lg bg-secondary p-4">
           <p className="font-mono text-xs uppercase tracking-widest text-primary">Adaptability {review.adaptabilityScore} / 5</p>
           <p className="text-sm"><span className="font-medium">What improved: </span>{review.whatImproved}</p>

@@ -1,9 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Check, RotateCcw, Sparkles, Target } from "lucide-react";
+import { ArrowRight, Check, PenLine, RotateCcw, Send, Sparkles, Target } from "lucide-react";
+import { Textarea } from "@/components/ui/textarea";
+import { VoiceButton } from "@/components/app/VoiceButton";
 import { OpenPractice } from "@/components/app/OpenPractice";
 import { useServerFn } from "@tanstack/react-start";
-import { generateProblemLabChallengeServer } from "@/lib/problem-lab.functions";
+import { generateProblemLabChallengeServer, reviewStepAnswerServer } from "@/lib/problem-lab.functions";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/app/AppNav";
 import { Button } from "@/components/ui/button";
@@ -12,7 +14,7 @@ import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
 import { meta } from "@/components/app/GameShell";
 import { getProblemLabLlmFeedback, type ProblemLabLlmFeedback } from "@/lib/placeholders";
-import { emptyOpenPractice, readPracticeSession, savePracticeSession, type Challenge, type PracticeMode } from "@/lib/practice-session";
+import { emptyOpenPractice, emptyOwnAnswer, type OwnAnswer, readPracticeSession, savePracticeSession, type Challenge, type PracticeMode } from "@/lib/practice-session";
 
 export const Route = createFileRoute("/practice")({
   head: () => meta("Problem lab", "Practise defining problems, finding causes and choosing sensible next steps."),
@@ -82,6 +84,9 @@ function ProblemLab() {
   const [complete, setComplete] = useState(false);
   const [feedback, setFeedback] = useState<ProblemLabLlmFeedback | null>(null);
   const [loadingFeedback, setLoadingFeedback] = useState(false);
+  const [own, setOwn] = useState<OwnAnswer>(emptyOwnAnswer);
+  const [reviewingOwn, setReviewingOwn] = useState(false);
+  const reviewStep = useServerFn(reviewStepAnswerServer);
   const challenge = challenges[challengeIndex];
   const step = challenge?.steps[stepIndex];
 
@@ -90,28 +95,41 @@ function ProblemLab() {
     if (saved) {
       setChallenges(saved.challenges); setChallengeIndex(saved.challengeIndex);
       setStepIndex(saved.stepIndex); setPicked(saved.picked); setCorrect(saved.correct);
-      setComplete(saved.complete); setFeedback(saved.feedback); setOpen(saved.open); setSavedMode(saved.mode);
+      setComplete(saved.complete); setFeedback(saved.feedback); setOpen(saved.open); setSavedMode(saved.mode); setOwn(saved.own ?? emptyOwnAnswer());
     }
     setReady(true);
   }, []);
 
   useEffect(() => {
     if (!ready || generating || freshPending || search.fresh) return;
-    savePracticeSession({ version: 1, challenges, challengeIndex, mode, stepIndex, picked, correct, complete, feedback, open });
-  }, [ready, generating, freshPending, search.fresh, challenges, challengeIndex, mode, stepIndex, picked, correct, complete, feedback, open]);
+    savePracticeSession({ version: 1, challenges, challengeIndex, mode, stepIndex, picked, correct, complete, feedback, open, own });
+  }, [ready, generating, freshPending, search.fresh, challenges, challengeIndex, mode, stepIndex, picked, correct, complete, feedback, open, own]);
 
   function choose(index: number) {
-    if (picked !== null || !step) return;
+    if (picked !== null || own.review || !step) return;
+    setOwn(emptyOwnAnswer());
     setPicked(index);
     if (index === step.answer) setCorrect((n) => n + 1);
   }
 
+  async function submitOwn() {
+    if (!challenge || !step) return;
+    setReviewingOwn(true);
+    try {
+      const r = await reviewStep({ data: { scenario: challenge.scenario, stage: step.stage, prompt: step.prompt, technique: step.technique, answer: own.text } });
+      if (r.review) { const review = r.review; setOwn((o) => ({ ...o, review })); if (review.score >= 3) setCorrect((n) => n + 1); }
+      else toast.error(r.error ?? "Couldn't review your answer.");
+    } catch { toast.error("Write at least a sentence or two, then try again."); } finally { setReviewingOwn(false); }
+  }
+
   async function next() {
     if (!challenge || !step) return;
+    const ownSound = !!own.review && own.review.score >= 3;
+    setOwn(emptyOwnAnswer());
     if (stepIndex === challenge.steps.length - 1) {
       setComplete(true);
       setLoadingFeedback(true);
-      const result = await getProblemLabLlmFeedback({ correct: correct + (picked === step.answer ? 1 : 0), total: challenge.steps.length, techniques: challenge.steps.map((item) => item.technique) });
+      const result = await getProblemLabLlmFeedback({ correct: ownSound ? correct : correct + (picked === step.answer ? 1 : 0), total: challenge.steps.length, techniques: challenge.steps.map((item) => item.technique) });
       setFeedback(result);
       setLoadingFeedback(false);
     }
@@ -127,7 +145,7 @@ function ProblemLab() {
     setChallenges((list) => [...list, created]);
     setChallengeIndex(challenges.length);
     setOpen({ critique: emptyOpenPractice(), socratic: emptyOpenPractice() });
-    setStepIndex(0); setPicked(null); setCorrect(0); setComplete(false); setFeedback(null); setLoadingFeedback(false);
+    setStepIndex(0); setPicked(null); setCorrect(0); setComplete(false); setFeedback(null); setLoadingFeedback(false); setOwn(emptyOwnAnswer());
   }
 
   async function newChallenge(fresh = false) {
@@ -143,7 +161,7 @@ function ProblemLab() {
       setChallenges((list) => [...list, created]);
       setChallengeIndex(challenges.length);
       setOpen({ critique: emptyOpenPractice(), socratic: emptyOpenPractice() });
-      setStepIndex(0); setPicked(null); setCorrect(0); setComplete(false); setFeedback(null); setLoadingFeedback(false);
+      setStepIndex(0); setPicked(null); setCorrect(0); setComplete(false); setFeedback(null); setLoadingFeedback(false); setOwn(emptyOwnAnswer());
     } catch {
       if (fresh) { applyLocalFallback(); toast.message("Showing a practice problem while new ones are unavailable."); }
       else toast.error("Couldn't create a new challenge right now.");
@@ -166,7 +184,7 @@ function ProblemLab() {
       setChallengeIndex((n) => (n + 1) % challenges.length);
       setOpen({ critique: emptyOpenPractice(), socratic: emptyOpenPractice() });
     }
-    setStepIndex(0); setPicked(null); setCorrect(0); setComplete(false); setFeedback(null); setLoadingFeedback(false);
+    setStepIndex(0); setPicked(null); setCorrect(0); setComplete(false); setFeedback(null); setLoadingFeedback(false); setOwn(emptyOwnAnswer());
   }
 
   if (freshPending) return <p role="status" className="mx-auto max-w-4xl py-16 text-center text-muted-foreground">Creating a fresh problem for you…</p>;
@@ -219,7 +237,7 @@ function ProblemLab() {
               const isAnswer = index === step.answer;
               const isPicked = index === picked;
               return (
-                <button key={option} onClick={() => choose(index)} disabled={picked !== null}
+                <button key={option} onClick={() => choose(index)} disabled={picked !== null || !!own.review || reviewingOwn}
                   className={cn("flex w-full items-start gap-3 rounded-lg border-2 bg-card p-4 text-left transition-colors", picked === null && "hover:border-primary", picked !== null && isAnswer && "border-success bg-success/10", isPicked && !isAnswer && "border-destructive bg-destructive/10")}>
                   <span className={cn("mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border font-mono text-xs", picked !== null && isAnswer && "border-success bg-success text-primary-foreground")}>{picked !== null && isAnswer ? <Check className="h-4 w-4" /> : String.fromCharCode(65 + index)}</span>
                   <span>{option}</span>
@@ -227,8 +245,21 @@ function ProblemLab() {
               );
             })}
           </div>
+          {picked === null && !own.writing && <button onClick={() => setOwn({ ...own, writing: true })} className="flex w-full items-center gap-3 rounded-lg border-2 border-dashed bg-card p-4 text-left transition-colors hover:border-primary"><PenLine className="h-5 w-5 shrink-0 text-primary" /><span><span className="font-medium">Write my own response</span><span className="block text-sm text-muted-foreground">Answer in your own words, typed or spoken, and get coached on it.</span></span></button>}
+          {picked === null && own.writing && <div className="space-y-3 rounded-lg border-2 border-primary/40 bg-card p-4">
+            <p className="text-sm text-muted-foreground">Use <span className="font-medium text-foreground">{step.technique}</span>: {step.stage === "Define" ? "state the problem in measurable terms before any solution." : step.stage === "Diagnose" ? "list possible causes and the evidence that would confirm or rule each out." : "propose a small, reversible step and how you'll measure it."}</p>
+            <Textarea aria-label="Your own response" value={own.text} onChange={(e) => setOwn({ ...own, text: e.target.value })} disabled={!!own.review || reviewingOwn} rows={4} placeholder="In my own words…" />
+            {!own.review && <div className="flex flex-wrap justify-between gap-3"><div className="flex gap-2"><VoiceButton value={own.text} onChange={(v) => setOwn((o) => ({ ...o, text: v }))} disabled={reviewingOwn} /><Button variant="ghost" size="sm" onClick={() => setOwn(emptyOwnAnswer())} disabled={reviewingOwn}>Back to options</Button></div><Button onClick={submitOwn} disabled={reviewingOwn || own.text.trim().length < 10}><Send className="h-4 w-4" />{reviewingOwn ? "Reviewing…" : "Get feedback"}</Button></div>}
+            {own.review && <div className="space-y-2 rounded-lg bg-secondary p-4 text-sm">
+              <p className="font-mono text-xs uppercase tracking-widest text-primary">Your answer · {own.review.score} / 5 · {own.review.score >= 3 ? "Sound reasoning" : "Needs work"}</p>
+              <p><span className="font-medium">What worked: </span>{own.review.strength}</p>
+              <p><span className="font-medium">Blind spot: </span>{own.review.blindSpot}</p>
+              <p><span className="font-medium">Apply {step.technique}: </span>{own.review.techniqueTip}</p>
+              <p className="text-muted-foreground"><span className="font-medium text-foreground">Model answer: </span>{step.options[step.answer]}</p>
+            </div>}
+          </div>}
           {picked !== null && <div className="rounded-lg border-l-4 border-primary bg-secondary p-4"><p className="font-medium">{picked === step.answer ? "Sound choice" : "A better approach is highlighted"}</p><p className="mt-1 text-sm text-muted-foreground">{step.explanation}</p></div>}
-          <div className="flex justify-end"><Button onClick={next} disabled={picked === null}>{stepIndex === challenge.steps.length - 1 ? "See result" : "Next step"}<ArrowRight className="h-4 w-4" /></Button></div>
+          <div className="flex justify-end"><Button onClick={next} disabled={picked === null && !own.review}>{stepIndex === challenge.steps.length - 1 ? "See result" : "Next step"}<ArrowRight className="h-4 w-4" /></Button></div>
         </CardContent></Card>
       )}
       <p className="mt-6 text-center text-sm text-muted-foreground">Want to understand the method? <Link to="/learn" className="text-primary underline">Explore the technique library</Link></p>

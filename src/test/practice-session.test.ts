@@ -43,3 +43,12 @@ describe("continuing the previous problem", () => {
     expect(savePracticeSession({ ...snapshot(), challengeIndex: 10 })).toBe(false);
   });
 });
+import { describe as d2, it as i2, expect as e2 } from "vitest";
+import { readPracticeSession as rps, savePracticeSession as sps, emptyOpenPractice as eop } from "@/lib/practice-session";
+d2("own-words answers", () => {
+  i2("saves and restores a written answer with its review", () => {
+    const own = { writing: true, text: "Measure weekend footfall first", review: { score: 4, strength: "a", blindSpot: "b", techniqueTip: "c" } };
+    e2(sps({ version: 1, challenges: [{ id: "x", title: "t", scenario: "s", steps: [{ stage: "Define", prompt: "p", options: ["a", "b"], answer: 0, explanation: "e", technique: "t" }] }], challengeIndex: 0, mode: "guided", stepIndex: 0, picked: null, correct: 1, complete: false, feedback: null, open: { critique: eop(), socratic: eop() }, own })).toBe(true);
+    e2(rps()?.own).toEqual(own);
+  });
+});

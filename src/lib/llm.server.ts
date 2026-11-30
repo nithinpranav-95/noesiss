@@ -160,3 +160,25 @@ export async function reviewTwistResponse(input: { scenario: string; approach: s
     parse: (v) => TwistReviewSchema.parse(v),
   });
 }
+
+export const StepReviewSchema = z.object({
+  score: z.number().min(1).max(5),
+  strength: z.string().min(1),
+  blindSpot: z.string().min(1),
+  techniqueTip: z.string().min(1),
+});
+export type StepReview = z.infer<typeof StepReviewSchema>;
+const stepReviewJsonSchema: JsonSchema = {
+  type: "object", additionalProperties: false, required: ["score", "strength", "blindSpot", "techniqueTip"],
+  properties: { score: { type: "number" }, strength: str, blindSpot: str, techniqueTip: str },
+};
+
+export async function reviewStepAnswer(input: { scenario: string; stage: string; prompt: string; technique: string; answer: string }): Promise<StepReview | null> {
+  return generateJson({
+    name: "step_review",
+    system: "You are a kind but rigorous problem-solving coach. The learner answered one step of an exercise in their own words instead of picking an option. Judge their actual text against the step's question and technique. score 1-5 (3+ means a sound answer). strength: one specific thing done well. blindSpot: one concrete gap or untested assumption. techniqueTip: one sentence showing how to apply the named technique to this scenario. If off-topic or empty, score 1 and say so.",
+    input: `Scenario: ${input.scenario}\nStage: ${input.stage}\nQuestion: ${input.prompt}\nTechnique: ${input.technique}\n\nLearner's answer:\n${input.answer}`,
+    schema: stepReviewJsonSchema,
+    parse: (v) => StepReviewSchema.parse(v),
+  });
+}

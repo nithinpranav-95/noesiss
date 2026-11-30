@@ -11,6 +11,8 @@ const critiqueSchema = z.object({
   technique: z.string(), techniqueWalkthrough: z.array(z.string()), betterFirstMove: z.string(), twist: z.string(),
 });
 const reviewSchema = z.object({ adaptabilityScore: z.number(), whatImproved: z.string(), stillMissing: z.string(), keyLesson: z.string() });
+const stepReviewSchema = z.object({ score: z.number(), strength: z.string(), blindSpot: z.string(), techniqueTip: z.string() });
+const ownSchema = z.object({ writing: z.boolean(), text: z.string(), review: stepReviewSchema.nullable() });
 const openSchema = z.object({ approach: z.string(), revision: z.string(), critique: critiqueSchema.nullable(), review: reviewSchema.nullable() });
 const sessionSchema = z.object({
   version: z.literal(1), challenges: z.array(challengeSchema).min(1), challengeIndex: z.number().int().nonnegative(),
@@ -18,6 +20,7 @@ const sessionSchema = z.object({
   picked: z.number().int().nonnegative().nullable(), correct: z.number().int().nonnegative(),
   complete: z.boolean(), feedback: feedbackSchema.nullable(),
   open: z.object({ critique: openSchema, socratic: openSchema }),
+  own: ownSchema.optional(),
 }).refine((session) => {
   const step = session.challenges[session.challengeIndex]?.steps[session.stepIndex];
   return !!step && (session.picked === null || session.picked < step.options.length);
@@ -27,6 +30,8 @@ export type PracticeSession = z.infer<typeof sessionSchema>;
 export type OpenPracticeState = z.infer<typeof openSchema>;
 export type PracticeMode = PracticeSession["mode"];
 export type Challenge = z.infer<typeof challengeSchema>;
+export type OwnAnswer = z.infer<typeof ownSchema>;
+export const emptyOwnAnswer = (): OwnAnswer => ({ writing: false, text: "", review: null });
 export const emptyOpenPractice = (): OpenPracticeState => ({ approach: "", revision: "", critique: null, review: null });
 export const PRACTICE_SESSION_KEY = "noesis.practice-session.v1";
 
