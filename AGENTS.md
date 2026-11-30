@@ -40,3 +40,4 @@ use the editor.
 - Persist the latest Problem Lab snapshot through the validated browser-only `practice-session` helper after hydration; keep open responses controlled by the route. Why: resuming restores the generated scenario, selected format, answers and feedback without another AI request.
 - The user's external Supabase project is reached only through `src/integrations/external/client.ts`; Lovable Cloud remains the primary backend. Why: keep both connections without touching managed Cloud files.
 - Guided Problem Lab steps accept an own-words answer (`own` in the practice session) reviewed by `reviewStepAnswerServer`; a score of 3+ counts as a sound choice. Voice input is free browser dictation via `VoiceButton`, hidden when unsupported. Why: no audio API cost.
+- Colors and fonts come only from tokens in `src/styles.css` (fonts loaded via `<link>` in `__root.tsx`); shared ui components carry the editorial look. Why: one design system for every screen.
