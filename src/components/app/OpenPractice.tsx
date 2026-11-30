@@ -11,7 +11,8 @@ import { VoiceButton } from "@/components/app/VoiceButton";
 
 const prompts = ["What is the real problem, in measurable terms?", "What are you assuming?", "What would you check first, and what would prove you wrong?"];
 
-export function OpenPractice({ scenario, socratic, onNext, state, onChange }: { scenario: string; socratic: boolean; onNext: () => void; state: OpenPracticeState; onChange: (state: OpenPracticeState) => void }) {
+type CompleteResult = { score: number; feedback: unknown; answers: { stage: string; technique: string | null; answer: string; sound: boolean }[]; adaptability?: number };
+export function OpenPractice({ scenario, socratic, onNext, state, onChange, onComplete, nextTitle, saved }: { scenario: string; socratic: boolean; onNext: () => void; state: OpenPracticeState; onChange: (state: OpenPracticeState) => void; onComplete?: (r: CompleteResult) => void; nextTitle?: string | undefined; saved?: "idle" | "saving" | "saved" | "error" }) {
   const critiqueFn = useServerFn(critiqueApproachServer);
   const twistFn = useServerFn(reviewTwistServer);
   const { approach, revision, critique, review } = state;
@@ -21,7 +22,10 @@ export function OpenPractice({ scenario, socratic, onNext, state, onChange }: { 
     setBusy(true);
     try {
       const r = await critiqueFn({ data: { scenario, approach } });
-      if (r.critique) onChange({ ...state, critique: r.critique }); else toast.error(r.error ?? "Couldn't review your approach.");
+      if (r.critique) {
+        onChange({ ...state, critique: r.critique });
+        if (!socratic) onComplete?.({ score: r.critique.score, feedback: r.critique, answers: [{ stage: "Approach", technique: r.critique.technique, answer: approach, sound: r.critique.score >= 3 }] });
+      } else toast.error(r.error ?? "Couldn't review your approach.");
     } catch { toast.error("Write at least a sentence or two, then try again."); } finally { setBusy(false); }
   }
   async function submitRevision() {
@@ -29,7 +33,11 @@ export function OpenPractice({ scenario, socratic, onNext, state, onChange }: { 
     setBusy(true);
     try {
       const r = await twistFn({ data: { scenario, approach, twist: critique.twist, revision } });
-      if (r.review) onChange({ ...state, review: r.review }); else toast.error(r.error ?? "Couldn't review your revision.");
+      if (r.review) {
+        onChange({ ...state, review: r.review });
+        onComplete?.({ score: Math.round(((critique.score + r.review.adaptabilityScore) / 2) * 10) / 10, adaptability: r.review.adaptabilityScore, feedback: { critique, review: r.review },
+          answers: [{ stage: "Approach", technique: critique.technique, answer: approach, sound: critique.score >= 3 }, { stage: "Revision", technique: null, answer: revision, sound: r.review.adaptabilityScore >= 3 }] });
+      } else toast.error(r.error ?? "Couldn't review your revision.");
     } catch { toast.error("Write at least a sentence or two, then try again."); } finally { setBusy(false); }
   }
   function restart() { onChange(emptyOpenPractice()); }
@@ -68,6 +76,8 @@ export function OpenPractice({ scenario, socratic, onNext, state, onChange }: { 
         </div>}
       </CardContent></Card>}
 
+      {critique && (!socratic || review) && saved && saved !== "idle" && <p role="status" className="text-center text-xs text-muted-foreground">{saved === "saving" ? "Saving to your progress…" : saved === "saved" ? "Saved to your progress." : "Couldn't save this session."}</p>}
+      {critique && (!socratic || review) && nextTitle && <p className="rounded-lg border-l-4 border-primary bg-secondary p-3 text-sm"><span className="font-medium">Recommended next: </span>{nextTitle}</p>}
       {critique && (!socratic || review) && <div className="flex flex-wrap justify-center gap-3">
         <Button variant="outline" onClick={restart}><RotateCcw className="h-4 w-4" />Try again</Button>
         <Button onClick={() => { restart(); onNext(); }}>Next challenge <ArrowRight className="h-4 w-4" /></Button>

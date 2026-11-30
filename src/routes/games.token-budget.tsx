@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { saveSessionServer } from "@/lib/progress.functions";
+import { getLearnerId } from "@/lib/learner";
 import { Check, Coins, LockKeyhole, RotateCcw, Search, Unlock } from "lucide-react";
 import { GameShell, meta } from "@/components/app/GameShell";
 import { Button } from "@/components/ui/button";
@@ -46,7 +49,23 @@ function InvestigationBudget() {
   const canDiagnose = revealedIds.length >= MINIMUM_CLUES_FOR_DIAGNOSIS;
   const hasStrongSupport = revealed.has("pos") && revealed.has("market");
 
+  const saveSession = useServerFn(saveSessionServer);
+  const startedAt = useRef(Date.now());
+
+  function diagnose(id: string) {
+    setDiagnosis(id);
+    const right = id === correctDiagnosis;
+    const score = right ? (hasStrongSupport ? 5 : 3) : 1;
+    const answers = [
+      { stage: "Hypothesis", technique: "Hypothesis-driven problem solving", answer: hypotheses.find((h) => h.id === hypothesis)?.label ?? "", sound: hypothesis === "traffic" },
+      { stage: "Investigate", technique: "Evidence gathering", answer: revealedIds.join(", "), sound: hasStrongSupport },
+      { stage: "Diagnose", technique: "Claim–Evidence–Reasoning", answer: diagnoses.find((d) => d.id === id)?.label ?? "", sound: right },
+    ];
+    void saveSession({ data: { learnerId: getLearnerId(), activityType: "game", itemId: "token-budget", itemTitle: "Investigation budget", pathway: "daily_drill", mode: null, answers, score, techniques: ["Hypothesis-driven problem solving", "Evidence gathering", "Claim–Evidence–Reasoning"], durationSeconds: Math.min(86400, Math.round((Date.now() - startedAt.current) / 1000)), feedback: { right, hasStrongSupport } } }).catch(() => undefined);
+  }
+
   function reset() {
+    startedAt.current = Date.now();
     setHypothesis(null);
     setRevealedIds([]);
     setDiagnosis(null);
@@ -131,7 +150,7 @@ function InvestigationBudget() {
             const picked = diagnosis === item.id;
             const answer = item.id === correctDiagnosis;
             return (
-              <button key={item.id} disabled={!canDiagnose || diagnosis !== null} onClick={() => setDiagnosis(item.id)} className={cn("flex w-full items-start gap-3 border-2 bg-card p-4 text-left transition-colors enabled:hover:border-primary disabled:cursor-not-allowed", diagnosis !== null && answer && "border-success bg-success/10", picked && !answer && "border-destructive bg-destructive/10", !canDiagnose && "opacity-50")}>
+              <button key={item.id} disabled={!canDiagnose || diagnosis !== null} onClick={() => diagnose(item.id)} className={cn("flex w-full items-start gap-3 border-2 bg-card p-4 text-left transition-colors enabled:hover:border-primary disabled:cursor-not-allowed", diagnosis !== null && answer && "border-success bg-success/10", picked && !answer && "border-destructive bg-destructive/10", !canDiagnose && "opacity-50")}>
                 <span className={cn("mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border font-mono text-xs", diagnosis !== null && answer && "border-success bg-success text-primary-foreground")}>{diagnosis !== null && answer ? <Check className="h-4 w-4" /> : String.fromCharCode(65 + index)}</span>
                 <span>{item.label}</span>
               </button>

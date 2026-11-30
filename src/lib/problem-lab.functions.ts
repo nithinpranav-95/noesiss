@@ -46,15 +46,29 @@ export const reviewStepAnswerServer = createServerFn({ method: "POST" })
   });
 
 const libraryStep = z.object({ stage: z.string(), prompt: z.string(), technique: z.string(), options: z.array(z.string()).length(3), answer: z.number().int().min(0).max(2), explanation: z.string() });
+async function readLibrary() {
+  const { getExternalSupabase } = await import("@/integrations/external/client");
+  const { problemMeta } = await import("./pathways");
+  const { data: rows, error } = await getExternalSupabase().from("problem_scenarios").select("id,title,scenario,steps,category,difficulty,recommended_framework_id");
+  if (error || !rows) { console.error("problem library read failed", error?.message); return null; }
+  return (rows as { id: string; title: string; scenario: string; steps: unknown; category: string | null; difficulty: string | null; recommended_framework_id: string | null }[])
+    .flatMap((r) => { const s = z.array(libraryStep).length(3).safeParse(r.steps); return s.success ? [{ id: r.id, title: r.title, scenario: r.scenario, steps: s.data, meta: problemMeta(r) }] : []; });
+}
+
+const pathwayInput = z.enum(["consulting", "systems", "daily_drill"]).optional();
 export const pickLibraryChallengeServer = createServerFn({ method: "POST" })
-  .inputValidator(z.object({ avoidIds: z.array(z.string()).max(200) }))
+  .inputValidator(z.object({ avoidIds: z.array(z.string()).max(200), pathway: pathwayInput, weakFrameworks: z.array(z.string().max(100)).max(20).optional(), id: z.string().max(200).optional() }))
   .handler(async ({ data }) => {
-    const { getExternalSupabase } = await import("@/integrations/external/client");
-    const { data: rows, error } = await getExternalSupabase().from("problem_scenarios").select("id,title,scenario,steps");
-    if (error || !rows) { console.error("problem library read failed", error?.message); return { challenge: null }; }
-    const valid = (rows as { id: string; title: string; scenario: string; steps: unknown }[])
-      .flatMap((r) => { const s = z.array(libraryStep).length(3).safeParse(r.steps); return s.success ? [{ id: r.id, title: r.title, scenario: r.scenario, steps: s.data }] : []; });
-    const unseen = valid.filter((r) => !data.avoidIds.includes(r.id));
-    const pool = unseen.length ? unseen : valid;
-    return { challenge: pool[Math.floor(Math.random() * pool.length)] ?? null };
+    const library = await readLibrary();
+    if (!library) return { challenge: null };
+    if (data.id) return { challenge: library.find((p) => p.id === data.id) ?? null };
+    const { recommendNext } = await import("./pathways");
+    return { challenge: recommendNext(library, { pathway: data.pathway, seenIds: data.avoidIds, weakFrameworks: data.weakFrameworks }) };
+  });
+
+export const listLibraryServer = createServerFn({ method: "GET" })
+  .handler(async () => {
+    const library = await readLibrary();
+    if (!library) return { problems: [], error: "The problem library is unavailable right now." };
+    return { problems: library.map(({ id, title, meta }) => ({ id, title, meta })), error: null };
   });

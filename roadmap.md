@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Save every completed Problem Lab and Investigation budget session, show real progress stats, and add pathway/difficulty/framework filters with a next-problem recommendation.
+
 
 - [x] Add an interactive token-budget investigation example to Reasoning Games and verify its budget rules and browser flow.
 

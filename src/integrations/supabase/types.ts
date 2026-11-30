@@ -250,6 +250,142 @@ export type Database = {
         }
         Relationships: []
       }
+      practice_sessions: {
+        Row: {
+          activity_type: string
+          answers: Json
+          created_at: string
+          duration_seconds: number
+          feedback: Json | null
+          id: string
+          item_id: string
+          item_title: string
+          learner_id: string
+          mode: string | null
+          pathway: string
+          score: number
+          techniques: string[]
+        }
+        Insert: {
+          activity_type: string
+          answers?: Json
+          created_at?: string
+          duration_seconds?: number
+          feedback?: Json | null
+          id?: string
+          item_id: string
+          item_title?: string
+          learner_id: string
+          mode?: string | null
+          pathway?: string
+          score?: number
+          techniques?: string[]
+        }
+        Update: {
+          activity_type?: string
+          answers?: Json
+          created_at?: string
+          duration_seconds?: number
+          feedback?: Json | null
+          id?: string
+          item_id?: string
+          item_title?: string
+          learner_id?: string
+          mode?: string | null
+          pathway?: string
+          score?: number
+          techniques?: string[]
+        }
+        Relationships: []
+      }
+      problem_attempts: {
+        Row: {
+          answer: string
+          created_at: string
+          id: string
+          learner_id: string
+          session_id: string
+          sound: boolean
+          stage: string
+          step_index: number
+          technique: string | null
+        }
+        Insert: {
+          answer?: string
+          created_at?: string
+          id?: string
+          learner_id: string
+          session_id: string
+          sound?: boolean
+          stage?: string
+          step_index?: number
+          technique?: string | null
+        }
+        Update: {
+          answer?: string
+          created_at?: string
+          id?: string
+          learner_id?: string
+          session_id?: string
+          sound?: boolean
+          stage?: string
+          step_index?: number
+          technique?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "problem_attempts_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "practice_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      problem_scores: {
+        Row: {
+          adaptability: number | null
+          clarity: number | null
+          created_at: string
+          evidence: number | null
+          id: string
+          learner_id: string
+          logic: number | null
+          overall: number
+          session_id: string
+        }
+        Insert: {
+          adaptability?: number | null
+          clarity?: number | null
+          created_at?: string
+          evidence?: number | null
+          id?: string
+          learner_id: string
+          logic?: number | null
+          overall?: number
+          session_id: string
+        }
+        Update: {
+          adaptability?: number | null
+          clarity?: number | null
+          created_at?: string
+          evidence?: number | null
+          id?: string
+          learner_id?: string
+          logic?: number | null
+          overall?: number
+          session_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "problem_scores_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "practice_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       scores: {
         Row: {
           adaptability: number | null
@@ -353,6 +489,57 @@ export type Database = {
           difficulty?: number | null
           id?: string
           title?: string
+        }
+        Relationships: []
+      }
+      user_progress: {
+        Row: {
+          average_score: number
+          id: string
+          last_practised_at: string | null
+          learner_id: string
+          technique: string
+          times_practised: number
+        }
+        Insert: {
+          average_score?: number
+          id?: string
+          last_practised_at?: string | null
+          learner_id: string
+          technique: string
+          times_practised?: number
+        }
+        Update: {
+          average_score?: number
+          id?: string
+          last_practised_at?: string | null
+          learner_id?: string
+          technique?: string
+          times_practised?: number
+        }
+        Relationships: []
+      }
+      user_streaks: {
+        Row: {
+          current_streak: number
+          last_active_date: string | null
+          learner_id: string
+          longest_streak: number
+          updated_at: string
+        }
+        Insert: {
+          current_streak?: number
+          last_active_date?: string | null
+          learner_id: string
+          longest_streak?: number
+          updated_at?: string
+        }
+        Update: {
+          current_streak?: number
+          last_active_date?: string | null
+          learner_id?: string
+          longest_streak?: number
+          updated_at?: string
         }
         Relationships: []
       }

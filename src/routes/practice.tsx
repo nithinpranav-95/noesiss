@@ -6,6 +6,11 @@ import { VoiceButton } from "@/components/app/VoiceButton";
 import { OpenPractice } from "@/components/app/OpenPractice";
 import { useServerFn } from "@tanstack/react-start";
 import { generateProblemLabChallengeServer, pickLibraryChallengeServer, reviewStepAnswerServer } from "@/lib/problem-lab.functions";
+import { saveSessionServer } from "@/lib/progress.functions";
+import { getLearnerId } from "@/lib/learner";
+import { isPathway, pathwayLabel, type Pathway } from "@/lib/pathways";
+import { PathwayBrowser, frameworkName } from "@/components/app/PathwayBrowser";
+import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/app/AppNav";
 import { Button } from "@/components/ui/button";
@@ -18,10 +23,13 @@ import { emptyOpenPractice, emptyOwnAnswer, type OwnAnswer, readPracticeSession,
 
 export const Route = createFileRoute("/practice")({
   head: () => meta("Problem lab", "Practise defining problems, finding causes and choosing sensible next steps."),
-  validateSearch: (search: Record<string, unknown>): { mode?: Mode; fresh?: boolean } => {
+  validateSearch: (search: Record<string, unknown>): { mode?: Mode; fresh?: boolean; pathway?: Pathway; problem?: string } => {
     const m = search["mode"];
+    const pw = search["pathway"];
+    const pr = search["problem"];
+    const extra = { ...(isPathway(pw) ? { pathway: pw } : {}), ...(typeof pr === "string" && pr ? { problem: pr } : {}) };
     const fresh = search["fresh"] === true || search["fresh"] === "true" || search["fresh"] === 1 || search["fresh"] === "1";
-    return { ...(m === "critique" || m === "socratic" || m === "guided" ? { mode: m } : {}), ...(fresh ? { fresh: true } : {}) };
+    return { ...extra, ...(m === "critique" || m === "socratic" || m === "guided" ? { mode: m } : {}), ...(fresh ? { fresh: true } : {}) };
   },
   component: ProblemLab,
 });
@@ -90,6 +98,40 @@ function ProblemLab() {
   const reviewStep = useServerFn(reviewStepAnswerServer);
   const challenge = challenges[challengeIndex];
   const step = challenge?.steps[stepIndex];
+  const saveSession = useServerFn(saveSessionServer);
+  const queryClient = useQueryClient();
+  const [answers, setAnswers] = useState<{ stage: string; technique: string | null; answer: string; sound: boolean }[]>([]);
+  const startedAt = useRef(Date.now());
+  const [nextUp, setNextUp] = useState<Challenge | null>(null);
+  const [savedState, setSavedState] = useState<"idle" | "saving" | "saved" | "error">("idle");
+  const [browsing, setBrowsing] = useState(false);
+  const pathway = search.pathway ?? challenge?.meta?.pathway;
+  useEffect(() => { setAnswers([]); startedAt.current = Date.now(); setNextUp(null); setSavedState("idle"); }, [challenge?.id]);
+
+  async function record(input: { mode: Mode; score: number; feedback: unknown; answers: typeof answers; adaptability?: number }) {
+    if (!challenge) return;
+    setSavedState("saving");
+    const techniques = [...new Set([...(challenge.meta?.frameworks ?? []).map(frameworkName), ...challenge.steps.map((s) => s.technique)])];
+    const libId = challenge.id.replace(/^lib-\d+-/, "");
+    try {
+      const r = await saveSession({ data: { learnerId: getLearnerId(), activityType: "problem_lab", itemId: libId, itemTitle: challenge.title, pathway: challenge.meta?.pathway ?? "daily_drill", mode: input.mode, answers: input.answers, score: Math.max(0, Math.min(5, input.score)), techniques, durationSeconds: Math.min(86400, Math.round((Date.now() - startedAt.current) / 1000)), feedback: input.feedback ?? null, ...(input.adaptability !== undefined ? { breakdown: { adaptability: input.adaptability } } : {}) } });
+      setSavedState(r.ok ? "saved" : "error");
+      void queryClient.invalidateQueries({ queryKey: ["progress"] });
+    } catch { setSavedState("error"); }
+    const seen = challenges.map((c) => c.id.replace(/^lib-\d+-/, ""));
+    const weak = input.score < 3 ? challenge.meta?.frameworks : undefined;
+    const lib = await pickLibrary({ data: { avoidIds: seen.slice(-200), pathway: challenge.meta?.pathway ?? search.pathway, weakFrameworks: weak } }).catch(() => ({ challenge: null }));
+    if (lib.challenge) setNextUp(lib.challenge);
+  }
+
+  function loadChallenge(c: Challenge) {
+    const created: Challenge = { ...c, id: `lib-${Date.now()}-${c.id}` };
+    setChallenges((list) => [...list, created]);
+    setChallengeIndex(challenges.length);
+    setOpen({ critique: emptyOpenPractice(), socratic: emptyOpenPractice() });
+    setStepIndex(0); setPicked(null); setCorrect(0); setComplete(false); setFeedback(null); setLoadingFeedback(false); setOwn(emptyOwnAnswer());
+  }
+  function startNext() { if (nextUp) loadChallenge(nextUp); else void newChallenge(); }
 
   useEffect(() => {
     const saved = readPracticeSession();
@@ -126,6 +168,9 @@ function ProblemLab() {
   async function next() {
     if (!challenge || !step) return;
     const ownSound = !!own.review && own.review.score >= 3;
+    const stepRecord = { stage: step.stage, technique: step.technique, answer: own.review ? own.text : (picked !== null ? step.options[picked] ?? "" : ""), sound: own.review ? ownSound : picked === step.answer };
+    const allAnswers = [...answers, stepRecord];
+    setAnswers(allAnswers);
     setOwn(emptyOwnAnswer());
     if (stepIndex === challenge.steps.length - 1) {
       setComplete(true);
@@ -133,6 +178,7 @@ function ProblemLab() {
       const result = await getProblemLabLlmFeedback({ correct: ownSound ? correct : correct + (picked === step.answer ? 1 : 0), total: challenge.steps.length, techniques: challenge.steps.map((item) => item.technique) });
       setFeedback(result);
       setLoadingFeedback(false);
+      void record({ mode: "guided", score: result.score, feedback: result, answers: allAnswers });
     }
     else { setStepIndex((n) => n + 1); setPicked(null); }
   }
@@ -149,19 +195,12 @@ function ProblemLab() {
     setStepIndex(0); setPicked(null); setCorrect(0); setComplete(false); setFeedback(null); setLoadingFeedback(false); setOwn(emptyOwnAnswer());
   }
 
-  async function newChallenge(fresh = false) {
+  async function newChallenge(fresh = false, opts: { id?: string; pathway?: Pathway } = {}) {
     setGenerating(true);
     try {
       const seen = challenges.map((c) => c.id.replace(/^lib-\d+-/, ""));
-      const lib = await pickLibrary({ data: { avoidIds: seen.slice(-200) } }).catch(() => ({ challenge: null }));
-      if (lib.challenge) {
-        const created: Challenge = { ...lib.challenge, id: `lib-${Date.now()}-${lib.challenge.id}` };
-        setChallenges((list) => [...list, created]);
-        setChallengeIndex(challenges.length);
-        setOpen({ critique: emptyOpenPractice(), socratic: emptyOpenPractice() });
-        setStepIndex(0); setPicked(null); setCorrect(0); setComplete(false); setFeedback(null); setLoadingFeedback(false); setOwn(emptyOwnAnswer());
-        return;
-      }
+      const lib = await pickLibrary({ data: { avoidIds: seen.slice(-200), pathway: opts.pathway ?? search.pathway, id: opts.id } }).catch(() => ({ challenge: null }));
+      if (lib.challenge) { loadChallenge(lib.challenge); return; }
       const result = await generateChallenge({ data: { avoidTitles: challenges.map((c) => c.title) } });
       if (!result.challenge) {
         if (fresh) { applyLocalFallback(); toast.message("Showing a practice problem while new ones are unavailable."); }
@@ -185,12 +224,24 @@ function ProblemLab() {
     if (!ready || freshStarted.current) return;
     freshStarted.current = true;
     setFreshPending(true);
-    void navigate({ to: ".", search: (prev) => (prev.mode ? { mode: prev.mode } : {}), replace: true });
+    void navigate({ to: ".", search: (prev) => ({ ...(prev.mode ? { mode: prev.mode } : {}), ...(prev.pathway ? { pathway: prev.pathway } : {}) }), replace: true });
     void newChallenge(true).finally(() => setFreshPending(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [search.fresh, ready]);
 
+  const problemStarted = useRef<string | null>(null);
+  useEffect(() => {
+    if (!ready || !search.problem || problemStarted.current === search.problem) return;
+    problemStarted.current = search.problem;
+    const id = search.problem;
+    setBrowsing(false);
+    void navigate({ to: ".", search: (prev) => ({ ...(prev.mode ? { mode: prev.mode } : {}), ...(prev.pathway ? { pathway: prev.pathway } : {}) }), replace: true });
+    void newChallenge(false, { id });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [search.problem, ready]);
+
   function reset(nextChallenge = false) {
+    setAnswers([]); startedAt.current = Date.now(); setNextUp(null); setSavedState("idle");
     if (nextChallenge) {
       setChallengeIndex((n) => (n + 1) % challenges.length);
       setOpen({ critique: emptyOpenPractice(), socratic: emptyOpenPractice() });
@@ -209,6 +260,16 @@ function ProblemLab() {
         <div className="flex items-center gap-3">{mode === "guided" && <p className="text-sm text-muted-foreground">{correct} correct so far</p>}
           <Button size="sm" variant="outline" onClick={() => void newChallenge()} disabled={generating}><Sparkles className="h-4 w-4" />{generating ? "Creating…" : "New challenge"}</Button></div>
       </div>
+      <Card className="mb-5"><CardContent className="space-y-4 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0"><p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Pathway</p>
+            <p className="font-medium">{pathway ? pathwayLabel(pathway) : "Mixed practice"}{challenge.meta && <span className="text-sm font-normal text-muted-foreground"> · {challenge.meta.difficulty} · {challenge.meta.estimatedMinutes} min · {challenge.meta.frameworks.map(frameworkName).join(", ")}</span>}</p></div>
+          <Button size="sm" variant="outline" onClick={() => setBrowsing((b) => !b)} aria-expanded={browsing}>{browsing ? "Hide problem list" : "Choose pathway & problem"}</Button>
+        </div>
+        {browsing && <PathwayBrowser pathway={search.pathway} currentId={challenge.id.replace(/^lib-\d+-/, "")}
+          onPathway={(p) => navigate({ to: ".", search: (prev) => ({ ...(prev.mode ? { mode: prev.mode } : {}), ...(p ? { pathway: p } : {}) }) })}
+          onPick={(id) => navigate({ to: ".", search: (prev) => ({ ...prev, problem: id }) })} />}
+      </CardContent></Card>
       <div role="tablist" aria-label="Practice format" className="mb-5 grid gap-2 sm:grid-cols-3">
         {modes.map((m) => (
           <button key={m.id} role="tab" aria-selected={mode === m.id} onClick={() => navigate({ to: ".", search: { mode: m.id } })}
@@ -223,17 +284,19 @@ function ProblemLab() {
         <p className="mt-2 text-lg leading-relaxed">{challenge.scenario}</p>
       </CardContent></Card>
       {mode !== "guided" ? (
-        <OpenPractice key={`${mode}-${challenge.id}`} scenario={challenge.scenario} socratic={mode === "socratic"} onNext={() => reset(true)} state={open[mode]} onChange={(state) => setOpen((current) => ({ ...current, [mode]: state }))} />
+        <OpenPractice key={`${mode}-${challenge.id}`} scenario={challenge.scenario} socratic={mode === "socratic"} onNext={startNext} nextTitle={nextUp?.title} saved={savedState} onComplete={(r) => void record({ mode, ...r })} state={open[mode]} onChange={(state) => setOpen((current) => ({ ...current, [mode]: state }))} />
       ) : complete ? (
         <Card><CardContent className="p-8 text-center">
           <Target className="mx-auto mb-4 h-9 w-9 text-primary" />
           <h2 className="text-3xl font-semibold">Challenge complete</h2>
           <p className="mt-2 text-muted-foreground">You made {correct} of {challenge.steps.length} sound problem-solving choices.</p>
           {loadingFeedback ? <p className="mx-auto mt-4 max-w-lg text-sm text-muted-foreground">Preparing your coaching feedback…</p> : feedback && <div className="mx-auto mt-5 max-w-lg space-y-4 text-left"><div className="rounded-lg bg-secondary p-4"><p className="font-mono text-xs uppercase tracking-widest text-primary">Your learning score</p><p className="mt-1 text-3xl font-semibold">{feedback.score} <span className="text-base font-normal text-muted-foreground">/ 5</span></p></div><div><p className="font-medium">What went well</p><ul className="mt-1 list-disc pl-5 text-sm text-muted-foreground">{feedback.strengths.map((strength) => <li key={strength}>{strength}</li>)}</ul></div><div><p className="font-medium">Focus next</p><p className="mt-1 text-sm text-muted-foreground">{feedback.focusNext}</p></div><div><p className="font-medium">Recommended practice</p><p className="mt-1 text-sm text-muted-foreground">{feedback.nextPractice}</p></div></div>}
+          {savedState !== "idle" && <p role="status" className="mt-4 text-xs text-muted-foreground">{savedState === "saving" ? "Saving to your progress…" : savedState === "saved" ? "Saved to your progress." : "Couldn't save this session."}</p>}
+          {nextUp && <p className="mx-auto mt-4 max-w-lg rounded-lg border-l-4 border-primary bg-secondary p-3 text-left text-sm"><span className="font-medium">Recommended next: </span>{nextUp.title}</p>}
           {!loadingFeedback && <p className="mx-auto mt-4 max-w-lg text-sm text-muted-foreground">The goal is not to guess the fastest answer. It is to make your assumptions visible and choose evidence that can change your mind.</p>}
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Button variant="outline" onClick={() => reset()}><RotateCcw className="h-4 w-4" />Try again</Button>
-            <Button onClick={() => reset(true)}>Next challenge <ArrowRight className="h-4 w-4" /></Button>
+            <Button onClick={startNext} disabled={generating}>Next challenge <ArrowRight className="h-4 w-4" /></Button>
           </div>
         </CardContent></Card>
       ) : (

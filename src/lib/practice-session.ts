@@ -4,7 +4,8 @@ const stepSchema = z.object({
   stage: z.string(), prompt: z.string(), options: z.array(z.string()).min(1),
   answer: z.number().int().nonnegative(), explanation: z.string(), technique: z.string(),
 }).refine((step) => step.answer < step.options.length);
-const challengeSchema = z.object({ id: z.string(), title: z.string(), scenario: z.string(), steps: z.array(stepSchema).min(1) });
+const metaSchema = z.object({ pathway: z.enum(["consulting", "systems", "daily_drill"]), difficulty: z.string(), estimatedMinutes: z.number(), frameworks: z.array(z.string()), problemType: z.string(), tags: z.array(z.string()) });
+const challengeSchema = z.object({ id: z.string(), title: z.string(), scenario: z.string(), steps: z.array(stepSchema).min(1), meta: metaSchema.optional() });
 const feedbackSchema = z.object({ score: z.number(), strengths: z.array(z.string()), focusNext: z.string(), nextPractice: z.string() });
 const critiqueSchema = z.object({
   score: z.number(), strengths: z.array(z.string()), blindSpots: z.array(z.string()),
