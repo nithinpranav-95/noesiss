@@ -1,10 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Check, PenLine, RotateCcw, Send, Sparkles, Target } from "lucide-react";
+import { ArrowRight, Check, PenLine, Play, RotateCcw, Send, Sparkles, Target } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 import { VoiceButton } from "@/components/app/VoiceButton";
 import { OpenPractice } from "@/components/app/OpenPractice";
 import { ScenarioMap } from "@/components/app/ScenarioMap";
+import { BottleneckCase } from "@/components/app/BottleneckCase";
+import { hasVisualCase, VISUAL_CASE_ID } from "@/lib/visual-case";
 import { ReasoningStandards } from "@/components/app/ReasoningStandards";
 import { optionScore, practiceScore, requiresWrittenAnswer, type GradedAnswer } from "@/lib/practice-rigor";
 import { useServerFn } from "@tanstack/react-start";
@@ -278,6 +280,7 @@ function ProblemLab() {
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Challenge {challengeIndex + 1} of {challenges.length} · {challenge.title}</p>
         <div className="flex items-center gap-3">{mode === "guided" && <p className="text-sm text-muted-foreground">{correct} sound so far</p>}
+          {!hasVisualCase(challenge.id, challenge.scenario) && <Button size="sm" variant="ghost" onClick={() => void newChallenge(false, { id: VISUAL_CASE_ID })} disabled={generating}><Play className="h-4 w-4" />Try visual case</Button>}
           <Button size="sm" variant="outline" onClick={() => void newChallenge()} disabled={generating}><Sparkles className="h-4 w-4" />{generating ? "Creating…" : "New challenge"}</Button></div>
       </div>
       <Card className="mb-5"><CardContent className="space-y-4 p-4">
@@ -299,7 +302,9 @@ function ProblemLab() {
         ))}
       </div>
       {mode === "guided" && <Progress value={complete ? 100 : ((stepIndex + 1) / challenge.steps.length) * 100} className="mb-6" />}
-      <ScenarioMap key={challenge.id} title={challenge.title} scenario={challenge.scenario} />
+      {hasVisualCase(challenge.id, challenge.scenario)
+        ? <BottleneckCase key={challenge.id} title={challenge.title} scenario={challenge.scenario} reveal={mode === "guided" && (stepIndex > 1 || complete || (stepIndex === 1 && (picked !== null || !!own.review)))} />
+        : <ScenarioMap key={challenge.id} title={challenge.title} scenario={challenge.scenario} />}
       {mode !== "guided" ? (
         <OpenPractice key={`${mode}-${challenge.id}`} scenario={challenge.scenario} socratic={mode === "socratic"} onNext={startNext} nextTitle={nextUp?.title} saved={savedState} onComplete={(r) => void record({ mode, ...r })} state={open[mode]} onChange={(state) => setOpen((current) => ({ ...current, [mode]: state }))} />
       ) : complete ? (

@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Prototype one animated library case with source-only facts and diagnosis revealed only after the learner responds.
+- [x] Verify the visual case controls and unchanged answer flow on desktop and mobile.
 - [x] Add fact maps and full-text access to Problem Lab.
 - [x] Upgrade all library choices with plausible, balanced alternatives and partial credit.
 - [x] Require own-words answers for harder problems and apply a strict evidence-based review rubric.

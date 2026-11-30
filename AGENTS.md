@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
+- Scope authored scenario animations to an exact library ID and source-text snapshot; reveal diagnostic evidence only after its stage is answered. Why: a visual must not invent facts or pre-empt the learner's reasoning.
 - Keep callable server functions in client-safe `src/lib/*.functions.ts` modules and load secret-bearing `*.server.ts` helpers inside handlers. Why: browser imports must resolve to RPC stubs without bundling server-only code.
 - All UI reads mock content from `src/lib/mock-data.ts`; swap to database reads per screen later. Why: the shell was built UI-first.
 - `startDebate`, `submitTurn`, `getFeedback` live in `src/lib/placeholders.ts` as stubs; voice, AI and scoring must replace them there, not inline in routes. Why: one seam for backend work.
