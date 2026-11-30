@@ -5,7 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { VoiceButton } from "@/components/app/VoiceButton";
 import { OpenPractice } from "@/components/app/OpenPractice";
 import { useServerFn } from "@tanstack/react-start";
-import { generateProblemLabChallengeServer, reviewStepAnswerServer } from "@/lib/problem-lab.functions";
+import { generateProblemLabChallengeServer, pickLibraryChallengeServer, reviewStepAnswerServer } from "@/lib/problem-lab.functions";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/app/AppNav";
 import { Button } from "@/components/ui/button";
@@ -77,6 +77,7 @@ function ProblemLab() {
   const [generating, setGenerating] = useState(false);
   const [freshPending, setFreshPending] = useState(Boolean(search.fresh));
   const generateChallenge = useServerFn(generateProblemLabChallengeServer);
+  const pickLibrary = useServerFn(pickLibraryChallengeServer);
   const [challengeIndex, setChallengeIndex] = useState(0);
   const [stepIndex, setStepIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -151,6 +152,16 @@ function ProblemLab() {
   async function newChallenge(fresh = false) {
     setGenerating(true);
     try {
+      const seen = challenges.map((c) => c.id.replace(/^lib-\d+-/, ""));
+      const lib = await pickLibrary({ data: { avoidIds: seen.slice(-200) } }).catch(() => ({ challenge: null }));
+      if (lib.challenge) {
+        const created: Challenge = { ...lib.challenge, id: `lib-${Date.now()}-${lib.challenge.id}` };
+        setChallenges((list) => [...list, created]);
+        setChallengeIndex(challenges.length);
+        setOpen({ critique: emptyOpenPractice(), socratic: emptyOpenPractice() });
+        setStepIndex(0); setPicked(null); setCorrect(0); setComplete(false); setFeedback(null); setLoadingFeedback(false); setOwn(emptyOwnAnswer());
+        return;
+      }
       const result = await generateChallenge({ data: { avoidTitles: challenges.map((c) => c.title) } });
       if (!result.challenge) {
         if (fresh) { applyLocalFallback(); toast.message("Showing a practice problem while new ones are unavailable."); }

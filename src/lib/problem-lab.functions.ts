@@ -44,3 +44,17 @@ export const reviewStepAnswerServer = createServerFn({ method: "POST" })
     const review = await reviewStepAnswer(data);
     return review ? { review, error: null } : { review: null, error: "Couldn't review your answer right now. Please try again." };
   });
+
+const libraryStep = z.object({ stage: z.string(), prompt: z.string(), technique: z.string(), options: z.array(z.string()).length(3), answer: z.number().int().min(0).max(2), explanation: z.string() });
+export const pickLibraryChallengeServer = createServerFn({ method: "POST" })
+  .inputValidator(z.object({ avoidIds: z.array(z.string()).max(200) }))
+  .handler(async ({ data }) => {
+    const { getExternalSupabase } = await import("@/integrations/external/client");
+    const { data: rows, error } = await getExternalSupabase().from("problem_scenarios").select("id,title,scenario,steps");
+    if (error || !rows) { console.error("problem library read failed", error?.message); return { challenge: null }; }
+    const valid = (rows as { id: string; title: string; scenario: string; steps: unknown }[])
+      .flatMap((r) => { const s = z.array(libraryStep).length(3).safeParse(r.steps); return s.success ? [{ id: r.id, title: r.title, scenario: r.scenario, steps: s.data }] : []; });
+    const unseen = valid.filter((r) => !data.avoidIds.includes(r.id));
+    const pool = unseen.length ? unseen : valid;
+    return { challenge: pool[Math.floor(Math.random() * pool.length)] ?? null };
+  });
