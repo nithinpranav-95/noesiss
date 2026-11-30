@@ -7,7 +7,7 @@ import { meta } from "@/components/app/GameShell";
 
 export const Route = createFileRoute("/learn/")({ head: () => meta("Technique library", "Practical techniques for analysing problems, making decisions and checking your reasoning."), component: Library });
 
-function FrameworkCards({ category }: { category: "problem-solving" | "communication" }) {
+function FrameworkCards({ category }: { category: "problem-solving" | "advanced" | "communication" }) {
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {frameworks.filter((f) => f.category === category).map((f) => {
@@ -35,6 +35,10 @@ function Library() {
       <section>
         <div className="mb-4"><h2 className="text-2xl font-semibold">Core techniques</h2><p className="mt-1 text-sm text-muted-foreground">Use these on study, work and everyday challenges.</p></div>
         <FrameworkCards category="problem-solving" />
+      </section>
+      <section>
+        <div className="mb-4"><h2 className="text-2xl font-semibold">Advanced techniques</h2><p className="mt-1 text-sm text-muted-foreground">For systems, uncertainty, bottlenecks and hard trade-offs.</p></div>
+        <FrameworkCards category="advanced" />
       </section>
       <section>
         <h2 className="mb-2 text-2xl font-semibold">Thinking traps</h2>
