@@ -73,6 +73,7 @@ function ProblemLab() {
   const navigate = Route.useNavigate();
   const [challenges, setChallenges] = useState<Challenge[]>(starterChallenges);
   const [generating, setGenerating] = useState(false);
+  const [freshPending, setFreshPending] = useState(Boolean(search.fresh));
   const generateChallenge = useServerFn(generateProblemLabChallengeServer);
   const [challengeIndex, setChallengeIndex] = useState(0);
   const [stepIndex, setStepIndex] = useState(0);
@@ -95,9 +96,9 @@ function ProblemLab() {
   }, []);
 
   useEffect(() => {
-    if (!ready || generating || search.fresh) return;
+    if (!ready || generating || freshPending || search.fresh) return;
     savePracticeSession({ version: 1, challenges, challengeIndex, mode, stepIndex, picked, correct, complete, feedback, open });
-  }, [ready, generating, search.fresh, challenges, challengeIndex, mode, stepIndex, picked, correct, complete, feedback, open]);
+  }, [ready, generating, freshPending, search.fresh, challenges, challengeIndex, mode, stepIndex, picked, correct, complete, feedback, open]);
 
   function choose(index: number) {
     if (picked !== null || !step) return;
@@ -117,18 +118,35 @@ function ProblemLab() {
     else { setStepIndex((n) => n + 1); setPicked(null); }
   }
 
-  async function newChallenge() {
+  function applyLocalFallback() {
+    const current = challenges[challengeIndex]?.title;
+    const pool = starterChallenges.filter((c) => c.title !== current);
+    const pick = pool[Math.floor(Math.random() * pool.length)] ?? starterChallenges[0];
+    if (!pick) return;
+    const created: Challenge = { ...pick, id: `local-${Date.now()}` };
+    setChallenges((list) => [...list, created]);
+    setChallengeIndex(challenges.length);
+    setOpen({ critique: emptyOpenPractice(), socratic: emptyOpenPractice() });
+    setStepIndex(0); setPicked(null); setCorrect(0); setComplete(false); setFeedback(null); setLoadingFeedback(false);
+  }
+
+  async function newChallenge(fresh = false) {
     setGenerating(true);
     try {
       const result = await generateChallenge({ data: { avoidTitles: challenges.map((c) => c.title) } });
-      if (!result.challenge) { toast.error(result.error ?? "Couldn't create a new challenge right now."); return; }
+      if (!result.challenge) {
+        if (fresh) { applyLocalFallback(); toast.message("Showing a practice problem while new ones are unavailable."); }
+        else toast.error(result.error ?? "Couldn't create a new challenge right now.");
+        return;
+      }
       const created: Challenge = { id: `ai-${challenges.length}`, ...result.challenge };
       setChallenges((list) => [...list, created]);
       setChallengeIndex(challenges.length);
       setOpen({ critique: emptyOpenPractice(), socratic: emptyOpenPractice() });
       setStepIndex(0); setPicked(null); setCorrect(0); setComplete(false); setFeedback(null); setLoadingFeedback(false);
     } catch {
-      toast.error("Couldn't create a new challenge right now.");
+      if (fresh) { applyLocalFallback(); toast.message("Showing a practice problem while new ones are unavailable."); }
+      else toast.error("Couldn't create a new challenge right now.");
     } finally { setGenerating(false); }
   }
 
@@ -137,8 +155,9 @@ function ProblemLab() {
     if (!search.fresh) { freshStarted.current = false; return; }
     if (!ready || freshStarted.current) return;
     freshStarted.current = true;
+    setFreshPending(true);
     void navigate({ to: ".", search: (prev) => (prev.mode ? { mode: prev.mode } : {}), replace: true });
-    void newChallenge();
+    void newChallenge(true).finally(() => setFreshPending(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [search.fresh, ready]);
 
@@ -150,6 +169,7 @@ function ProblemLab() {
     setStepIndex(0); setPicked(null); setCorrect(0); setComplete(false); setFeedback(null); setLoadingFeedback(false);
   }
 
+  if (freshPending) return <p role="status" className="mx-auto max-w-4xl py-16 text-center text-muted-foreground">Creating a fresh problem for you…</p>;
   if (!ready || !challenge || !step) return <p role="status" className="text-muted-foreground">Loading your problem…</p>;
 
   return (
@@ -158,7 +178,7 @@ function ProblemLab() {
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Challenge {challengeIndex + 1} of {challenges.length} · {challenge.title}</p>
         <div className="flex items-center gap-3">{mode === "guided" && <p className="text-sm text-muted-foreground">{correct} correct so far</p>}
-          <Button size="sm" variant="outline" onClick={newChallenge} disabled={generating}><Sparkles className="h-4 w-4" />{generating ? "Creating…" : "New challenge"}</Button></div>
+          <Button size="sm" variant="outline" onClick={() => void newChallenge()} disabled={generating}><Sparkles className="h-4 w-4" />{generating ? "Creating…" : "New challenge"}</Button></div>
       </div>
       <div role="tablist" aria-label="Practice format" className="mb-5 grid gap-2 sm:grid-cols-3">
         {modes.map((m) => (
