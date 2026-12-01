@@ -76,8 +76,8 @@ function BalanceGame() {
             <p className="mb-2 text-sm text-muted-foreground">Tap a coin: left pan → right pan → off the scale.</p>
             <div className="grid max-w-xl grid-cols-9 gap-2">
               {coins.map((c) => (
-                <button key={c} type="button" onClick={() => cycle(c)} aria-label={`Coin ${c + 1}`}
-                className={cn("grid aspect-square place-items-center rounded-full border-2 text-sm font-semibold transition-colors focus-visible:ring-3 focus-visible:ring-ring outline-hidden",
+                <button key={c} type="button" onPointerDown={(event) => { if (event.button === 0) { event.preventDefault(); cycle(c); } }} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); cycle(c); } }} aria-label={`Coin ${c + 1}, ${placement[c] ?? "on table"}`} aria-pressed={placement[c] !== undefined}
+                className={cn("touch-manipulation select-none grid aspect-square place-items-center rounded-full border-2 text-sm font-semibold transition-colors focus-visible:ring-3 focus-visible:ring-ring outline-hidden",
                     placement[c] === "left" ? "border-primary bg-primary text-primary-foreground" : placement[c] === "right" ? "border-foreground bg-foreground text-background" : "border-border bg-card hover:border-primary")}>
                   {c + 1}
                 </button>
