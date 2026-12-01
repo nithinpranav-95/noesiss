@@ -36,3 +36,45 @@ export function verdict(history: Weighing[], accused: number, fake: number) {
   const suspects = remainingSuspects(history);
   return { correct: accused === fake, proven: accused === fake && suspects.length === 1 };
 }
+
+export type BalancePhase = "placing" | "deduction" | "complete";
+export type BalanceGameState = {
+  fake: number;
+  placement: Placement;
+  history: Weighing[];
+  accused: number | null;
+  phase: BalancePhase;
+  animation: "idle" | "weighing";
+};
+
+export type BalanceGameAction =
+  | { type: "cycle-coin"; coin: number }
+  | { type: "weigh" }
+  | { type: "finish-animation" }
+  | { type: "accuse"; coin: number }
+  | { type: "reset"; fake: number };
+
+export function createBalanceGameState(fake: number): BalanceGameState {
+  return { fake, placement: {}, history: [], accused: null, phase: "placing", animation: "idle" };
+}
+
+export function balanceGameReducer(state: BalanceGameState, action: BalanceGameAction): BalanceGameState {
+  if (action.type === "reset") return createBalanceGameState(action.fake);
+  if (action.type === "finish-animation") return { ...state, animation: "idle" };
+  if (action.type === "cycle-coin" && state.phase === "placing" && state.animation === "idle") {
+    const next = { ...state.placement };
+    if (!next[action.coin]) next[action.coin] = "left";
+    else if (next[action.coin] === "left") next[action.coin] = "right";
+    else delete next[action.coin];
+    return { ...state, placement: next };
+  }
+  if (action.type === "weigh" && state.phase === "placing" && state.animation === "idle") {
+    const left = Object.entries(state.placement).filter(([, side]) => side === "left").map(([coin]) => Number(coin));
+    const right = Object.entries(state.placement).filter(([, side]) => side === "right").map(([coin]) => Number(coin));
+    if (!left.length && !right.length) return state;
+    const history = [...state.history, { left, right, result: weigh(state.placement, state.fake) }];
+    return { ...state, placement: {}, history, phase: history.length >= BALANCE_WEIGHINGS ? "deduction" : "placing", animation: "weighing" };
+  }
+  if (action.type === "accuse" && state.phase === "deduction") return { ...state, accused: action.coin, phase: "complete" };
+  return state;
+}

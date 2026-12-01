@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
-import { Scale, RotateCcw } from "lucide-react";
+import { useEffect, useReducer, useState } from "react";
+import { ChevronDown, Scale, RotateCcw } from "lucide-react";
 import { GameShell, meta } from "@/components/app/GameShell";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -8,11 +8,10 @@ import { cn } from "@/lib/utils";
 import {
   BALANCE_COIN_COUNT,
   BALANCE_WEIGHINGS,
-  type Placement,
-  type Weighing,
   remainingSuspects,
   verdict,
-  weigh,
+  balanceGameReducer,
+  createBalanceGameState,
 } from "@/lib/balance-game";
 
 export const Route = createFileRoute("/games/balance")({
@@ -24,44 +23,30 @@ const coins = Array.from({ length: BALANCE_COIN_COUNT }, (_, i) => i);
 const resultText = { "left-heavy": "Left pan is heavier", "right-heavy": "Right pan is heavier", balanced: "The pans balance" };
 
 function BalanceGame() {
-  const [fake, setFake] = useState<number | null>(null);
-  const [placement, setPlacement] = useState<Placement>({});
-  const [history, setHistory] = useState<Weighing[]>([]);
-  const [accused, setAccused] = useState<number | null>(null);
-
-  const reset = () => {
-    setFake(Math.floor(Math.random() * BALANCE_COIN_COUNT));
-    setPlacement({});
-    setHistory([]);
-    setAccused(null);
-  };
-  useEffect(reset, []);
+  const [state, dispatch] = useReducer(balanceGameReducer, undefined, () => createBalanceGameState(Math.floor(Math.random() * BALANCE_COIN_COUNT)));
+  const [reasoningOpen, setReasoningOpen] = useState(false);
+  const { fake, placement, history, accused, phase, animation } = state;
+  const reset = () => dispatch({ type: "reset", fake: Math.floor(Math.random() * BALANCE_COIN_COUNT) });
+  useEffect(() => {
+    if (animation !== "weighing") return;
+    const timer = window.setTimeout(() => dispatch({ type: "finish-animation" }), 700);
+    return () => window.clearTimeout(timer);
+  }, [animation]);
 
   const last = history[history.length - 1];
   const tilt = last ? (last.result === "left-heavy" ? -8 : last.result === "right-heavy" ? 8 : 0) : 0;
   const left = coins.filter((c) => placement[c] === "left");
   const right = coins.filter((c) => placement[c] === "right");
   const outOfWeighings = history.length >= BALANCE_WEIGHINGS;
-  const done = accused !== null && fake !== null;
+  const done = phase === "complete" && accused !== null;
   const result = done ? verdict(history, accused, fake) : null;
   const suspects = remainingSuspects(history);
 
   const cycle = (c: number) => {
-    if (done) return;
-    setPlacement((p) => {
-      const next = { ...p };
-      if (!p[c]) next[c] = "left";
-      else if (p[c] === "left") next[c] = "right";
-      else delete next[c];
-      return next;
-    });
+    dispatch({ type: "cycle-coin", coin: c });
   };
 
-  const doWeigh = () => {
-    if (fake === null || outOfWeighings) return;
-    setHistory((h) => [...h, { left, right, result: weigh(placement, fake) }]);
-    setPlacement({});
-  };
+  const doWeigh = () => dispatch({ type: "weigh" });
 
   const Pan = ({ items, label }: { items: number[]; label: string }) => (
     <div className="flex w-32 flex-col items-center sm:w-40">
@@ -92,7 +77,7 @@ function BalanceGame() {
             <div className="grid max-w-xl grid-cols-9 gap-2">
               {coins.map((c) => (
                 <button key={c} type="button" onClick={() => cycle(c)} aria-label={`Coin ${c + 1}`}
-                  className={cn("grid aspect-square place-items-center rounded-full border-2 text-sm font-semibold transition-colors focus-visible:ring-3 focus-visible:ring-ring outline-hidden",
+                className={cn("grid aspect-square place-items-center rounded-full border-2 text-sm font-semibold transition-colors focus-visible:ring-3 focus-visible:ring-ring outline-hidden",
                     placement[c] === "left" ? "border-primary bg-primary text-primary-foreground" : placement[c] === "right" ? "border-foreground bg-foreground text-background" : "border-border bg-card hover:border-primary")}>
                   {c + 1}
                 </button>
@@ -101,7 +86,7 @@ function BalanceGame() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <Button onClick={doWeigh} disabled={outOfWeighings || done || (!left.length && !right.length)}><Scale className="h-4 w-4" />Weigh ({BALANCE_WEIGHINGS - history.length} left)</Button>
+            <Button onClick={doWeigh} disabled={outOfWeighings || done || animation === "weighing" || (!left.length && !right.length)}><Scale className="h-4 w-4" />Weigh ({BALANCE_WEIGHINGS - history.length} left)</Button>
             <Button variant="outline" onClick={reset}><RotateCcw className="h-4 w-4" />New coins</Button>
           </div>
 
@@ -113,11 +98,11 @@ function BalanceGame() {
             </ol>
           )}
 
-          {!done && (
+          {!done && phase === "deduction" && (
             <div className="border-t pt-4">
               <p className="mb-2 font-display text-lg">Which coin is the fake?</p>
               <div className="flex flex-wrap gap-2">
-                {coins.map((c) => <Button key={c} size="sm" variant="outline" onClick={() => setAccused(c)}>Accuse {c + 1}</Button>)}
+                {coins.map((c) => <Button key={c} size="sm" variant="outline" onClick={() => dispatch({ type: "accuse", coin: c })}>Accuse {c + 1}</Button>)}
               </div>
             </div>
           )}
@@ -128,11 +113,8 @@ function BalanceGame() {
                 {result.proven ? "Solved and proven." : result.correct ? "Right coin — but you guessed." : `Not quite. The fake was coin ${fake + 1}.`}
               </p>
               {!result.proven && <p className="text-sm">Your evidence still left {suspects.length} possible coin{suspects.length === 1 ? "" : "s"}: {suspects.map((c) => c + 1).join(", ")}.</p>}
-              <div className="text-sm">
-                <p className="font-semibold">The reasoning bridge</p>
-                <p>A scale has three outcomes — left, right, balanced — so each weighing can split suspects into <em>three</em> groups, not two. Weigh 3 vs 3: whichever way it falls, you're left with 3 suspects. Weigh 1 vs 1 from those: again, one answer. 9 → 3 → 1.</p>
-                <p className="mt-2">Real life: this is how engineers bisect a bug across releases, or how a doctor orders the test that rules out the most causes at once. Ask "which check splits my possibilities most evenly?" — not "which check might confirm my hunch?"</p>
-              </div>
+              <button type="button" className="flex w-full items-center justify-between border-t pt-3 text-left text-sm font-semibold" onClick={() => setReasoningOpen((open) => !open)} aria-expanded={reasoningOpen}>Reasoning Breakdown <ChevronDown className={cn("h-4 w-4 transition-transform", reasoningOpen && "rotate-180")} /></button>
+              {reasoningOpen && <div className="space-y-2 text-sm"><p>A scale has three outcomes — left, right, balanced — so each weighing can split suspects into <em>three</em> groups, not two. Weigh 3 vs 3: whichever way it falls, you&apos;re left with 3 suspects. Weigh 1 vs 1 from those: again, one answer. 9 → 3 → 1.</p><p>Ask which check splits your possibilities most evenly. This mental model applies to debugging, diagnosis and investigation.</p></div>}
             </div>
           )}
         </CardContent>
