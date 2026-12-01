@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Shapes, BarChart2, Search, Newspaper, Coins, Scale } from "lucide-react";
+import { Shapes, BarChart2, Search, Newspaper, Coins, Scale, Droplets, DoorClosed } from "lucide-react";
 import { PageHeader } from "@/components/app/AppNav";
 import { Card, CardContent } from "@/components/ui/card";
 import { meta } from "@/components/app/GameShell";
@@ -12,6 +12,8 @@ export const Route = createFileRoute("/games/")({
 const games = [
   { to: "/games/token-budget", title: "Investigation budget", desc: "Spend five tokens, uncover the right clues and test a diagnosis.", icon: Coins },
   { to: "/games/balance", title: "Counterfeit coin", desc: "Nine coins, one fake, two weighings. Find it and prove it.", icon: Scale },
+  { to: "/games/jugs", title: "Water jugs", desc: "A 3L and a 5L jug. Measure exactly 4 litres.", icon: Droplets },
+  { to: "/games/monty-hall", title: "Three doors", desc: "Pick a door, the host opens one. Stay or switch?", icon: DoorClosed },
   { to: "/games/evidence", title: "Evidence board", desc: "Connect clues, rule out explanations and solve a mystery.", icon: Search },
   { to: "/games/chart-traps", title: "Chart traps", desc: "Test whether a visual supports the claim being made.", icon: BarChart2 },
   { to: "/games/patterns", title: "Pattern puzzles", desc: "Find the rule, test it and predict what comes next.", icon: Shapes },

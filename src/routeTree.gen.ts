@@ -23,6 +23,8 @@ import { Route as GamesBalanceRouteImport } from './routes/games.balance'
 import { Route as GamesChartTrapsRouteImport } from './routes/games.chart-traps'
 import { Route as GamesEvidenceRouteImport } from './routes/games.evidence'
 import { Route as GamesHeadlinesRouteImport } from './routes/games.headlines'
+import { Route as GamesJugsRouteImport } from './routes/games.jugs'
+import { Route as GamesMontyHallRouteImport } from './routes/games.monty-hall'
 import { Route as GamesPatternsRouteImport } from './routes/games.patterns'
 import { Route as GamesTokenBudgetRouteImport } from './routes/games.token-budget'
 import { Route as LearnIndexRouteImport } from './routes/learn.index'
@@ -99,6 +101,16 @@ const GamesHeadlinesRoute = GamesHeadlinesRouteImport.update({
   path: '/games/headlines',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GamesJugsRoute = GamesJugsRouteImport.update({
+  id: '/games/jugs',
+  path: '/games/jugs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamesMontyHallRoute = GamesMontyHallRouteImport.update({
+  id: '/games/monty-hall',
+  path: '/games/monty-hall',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GamesPatternsRoute = GamesPatternsRouteImport.update({
   id: '/games/patterns',
   path: '/games/patterns',
@@ -138,6 +150,8 @@ export interface FileRoutesByFullPath {
   '/games/chart-traps': typeof GamesChartTrapsRoute
   '/games/evidence': typeof GamesEvidenceRoute
   '/games/headlines': typeof GamesHeadlinesRoute
+  '/games/jugs': typeof GamesJugsRoute
+  '/games/monty-hall': typeof GamesMontyHallRoute
   '/games/patterns': typeof GamesPatternsRoute
   '/games/token-budget': typeof GamesTokenBudgetRoute
   '/learn/$frameworkId': typeof LearnFrameworkIdRoute
@@ -159,6 +173,8 @@ export interface FileRoutesByTo {
   '/games/chart-traps': typeof GamesChartTrapsRoute
   '/games/evidence': typeof GamesEvidenceRoute
   '/games/headlines': typeof GamesHeadlinesRoute
+  '/games/jugs': typeof GamesJugsRoute
+  '/games/monty-hall': typeof GamesMontyHallRoute
   '/games/patterns': typeof GamesPatternsRoute
   '/games/token-budget': typeof GamesTokenBudgetRoute
   '/learn/$frameworkId': typeof LearnFrameworkIdRoute
@@ -181,6 +197,8 @@ export interface FileRoutesById {
   '/games/chart-traps': typeof GamesChartTrapsRoute
   '/games/evidence': typeof GamesEvidenceRoute
   '/games/headlines': typeof GamesHeadlinesRoute
+  '/games/jugs': typeof GamesJugsRoute
+  '/games/monty-hall': typeof GamesMontyHallRoute
   '/games/patterns': typeof GamesPatternsRoute
   '/games/token-budget': typeof GamesTokenBudgetRoute
   '/learn/$frameworkId': typeof LearnFrameworkIdRoute
@@ -204,6 +222,8 @@ export interface FileRouteTypes {
     | '/games/chart-traps'
     | '/games/evidence'
     | '/games/headlines'
+    | '/games/jugs'
+    | '/games/monty-hall'
     | '/games/patterns'
     | '/games/token-budget'
     | '/learn/$frameworkId'
@@ -225,6 +245,8 @@ export interface FileRouteTypes {
     | '/games/chart-traps'
     | '/games/evidence'
     | '/games/headlines'
+    | '/games/jugs'
+    | '/games/monty-hall'
     | '/games/patterns'
     | '/games/token-budget'
     | '/learn/$frameworkId'
@@ -246,6 +268,8 @@ export interface FileRouteTypes {
     | '/games/chart-traps'
     | '/games/evidence'
     | '/games/headlines'
+    | '/games/jugs'
+    | '/games/monty-hall'
     | '/games/patterns'
     | '/games/token-budget'
     | '/learn/$frameworkId'
@@ -268,6 +292,8 @@ export interface RootRouteChildren {
   GamesChartTrapsRoute: typeof GamesChartTrapsRoute
   GamesEvidenceRoute: typeof GamesEvidenceRoute
   GamesHeadlinesRoute: typeof GamesHeadlinesRoute
+  GamesJugsRoute: typeof GamesJugsRoute
+  GamesMontyHallRoute: typeof GamesMontyHallRoute
   GamesPatternsRoute: typeof GamesPatternsRoute
   GamesTokenBudgetRoute: typeof GamesTokenBudgetRoute
   LearnFrameworkIdRoute: typeof LearnFrameworkIdRoute
@@ -377,6 +403,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GamesHeadlinesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/games/jugs': {
+      id: '/games/jugs'
+      path: '/games/jugs'
+      fullPath: '/games/jugs'
+      preLoaderRoute: typeof GamesJugsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games/monty-hall': {
+      id: '/games/monty-hall'
+      path: '/games/monty-hall'
+      fullPath: '/games/monty-hall'
+      preLoaderRoute: typeof GamesMontyHallRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/games/patterns': {
       id: '/games/patterns'
       path: '/games/patterns'
@@ -428,6 +468,8 @@ const rootRouteChildren: RootRouteChildren = {
   GamesChartTrapsRoute: GamesChartTrapsRoute,
   GamesEvidenceRoute: GamesEvidenceRoute,
   GamesHeadlinesRoute: GamesHeadlinesRoute,
+  GamesJugsRoute: GamesJugsRoute,
+  GamesMontyHallRoute: GamesMontyHallRoute,
   GamesPatternsRoute: GamesPatternsRoute,
   GamesTokenBudgetRoute: GamesTokenBudgetRoute,
   LearnFrameworkIdRoute: LearnFrameworkIdRoute,
