@@ -24,6 +24,7 @@ import { Route as GamesChartTrapsRouteImport } from './routes/games.chart-traps'
 import { Route as GamesEvidenceRouteImport } from './routes/games.evidence'
 import { Route as GamesHeadlinesRouteImport } from './routes/games.headlines'
 import { Route as GamesJugsRouteImport } from './routes/games.jugs'
+import { Route as GamesMastermindRouteImport } from './routes/games.mastermind'
 import { Route as GamesMontyHallRouteImport } from './routes/games.monty-hall'
 import { Route as GamesPatternsRouteImport } from './routes/games.patterns'
 import { Route as GamesTokenBudgetRouteImport } from './routes/games.token-budget'
@@ -106,6 +107,11 @@ const GamesJugsRoute = GamesJugsRouteImport.update({
   path: '/games/jugs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GamesMastermindRoute = GamesMastermindRouteImport.update({
+  id: '/games/mastermind',
+  path: '/games/mastermind',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GamesMontyHallRoute = GamesMontyHallRouteImport.update({
   id: '/games/monty-hall',
   path: '/games/monty-hall',
@@ -151,6 +157,7 @@ export interface FileRoutesByFullPath {
   '/games/evidence': typeof GamesEvidenceRoute
   '/games/headlines': typeof GamesHeadlinesRoute
   '/games/jugs': typeof GamesJugsRoute
+  '/games/mastermind': typeof GamesMastermindRoute
   '/games/monty-hall': typeof GamesMontyHallRoute
   '/games/patterns': typeof GamesPatternsRoute
   '/games/token-budget': typeof GamesTokenBudgetRoute
@@ -174,6 +181,7 @@ export interface FileRoutesByTo {
   '/games/evidence': typeof GamesEvidenceRoute
   '/games/headlines': typeof GamesHeadlinesRoute
   '/games/jugs': typeof GamesJugsRoute
+  '/games/mastermind': typeof GamesMastermindRoute
   '/games/monty-hall': typeof GamesMontyHallRoute
   '/games/patterns': typeof GamesPatternsRoute
   '/games/token-budget': typeof GamesTokenBudgetRoute
@@ -198,6 +206,7 @@ export interface FileRoutesById {
   '/games/evidence': typeof GamesEvidenceRoute
   '/games/headlines': typeof GamesHeadlinesRoute
   '/games/jugs': typeof GamesJugsRoute
+  '/games/mastermind': typeof GamesMastermindRoute
   '/games/monty-hall': typeof GamesMontyHallRoute
   '/games/patterns': typeof GamesPatternsRoute
   '/games/token-budget': typeof GamesTokenBudgetRoute
@@ -223,6 +232,7 @@ export interface FileRouteTypes {
     | '/games/evidence'
     | '/games/headlines'
     | '/games/jugs'
+    | '/games/mastermind'
     | '/games/monty-hall'
     | '/games/patterns'
     | '/games/token-budget'
@@ -246,6 +256,7 @@ export interface FileRouteTypes {
     | '/games/evidence'
     | '/games/headlines'
     | '/games/jugs'
+    | '/games/mastermind'
     | '/games/monty-hall'
     | '/games/patterns'
     | '/games/token-budget'
@@ -269,6 +280,7 @@ export interface FileRouteTypes {
     | '/games/evidence'
     | '/games/headlines'
     | '/games/jugs'
+    | '/games/mastermind'
     | '/games/monty-hall'
     | '/games/patterns'
     | '/games/token-budget'
@@ -293,6 +305,7 @@ export interface RootRouteChildren {
   GamesEvidenceRoute: typeof GamesEvidenceRoute
   GamesHeadlinesRoute: typeof GamesHeadlinesRoute
   GamesJugsRoute: typeof GamesJugsRoute
+  GamesMastermindRoute: typeof GamesMastermindRoute
   GamesMontyHallRoute: typeof GamesMontyHallRoute
   GamesPatternsRoute: typeof GamesPatternsRoute
   GamesTokenBudgetRoute: typeof GamesTokenBudgetRoute
@@ -410,6 +423,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GamesJugsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/games/mastermind': {
+      id: '/games/mastermind'
+      path: '/games/mastermind'
+      fullPath: '/games/mastermind'
+      preLoaderRoute: typeof GamesMastermindRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/games/monty-hall': {
       id: '/games/monty-hall'
       path: '/games/monty-hall'
@@ -469,6 +489,7 @@ const rootRouteChildren: RootRouteChildren = {
   GamesEvidenceRoute: GamesEvidenceRoute,
   GamesHeadlinesRoute: GamesHeadlinesRoute,
   GamesJugsRoute: GamesJugsRoute,
+  GamesMastermindRoute: GamesMastermindRoute,
   GamesMontyHallRoute: GamesMontyHallRoute,
   GamesPatternsRoute: GamesPatternsRoute,
   GamesTokenBudgetRoute: GamesTokenBudgetRoute,
