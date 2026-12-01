@@ -7,6 +7,7 @@ export type MastermindGuess = { code: MastermindColor[]; feedback: MastermindFee
 export type MastermindState = { secret: MastermindColor[]; current: MastermindColor[]; guesses: MastermindGuess[]; phase: "playing" | "won" | "lost" };
 export type MastermindAction =
   | { type: "pick"; color: MastermindColor }
+  | { type: "undo" }
   | { type: "submit" }
   | { type: "reset"; secret: MastermindColor[] };
 
@@ -52,6 +53,7 @@ export function mastermindReducer(state: MastermindState, action: MastermindActi
   if (action.type === "reset") return createMastermindState(action.secret);
   if (state.phase !== "playing") return state;
   if (action.type === "pick" && state.current.length < MASTERMIND_SLOTS) return { ...state, current: [...state.current, action.color] };
+  if (action.type === "undo") return { ...state, current: state.current.slice(0, -1) };
   if (action.type === "submit" && state.current.length === MASTERMIND_SLOTS) {
     const feedback = scoreGuess(state.secret, state.current);
     const guesses = [...state.guesses, { code: state.current, feedback }];

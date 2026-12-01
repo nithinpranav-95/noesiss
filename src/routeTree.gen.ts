@@ -28,6 +28,7 @@ import { Route as GamesMastermindRouteImport } from './routes/games.mastermind'
 import { Route as GamesMontyHallRouteImport } from './routes/games.monty-hall'
 import { Route as GamesPatternsRouteImport } from './routes/games.patterns'
 import { Route as GamesTokenBudgetRouteImport } from './routes/games.token-budget'
+import { Route as GamesWireRouteImport } from './routes/games.wire'
 import { Route as LearnIndexRouteImport } from './routes/learn.index'
 import { Route as LearnFrameworkIdRouteImport } from './routes/learn.$frameworkId'
 import { Route as SettingsNotificationsRouteImport } from './routes/settings.notifications'
@@ -127,6 +128,11 @@ const GamesTokenBudgetRoute = GamesTokenBudgetRouteImport.update({
   path: '/games/token-budget',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GamesWireRoute = GamesWireRouteImport.update({
+  id: '/games/wire',
+  path: '/games/wire',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LearnIndexRoute = LearnIndexRouteImport.update({
   id: '/learn/',
   path: '/learn/',
@@ -161,6 +167,7 @@ export interface FileRoutesByFullPath {
   '/games/monty-hall': typeof GamesMontyHallRoute
   '/games/patterns': typeof GamesPatternsRoute
   '/games/token-budget': typeof GamesTokenBudgetRoute
+  '/games/wire': typeof GamesWireRoute
   '/learn/$frameworkId': typeof LearnFrameworkIdRoute
   '/settings/notifications': typeof SettingsNotificationsRoute
   '/debate/': typeof DebateIndexRoute
@@ -185,6 +192,7 @@ export interface FileRoutesByTo {
   '/games/monty-hall': typeof GamesMontyHallRoute
   '/games/patterns': typeof GamesPatternsRoute
   '/games/token-budget': typeof GamesTokenBudgetRoute
+  '/games/wire': typeof GamesWireRoute
   '/learn/$frameworkId': typeof LearnFrameworkIdRoute
   '/settings/notifications': typeof SettingsNotificationsRoute
   '/debate': typeof DebateIndexRoute
@@ -210,6 +218,7 @@ export interface FileRoutesById {
   '/games/monty-hall': typeof GamesMontyHallRoute
   '/games/patterns': typeof GamesPatternsRoute
   '/games/token-budget': typeof GamesTokenBudgetRoute
+  '/games/wire': typeof GamesWireRoute
   '/learn/$frameworkId': typeof LearnFrameworkIdRoute
   '/settings/notifications': typeof SettingsNotificationsRoute
   '/debate/': typeof DebateIndexRoute
@@ -236,6 +245,7 @@ export interface FileRouteTypes {
     | '/games/monty-hall'
     | '/games/patterns'
     | '/games/token-budget'
+    | '/games/wire'
     | '/learn/$frameworkId'
     | '/settings/notifications'
     | '/debate/'
@@ -260,6 +270,7 @@ export interface FileRouteTypes {
     | '/games/monty-hall'
     | '/games/patterns'
     | '/games/token-budget'
+    | '/games/wire'
     | '/learn/$frameworkId'
     | '/settings/notifications'
     | '/debate'
@@ -284,6 +295,7 @@ export interface FileRouteTypes {
     | '/games/monty-hall'
     | '/games/patterns'
     | '/games/token-budget'
+    | '/games/wire'
     | '/learn/$frameworkId'
     | '/settings/notifications'
     | '/debate/'
@@ -309,6 +321,7 @@ export interface RootRouteChildren {
   GamesMontyHallRoute: typeof GamesMontyHallRoute
   GamesPatternsRoute: typeof GamesPatternsRoute
   GamesTokenBudgetRoute: typeof GamesTokenBudgetRoute
+  GamesWireRoute: typeof GamesWireRoute
   LearnFrameworkIdRoute: typeof LearnFrameworkIdRoute
   SettingsNotificationsRoute: typeof SettingsNotificationsRoute
   DebateIndexRoute: typeof DebateIndexRoute
@@ -451,6 +464,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GamesTokenBudgetRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/games/wire': {
+      id: '/games/wire'
+      path: '/games/wire'
+      fullPath: '/games/wire'
+      preLoaderRoute: typeof GamesWireRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn/': {
       id: '/learn/'
       path: '/learn'
@@ -493,6 +513,7 @@ const rootRouteChildren: RootRouteChildren = {
   GamesMontyHallRoute: GamesMontyHallRoute,
   GamesPatternsRoute: GamesPatternsRoute,
   GamesTokenBudgetRoute: GamesTokenBudgetRoute,
+  GamesWireRoute: GamesWireRoute,
   LearnFrameworkIdRoute: LearnFrameworkIdRoute,
   SettingsNotificationsRoute: SettingsNotificationsRoute,
   DebateIndexRoute: DebateIndexRoute,
