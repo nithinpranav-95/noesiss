@@ -49,6 +49,7 @@ export type BalanceGameState = {
 
 export type BalanceGameAction =
   | { type: "cycle-coin"; coin: number }
+  | { type: "place-coin"; coin: number; side: Pan | "table" }
   | { type: "weigh" }
   | { type: "finish-animation" }
   | { type: "accuse"; coin: number }
@@ -66,6 +67,12 @@ export function balanceGameReducer(state: BalanceGameState, action: BalanceGameA
     if (!next[action.coin]) next[action.coin] = "left";
     else if (next[action.coin] === "left") next[action.coin] = "right";
     else delete next[action.coin];
+    return { ...state, placement: next };
+  }
+  if (action.type === "place-coin" && state.phase === "placing" && state.animation === "idle") {
+    const next = { ...state.placement };
+    if (action.side === "table") delete next[action.coin];
+    else next[action.coin] = action.side;
     return { ...state, placement: next };
   }
   if (action.type === "weigh" && state.phase === "placing" && state.animation === "idle") {

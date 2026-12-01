@@ -25,8 +25,9 @@ const resultText = { "left-heavy": "Left pan is heavier", "right-heavy": "Right 
 function BalanceGame() {
   const [state, dispatch] = useReducer(balanceGameReducer, undefined, () => createBalanceGameState(Math.floor(Math.random() * BALANCE_COIN_COUNT)));
   const [reasoningOpen, setReasoningOpen] = useState(false);
+  const [selectedCoin, setSelectedCoin] = useState<number | null>(null);
   const { fake, placement, history, accused, phase, animation } = state;
-  const reset = () => dispatch({ type: "reset", fake: Math.floor(Math.random() * BALANCE_COIN_COUNT) });
+  const reset = () => { dispatch({ type: "reset", fake: Math.floor(Math.random() * BALANCE_COIN_COUNT) }); setSelectedCoin(null); };
   useEffect(() => {
     if (animation !== "weighing") return;
     const timer = window.setTimeout(() => dispatch({ type: "finish-animation" }), 700);
@@ -42,11 +43,7 @@ function BalanceGame() {
   const result = done ? verdict(history, accused, fake) : null;
   const suspects = remainingSuspects(history);
 
-  const cycle = (c: number) => {
-    dispatch({ type: "cycle-coin", coin: c });
-  };
-
-  const doWeigh = () => dispatch({ type: "weigh" });
+  const doWeigh = () => { dispatch({ type: "weigh" }); setSelectedCoin(null); };
 
   const Pan = ({ items, label }: { items: number[]; label: string }) => (
     <div className="flex w-32 flex-col items-center sm:w-40">
@@ -73,16 +70,18 @@ function BalanceGame() {
           </div>
 
           <div>
-            <p className="mb-2 text-sm text-muted-foreground">Tap a coin: left pan → right pan → off the scale.</p>
+            <p className="mb-2 text-sm text-muted-foreground">Select a coin, then choose where to place it.</p>
             <div className="grid max-w-xl grid-cols-9 gap-2">
               {coins.map((c) => (
-                <button key={c} type="button" onPointerDown={(event) => { if (event.button === 0) { event.preventDefault(); cycle(c); } }} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); cycle(c); } }} aria-label={`Coin ${c + 1}, ${placement[c] ?? "on table"}`} aria-pressed={placement[c] !== undefined}
+                <button key={c} type="button" onClick={() => setSelectedCoin(c)} aria-label={`Select coin ${c + 1}, currently ${placement[c] ?? "on table"}`} aria-pressed={selectedCoin === c}
                 className={cn("touch-manipulation select-none grid aspect-square place-items-center rounded-full border-2 text-sm font-semibold transition-colors focus-visible:ring-3 focus-visible:ring-ring outline-hidden",
+                    selectedCoin === c ? "ring-3 ring-primary ring-offset-2" : "",
                     placement[c] === "left" ? "border-primary bg-primary text-primary-foreground" : placement[c] === "right" ? "border-foreground bg-foreground text-background" : "border-border bg-card hover:border-primary")}>
                   {c + 1}
                 </button>
               ))}
             </div>
+            {selectedCoin !== null && phase === "placing" && <div className="mt-4 flex flex-wrap items-center gap-2 rounded-lg border bg-secondary p-3"><span className="mr-2 text-sm font-medium">Coin {selectedCoin + 1}</span><Button size="sm" onClick={() => { dispatch({ type: "place-coin", coin: selectedCoin, side: "left" }); setSelectedCoin(null); }}>Left pan</Button><Button size="sm" variant="outline" onClick={() => { dispatch({ type: "place-coin", coin: selectedCoin, side: "right" }); setSelectedCoin(null); }}>Right pan</Button><Button size="sm" variant="ghost" onClick={() => { dispatch({ type: "place-coin", coin: selectedCoin, side: "table" }); setSelectedCoin(null); }}>Table</Button></div>}
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
