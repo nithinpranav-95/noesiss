@@ -1,0 +1,142 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { Scale, RotateCcw } from "lucide-react";
+import { GameShell, meta } from "@/components/app/GameShell";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
+import {
+  BALANCE_COIN_COUNT,
+  BALANCE_WEIGHINGS,
+  type Placement,
+  type Weighing,
+  remainingSuspects,
+  verdict,
+  weigh,
+} from "@/lib/balance-game";
+
+export const Route = createFileRoute("/games/balance")({
+  head: () => meta("Counterfeit coin", "Find the one heavier coin among nine using only two weighings."),
+  component: BalanceGame,
+});
+
+const coins = Array.from({ length: BALANCE_COIN_COUNT }, (_, i) => i);
+const resultText = { "left-heavy": "Left pan is heavier", "right-heavy": "Right pan is heavier", balanced: "The pans balance" };
+
+function BalanceGame() {
+  const [fake, setFake] = useState<number | null>(null);
+  const [placement, setPlacement] = useState<Placement>({});
+  const [history, setHistory] = useState<Weighing[]>([]);
+  const [accused, setAccused] = useState<number | null>(null);
+
+  const reset = () => {
+    setFake(Math.floor(Math.random() * BALANCE_COIN_COUNT));
+    setPlacement({});
+    setHistory([]);
+    setAccused(null);
+  };
+  useEffect(reset, []);
+
+  const last = history[history.length - 1];
+  const tilt = last ? (last.result === "left-heavy" ? -8 : last.result === "right-heavy" ? 8 : 0) : 0;
+  const left = coins.filter((c) => placement[c] === "left");
+  const right = coins.filter((c) => placement[c] === "right");
+  const outOfWeighings = history.length >= BALANCE_WEIGHINGS;
+  const done = accused !== null && fake !== null;
+  const result = done ? verdict(history, accused, fake) : null;
+  const suspects = remainingSuspects(history);
+
+  const cycle = (c: number) => {
+    if (done) return;
+    setPlacement((p) => {
+      const next = { ...p };
+      if (!p[c]) next[c] = "left";
+      else if (p[c] === "left") next[c] = "right";
+      else delete next[c];
+      return next;
+    });
+  };
+
+  const doWeigh = () => {
+    if (fake === null || outOfWeighings) return;
+    setHistory((h) => [...h, { left, right, result: weigh(placement, fake) }]);
+    setPlacement({});
+  };
+
+  const Pan = ({ items, label }: { items: number[]; label: string }) => (
+    <div className="flex w-32 flex-col items-center sm:w-40">
+      <div className="flex min-h-10 flex-wrap justify-center gap-1">
+        {items.map((c) => <span key={c} className="grid h-8 w-8 place-items-center rounded-full border-2 border-primary/60 bg-accent text-xs font-semibold">{c + 1}</span>)}
+      </div>
+      <div className="mt-1 h-2 w-full rounded-full bg-foreground" />
+      <p className="mt-1 font-mono text-xs text-muted-foreground">{label}</p>
+    </div>
+  );
+
+  return (
+    <GameShell title="Counterfeit coin" description="Nine coins look identical. One is a slightly heavier fake. You have a balance scale and two weighings. Find it — and prove it.">
+      <Card>
+        <CardContent className="space-y-6 p-6">
+          <div className="flex flex-col items-center">
+            <div className="flex items-end justify-center gap-6 transition-transform duration-700 ease-out" style={{ transform: `rotate(${tilt}deg)` }}>
+              <Pan items={last && !Object.keys(placement).length ? last.left : left} label="Left" />
+              <Pan items={last && !Object.keys(placement).length ? last.right : right} label="Right" />
+            </div>
+            <div className="h-16 w-2 rounded bg-foreground" />
+            <div className="h-2 w-24 rounded bg-foreground" />
+            <p className="mt-3 font-display text-lg" aria-live="polite">{last ? resultText[last.result] : "Place coins on the pans, then weigh."}</p>
+          </div>
+
+          <div>
+            <p className="mb-2 text-sm text-muted-foreground">Tap a coin: left pan → right pan → off the scale.</p>
+            <div className="grid max-w-xl grid-cols-9 gap-2">
+              {coins.map((c) => (
+                <button key={c} type="button" onClick={() => cycle(c)} aria-label={`Coin ${c + 1}`}
+                  className={cn("grid aspect-square place-items-center rounded-full border-2 text-sm font-semibold transition-colors focus-visible:ring-3 focus-visible:ring-ring outline-hidden",
+                    placement[c] === "left" ? "border-primary bg-primary text-primary-foreground" : placement[c] === "right" ? "border-foreground bg-foreground text-background" : "border-border bg-card hover:border-primary")}>
+                  {c + 1}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <Button onClick={doWeigh} disabled={outOfWeighings || done || (!left.length && !right.length)}><Scale className="h-4 w-4" />Weigh ({BALANCE_WEIGHINGS - history.length} left)</Button>
+            <Button variant="outline" onClick={reset}><RotateCcw className="h-4 w-4" />New coins</Button>
+          </div>
+
+          {history.length > 0 && (
+            <ol className="space-y-1 text-sm">
+              {history.map((w, i) => (
+                <li key={i} className="font-mono">Weighing {i + 1}: [{w.left.map((c) => c + 1).join(", ") || "—"}] vs [{w.right.map((c) => c + 1).join(", ") || "—"}] → {resultText[w.result]}</li>
+              ))}
+            </ol>
+          )}
+
+          {!done && (
+            <div className="border-t pt-4">
+              <p className="mb-2 font-display text-lg">Which coin is the fake?</p>
+              <div className="flex flex-wrap gap-2">
+                {coins.map((c) => <Button key={c} size="sm" variant="outline" onClick={() => setAccused(c)}>Accuse {c + 1}</Button>)}
+              </div>
+            </div>
+          )}
+
+          {result && fake !== null && (
+            <div className="space-y-3 rounded-lg border border-primary/40 bg-accent/40 p-4">
+              <p className="font-display text-xl">
+                {result.proven ? "Solved and proven." : result.correct ? "Right coin — but you guessed." : `Not quite. The fake was coin ${fake + 1}.`}
+              </p>
+              {!result.proven && <p className="text-sm">Your evidence still left {suspects.length} possible coin{suspects.length === 1 ? "" : "s"}: {suspects.map((c) => c + 1).join(", ")}.</p>}
+              <div className="text-sm">
+                <p className="font-semibold">The reasoning bridge</p>
+                <p>A scale has three outcomes — left, right, balanced — so each weighing can split suspects into <em>three</em> groups, not two. Weigh 3 vs 3: whichever way it falls, you're left with 3 suspects. Weigh 1 vs 1 from those: again, one answer. 9 → 3 → 1.</p>
+                <p className="mt-2">Real life: this is how engineers bisect a bug across releases, or how a doctor orders the test that rules out the most causes at once. Ask "which check splits my possibilities most evenly?" — not "which check might confirm my hunch?"</p>
+              </div>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </GameShell>
+  );
+}

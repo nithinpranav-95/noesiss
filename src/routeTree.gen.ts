@@ -19,6 +19,7 @@ import { Route as ProgressRouteImport } from './routes/progress'
 import { Route as DebateIndexRouteImport } from './routes/debate.index'
 import { Route as DebateLiveRouteImport } from './routes/debate.live'
 import { Route as GamesIndexRouteImport } from './routes/games.index'
+import { Route as GamesBalanceRouteImport } from './routes/games.balance'
 import { Route as GamesChartTrapsRouteImport } from './routes/games.chart-traps'
 import { Route as GamesEvidenceRouteImport } from './routes/games.evidence'
 import { Route as GamesHeadlinesRouteImport } from './routes/games.headlines'
@@ -78,6 +79,11 @@ const GamesIndexRoute = GamesIndexRouteImport.update({
   path: '/games/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GamesBalanceRoute = GamesBalanceRouteImport.update({
+  id: '/games/balance',
+  path: '/games/balance',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GamesChartTrapsRoute = GamesChartTrapsRouteImport.update({
   id: '/games/chart-traps',
   path: '/games/chart-traps',
@@ -128,6 +134,7 @@ export interface FileRoutesByFullPath {
   '/practice': typeof PracticeRoute
   '/progress': typeof ProgressRoute
   '/debate/live': typeof DebateLiveRoute
+  '/games/balance': typeof GamesBalanceRoute
   '/games/chart-traps': typeof GamesChartTrapsRoute
   '/games/evidence': typeof GamesEvidenceRoute
   '/games/headlines': typeof GamesHeadlinesRoute
@@ -148,6 +155,7 @@ export interface FileRoutesByTo {
   '/practice': typeof PracticeRoute
   '/progress': typeof ProgressRoute
   '/debate/live': typeof DebateLiveRoute
+  '/games/balance': typeof GamesBalanceRoute
   '/games/chart-traps': typeof GamesChartTrapsRoute
   '/games/evidence': typeof GamesEvidenceRoute
   '/games/headlines': typeof GamesHeadlinesRoute
@@ -169,6 +177,7 @@ export interface FileRoutesById {
   '/practice': typeof PracticeRoute
   '/progress': typeof ProgressRoute
   '/debate/live': typeof DebateLiveRoute
+  '/games/balance': typeof GamesBalanceRoute
   '/games/chart-traps': typeof GamesChartTrapsRoute
   '/games/evidence': typeof GamesEvidenceRoute
   '/games/headlines': typeof GamesHeadlinesRoute
@@ -191,6 +200,7 @@ export interface FileRouteTypes {
     | '/practice'
     | '/progress'
     | '/debate/live'
+    | '/games/balance'
     | '/games/chart-traps'
     | '/games/evidence'
     | '/games/headlines'
@@ -211,6 +221,7 @@ export interface FileRouteTypes {
     | '/practice'
     | '/progress'
     | '/debate/live'
+    | '/games/balance'
     | '/games/chart-traps'
     | '/games/evidence'
     | '/games/headlines'
@@ -231,6 +242,7 @@ export interface FileRouteTypes {
     | '/practice'
     | '/progress'
     | '/debate/live'
+    | '/games/balance'
     | '/games/chart-traps'
     | '/games/evidence'
     | '/games/headlines'
@@ -252,6 +264,7 @@ export interface RootRouteChildren {
   PracticeRoute: typeof PracticeRoute
   ProgressRoute: typeof ProgressRoute
   DebateLiveRoute: typeof DebateLiveRoute
+  GamesBalanceRoute: typeof GamesBalanceRoute
   GamesChartTrapsRoute: typeof GamesChartTrapsRoute
   GamesEvidenceRoute: typeof GamesEvidenceRoute
   GamesHeadlinesRoute: typeof GamesHeadlinesRoute
@@ -336,6 +349,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GamesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/games/balance': {
+      id: '/games/balance'
+      path: '/games/balance'
+      fullPath: '/games/balance'
+      preLoaderRoute: typeof GamesBalanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/games/chart-traps': {
       id: '/games/chart-traps'
       path: '/games/chart-traps'
@@ -404,6 +424,7 @@ const rootRouteChildren: RootRouteChildren = {
   PracticeRoute: PracticeRoute,
   ProgressRoute: ProgressRoute,
   DebateLiveRoute: DebateLiveRoute,
+  GamesBalanceRoute: GamesBalanceRoute,
   GamesChartTrapsRoute: GamesChartTrapsRoute,
   GamesEvidenceRoute: GamesEvidenceRoute,
   GamesHeadlinesRoute: GamesHeadlinesRoute,
