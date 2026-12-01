@@ -4,10 +4,11 @@ export const MASTERMIND_MAX_GUESSES = 8;
 export type MastermindColor = (typeof MASTERMIND_COLORS)[number];
 export type MastermindFeedback = { black: number; white: number };
 export type MastermindGuess = { code: MastermindColor[]; feedback: MastermindFeedback };
-export type MastermindState = { secret: MastermindColor[]; current: MastermindColor[]; guesses: MastermindGuess[]; phase: "playing" | "won" | "lost" };
+export type MastermindState = { secret: MastermindColor[]; current: MastermindColor[]; guesses: MastermindGuess[]; phase: "playing" | "confirming" | "won" | "lost" };
 export type MastermindAction =
   | { type: "pick"; color: MastermindColor }
   | { type: "undo" }
+  | { type: "confirm-loss" }
   | { type: "submit" }
   | { type: "reset"; secret: MastermindColor[] };
 
@@ -51,13 +52,14 @@ export function createMastermindState(secret: MastermindColor[]): MastermindStat
 
 export function mastermindReducer(state: MastermindState, action: MastermindAction): MastermindState {
   if (action.type === "reset") return createMastermindState(action.secret);
+  if (action.type === "confirm-loss" && state.phase === "confirming") return { ...state, phase: "lost" };
   if (state.phase !== "playing") return state;
   if (action.type === "pick" && state.current.length < MASTERMIND_SLOTS) return { ...state, current: [...state.current, action.color] };
   if (action.type === "undo") return { ...state, current: state.current.slice(0, -1) };
   if (action.type === "submit" && state.current.length === MASTERMIND_SLOTS) {
     const feedback = scoreGuess(state.secret, state.current);
     const guesses = [...state.guesses, { code: state.current, feedback }];
-    return { ...state, current: [], guesses, phase: feedback.black === MASTERMIND_SLOTS ? "won" : guesses.length >= MASTERMIND_MAX_GUESSES ? "lost" : "playing" };
+    return { ...state, current: [], guesses, phase: feedback.black === MASTERMIND_SLOTS ? "won" : guesses.length >= MASTERMIND_MAX_GUESSES ? "confirming" : "playing" };
   }
   return state;
 }
