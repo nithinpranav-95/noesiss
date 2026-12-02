@@ -5,6 +5,7 @@ import { readPracticeSession, type PracticeSession } from "@/lib/practice-sessio
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { todaysSession } from "@/lib/mock-data";
+import { dailyWorkout } from "@/lib/reasoning-loop";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -19,8 +20,8 @@ export const Route = createFileRoute("/")({
 });
 
 const quick = [
-  { to: "/practice", label: "Problem lab", desc: "Work through real-life challenges", icon: Lightbulb },
-  { to: "/games", label: "Reasoning games", desc: "Test patterns, clues and evidence", icon: Puzzle },
+  { to: "/games", label: "Reasoning games", desc: "Puzzles that train one model each", icon: Puzzle },
+  { to: "/practice", label: "Problem lab", desc: "Apply the model to real cases", icon: Lightbulb },
   { to: "/learn", label: "Technique library", desc: "Learn tools for better decisions", icon: BookOpen },
   { to: "/progress", label: "Progress", desc: "Skills, streaks and weak spots", icon: BarChart3 },
 ] as const;
@@ -28,15 +29,29 @@ const quick = [
 function Home() {
   const [previous, setPrevious] = useState<PracticeSession | null>(null);
   useEffect(() => { setPrevious(readPracticeSession()); }, []);
+  const workout = dailyWorkout();
   return (
     <div className="space-y-10">
       <div className="flex items-center justify-between">
         <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Tuesday · Week 4</p>
         <span className="flex items-center gap-1 rounded-full bg-secondary px-3 py-1 text-sm"><Flame className="h-4 w-4 text-primary" />6-day streak</span>
       </div>
+      <section aria-label="Today's workout" className="rounded-xl border bg-card p-6 sm:p-10">
+        <p className="mb-3 font-mono text-xs uppercase tracking-widest text-primary">Today's workout · {workout.bridge.model.name}</p>
+        <h1 className="max-w-2xl text-4xl font-semibold leading-tight sm:text-5xl">{workout.muscle}. Train it, then use it.</h1>
+        <ol className="mt-8 grid gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-3">
+          {[["1 · Play", workout.title, "A physical puzzle, about 5 minutes"], ["2 · Extract", "Reasoning bridge", "Name the model and where it applies"], ["3 · Apply", workout.lab.title, `A lab using ${workout.lab.technique}`]].map(([k, t, d]) => (
+            <li key={k} className="bg-card p-4"><p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">{k}</p><p className="mt-1 font-display text-lg font-semibold">{t}</p><p className="text-sm text-muted-foreground">{d}</p></li>
+          ))}
+        </ol>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Button asChild size="lg"><Link to={workout.to}>Start with the game <ArrowRight className="h-4 w-4" /></Link></Button>
+          <Button asChild size="lg" variant="outline"><Link to="/practice" search={{ problem: workout.lab.problemId }}>Skip to the lab</Link></Button>
+        </div>
+      </section>
       <section className="relative overflow-hidden rounded-xl border bg-card p-6 sm:p-10">
-        <p className="mb-3 font-mono text-xs uppercase tracking-widest text-primary">Today's problem · picked by your planner</p>
-        <h1 className="max-w-2xl text-4xl font-semibold leading-tight sm:text-5xl">{todaysSession.title}</h1>
+        <p className="mb-3 font-mono text-xs uppercase tracking-widest text-primary">Or take on a problem · picked by your planner</p>
+        <h2 className="max-w-2xl text-3xl font-semibold leading-tight">{todaysSession.title}</h2>
         <p className="mt-4 max-w-xl text-muted-foreground">{todaysSession.detail}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild size="lg"><Link to="/practice" search={{ fresh: true }}>Throw me a problem <ArrowRight className="h-4 w-4" /></Link></Button>

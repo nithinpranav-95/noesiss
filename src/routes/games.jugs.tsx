@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { GameShell, meta } from "@/components/app/GameShell";
+import { ReasoningBridge } from "@/components/app/ReasoningBridge";
+import { useGameSave } from "@/lib/use-game-save";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { applyJug, BIG, OPTIMAL_MOVES, SMALL, solved, TARGET, type JugAction, type Jugs } from "@/lib/jugs-game";
@@ -29,6 +31,12 @@ function JugsGame() {
   const done = solved(s);
   const act = (a: JugAction, text: string) => { if (done) return; setS((p) => applyJug(p, a)); setMoves((m) => [...m, text]); };
   const reset = () => { setS({ small: 0, big: 0 }); setMoves([]); };
+  const saveGame = useGameSave("jugs");
+  useEffect(() => {
+    if (!done) return;
+    saveGame(moves.length <= OPTIMAL_MOVES ? 5 : moves.length <= OPTIMAL_MOVES + 4 ? 4 : 3, { moves: moves.length, optimal: OPTIMAL_MOVES });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [done]);
 
   return (
     <GameShell title="Water jugs" description={`You have a ${SMALL}-litre jug, a ${BIG}-litre jug and a tap. No markings. Get exactly ${TARGET} litres in the big jug.`}>
@@ -51,12 +59,11 @@ function JugsGame() {
         {done && (
           <div className="space-y-2 rounded-lg border border-primary/40 bg-accent/40 p-4 text-sm">
             <p className="font-display text-xl">{moves.length <= OPTIMAL_MOVES ? "Solved in the fewest moves." : `Solved in ${moves.length} moves — the best is ${OPTIMAL_MOVES}.`}</p>
-            <p className="font-semibold">The reasoning bridge</p>
-            <p>Work backwards: 4 = 5 − 1. So the real question is "how do I get 1 litre into the small jug?" Fill the big, pour 3 into the small, empty it, pour the leftover 2 in, refill the big and top up the small — 1 litre leaves, 4 remain.</p>
-            <p>Real life: this is inversion. Start from the goal and ask what the step just before it must look like — how planners set launch dates and how lawyers build a case.</p>
+            <p className="text-sm text-muted-foreground">Read the reasoning bridge below, then apply the model.</p>
           </div>
         )}
       </CardContent></Card>
+      {done && <ReasoningBridge gameId="jugs" />}
     </GameShell>
   );
 }

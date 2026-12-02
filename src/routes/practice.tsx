@@ -8,6 +8,7 @@ import { ScenarioMap } from "@/components/app/ScenarioMap";
 import { BottleneckCase } from "@/components/app/BottleneckCase";
 import { hasVisualCase, VISUAL_CASE_ID } from "@/lib/visual-case";
 import { ReasoningStandards } from "@/components/app/ReasoningStandards";
+import { ProcessFeedback } from "@/components/app/ProcessFeedback";
 import { optionScore, practiceScore, requiresWrittenAnswer, type GradedAnswer } from "@/lib/practice-rigor";
 import { useServerFn } from "@tanstack/react-start";
 import { generateProblemLabChallengeServer, pickLibraryChallengeServer, reviewStepAnswerServer } from "@/lib/problem-lab.functions";
@@ -313,6 +314,7 @@ function ProblemLab() {
           <h2 className="text-3xl font-semibold">Challenge complete</h2>
           <p className="mt-2 text-muted-foreground">You made {correct} of {challenge.steps.length} sound problem-solving choices.</p>
           {answers.length > 0 && <ol aria-label="Stage scores" className="mx-auto mt-5 max-w-lg divide-y border-y text-left">{answers.map((a, i) => <li key={i} className="flex justify-between gap-4 py-3 text-sm"><span>{a.stage}</span><span className="font-mono text-primary">{a.score} / 5</span></li>)}</ol>}
+          {answers.length > 0 && <ProcessFeedback answers={answers.map((a, i) => ({ score: a.score, own: !(challenge.steps[i]?.options ?? []).includes(a.answer) }))} />}
           {loadingFeedback ? <p className="mx-auto mt-4 max-w-lg text-sm text-muted-foreground">Preparing your coaching feedback…</p> : feedback && <div className="mx-auto mt-5 max-w-lg space-y-4 text-left"><div className="rounded-lg bg-secondary p-4"><p className="font-mono text-xs uppercase tracking-widest text-primary">Your learning score</p><p className="mt-1 text-3xl font-semibold">{feedback.score} <span className="text-base font-normal text-muted-foreground">/ 5</span></p></div><div><p className="font-medium">What went well</p><ul className="mt-1 list-disc pl-5 text-sm text-muted-foreground">{feedback.strengths.map((strength) => <li key={strength}>{strength}</li>)}</ul></div><div><p className="font-medium">Focus next</p><p className="mt-1 text-sm text-muted-foreground">{feedback.focusNext}</p></div><div><p className="font-medium">Recommended practice</p><p className="mt-1 text-sm text-muted-foreground">{feedback.nextPractice}</p></div></div>}
           {savedState !== "idle" && <p role="status" className="mt-4 text-xs text-muted-foreground">{savedState === "saving" ? "Saving to your progress…" : savedState === "saved" ? "Saved to your progress." : "Couldn't save this session."}</p>}
           {nextUp && <p className="mx-auto mt-4 max-w-lg rounded-lg border-l-4 border-primary bg-secondary p-3 text-left text-sm"><span className="font-medium">Recommended next: </span>{nextUp.title}</p>}

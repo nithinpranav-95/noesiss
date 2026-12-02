@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { DoorClosed, Car, Goal, RotateCcw } from "lucide-react";
 import { GameShell, meta } from "@/components/app/GameShell";
+import { ReasoningBridge } from "@/components/app/ReasoningBridge";
+import { useGameSave } from "@/lib/use-game-save";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
@@ -27,8 +29,10 @@ function MontyHall() {
     const c = Math.floor(Math.random() * 3);
     setCar(c); setPick(d); setOpened(hostOpens(d, c));
   };
+  const saveGame = useGameSave("monty-hall");
   const decide = (switched: boolean) => {
     if (pick === null || opened === null || car === null) return;
+    saveGame(switched ? 5 : 2, { switched, won: (switched ? switchTarget(pick, opened) : pick) === car });
     const door = switched ? switchTarget(pick, opened) : pick;
     setFinal({ door, switched });
     setTally((t) => { const k = switched ? "switch" : "stay"; const [w, n] = t[k]; return { ...t, [k]: [w + (door === car ? 1 : 0), n + 1] }; });
@@ -77,14 +81,9 @@ function MontyHall() {
           )}
         </div>
 
-        {final && (
-          <div className="space-y-2 rounded-lg border border-primary/40 bg-accent/40 p-4 text-sm">
-            <p className="font-semibold">The reasoning bridge</p>
-            <p>Your first pick is right 1 time in 3. The host never opens the car, so he can't change that. The other 2 in 3 chances pile onto the one door he left shut. Switching wins 2/3 of the time.</p>
-            <p>Real life: new information should update your odds. When someone who knows more rules options out, it tells you something — don't cling to a first guess just because it was yours.</p>
-          </div>
-        )}
+
       </CardContent></Card>
+      {final && <ReasoningBridge gameId="monty-hall" />}
     </GameShell>
   );
 }

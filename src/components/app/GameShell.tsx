@@ -7,7 +7,7 @@ export function GameShell({ title, description, children }: { title: string; des
   return (
     <div>
       <Link to="/games" className="mb-4 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="h-4 w-4" />All games</Link>
-      <PageHeader eyebrow="Reasoning game · prototype" title={title} description={description} />
+      <PageHeader eyebrow="Reasoning game" title={title} description={description} />
       {children}
     </div>
   );

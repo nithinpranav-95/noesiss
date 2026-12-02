@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useReducer, useState } from "react";
 import { ChevronDown, Scale, RotateCcw } from "lucide-react";
 import { GameShell, meta } from "@/components/app/GameShell";
+import { ReasoningBridge } from "@/components/app/ReasoningBridge";
+import { useGameSave } from "@/lib/use-game-save";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
@@ -42,6 +44,13 @@ function BalanceGame() {
   const done = phase === "complete" && accused !== null;
   const result = done ? verdict(history, accused, fake) : null;
   const suspects = remainingSuspects(history);
+
+  const saveGame = useGameSave("balance");
+  useEffect(() => {
+    if (!result) return;
+    saveGame(result.proven ? 5 : result.correct ? 3 : 1, { proven: result.proven, correct: result.correct, weighings: history.length });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [done]);
 
   const doWeigh = () => { dispatch({ type: "weigh" }); setSelectedCoin(null); };
 
@@ -118,6 +127,7 @@ function BalanceGame() {
           )}
         </CardContent>
       </Card>
+      {done && <ReasoningBridge gameId="balance" />}
     </GameShell>
   );
 }
