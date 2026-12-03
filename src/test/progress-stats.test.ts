@@ -37,3 +37,23 @@ describe("pathways", () => {
     expect(recommendNext(lib, { pathway: "daily_drill", seenIds: ["seen"], weakFrameworks: ["cer"] })?.id).toBe("weak");
   });
 });
+
+import { workoutProgress, lastSevenDays } from "@/lib/progress-stats";
+describe("today's workout progress", () => {
+  const today = new Date(2026, 11, 3, 12);
+  const w = { id: "jugs", lab: { problemId: "cash-runway" } };
+  const row = (activity_type: string, item_id: string, d = today) => ({ created_at: d.toISOString(), score: 4, techniques: [], pathway: "daily_drill", item_title: "", activity_type, item_id });
+  it("game completes play and extract, lab completes apply", () => {
+    expect(workoutProgress([row("game", "jugs")], w, today).done).toBe(2);
+    expect(workoutProgress([row("game", "jugs"), row("problem_lab", "cash-runway")], w, today).done).toBe(3);
+  });
+  it("ignores other days and other items", () => {
+    expect(workoutProgress([row("game", "jugs", new Date(2026, 11, 2, 12)), row("game", "balance")], w, today).done).toBe(0);
+  });
+  it("seven-day strip flags active days", () => {
+    const days = lastSevenDays([row("game", "jugs")], today);
+    expect(days).toHaveLength(7);
+    expect(days[6]!.active).toBe(true);
+    expect(days[0]!.active).toBe(false);
+  });
+});

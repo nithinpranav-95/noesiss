@@ -32,3 +32,23 @@ export function computeDashboard(sessions: SessionRecord[], today = new Date()) 
   const trend = sorted.slice(-12).map((s, i) => ({ n: i + 1, score: s.score }));
   return { total: sorted.length, ...streaks, averageScore: scores.length ? round1(avg(scores)) : null, improvement, techniques, weakSpots, trend, recent: sorted.slice(-5).reverse() };
 }
+
+const sameDay = (iso: string, today: Date) => dayKey(new Date(iso)) === dayKey(today);
+
+/** Today's workout: playing the game completes Play and Extract (the bridge follows it); the paired lab completes Apply. */
+export function workoutProgress(sessions: (SessionRecord & { item_id?: string | null })[], workout: { id: string; lab: { problemId: string } }, today = new Date()) {
+  const todays = sessions.filter((s) => sameDay(s.created_at, today));
+  const played = todays.some((s) => s.activity_type === "game" && s.item_id === workout.id);
+  const applied = todays.some((s) => s.activity_type === "problem_lab" && s.item_id === workout.lab.problemId);
+  const steps = [played, played, applied];
+  return { steps, done: steps.filter(Boolean).length };
+}
+
+/** Last seven days, oldest first, flagged when any session was saved that day. */
+export function lastSevenDays(sessions: SessionRecord[], today = new Date()) {
+  const active = new Set(sessions.map((s) => dayKey(new Date(s.created_at))));
+  return Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - (6 - i));
+    return { date: d, active: active.has(dayKey(d)) };
+  });
+}
