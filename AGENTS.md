@@ -48,3 +48,5 @@ use the editor.
 - Practice history (practice_sessions, problem_attempts, problem_scores, user_streaks, user_progress) lives in Lovable Cloud, keyed by a random per-device `learner_id` from `src/lib/learner.ts`, read/written only via `src/lib/progress.functions.ts` (service role, no client RLS policies). Why: no sign-in yet; swap learner_id for auth.uid() when accounts arrive.
 - Problem pathway/difficulty/time/frameworks metadata is derived in `src/lib/pathways.ts` from the external library's category and framework; dashboard math lives in `src/lib/progress-stats.ts`. Why: no schema change needed in the external project; one tested place for rules.
 - Core games (balance, jugs, monty-hall) end in the 5-part `ReasoningBridge`, save to Progress via `useGameSave`, and pair with a library lab; content, pairings, process dimensions and mastery rules live in `src/lib/reasoning-loop.ts`. Why: game → bridge → applied lab is the product's core loop, defined in one tested place.
+
+- Home owns fresh/resumed Problem Lab entry; Games owns the daily game → bridge → lab workout presentation. Why: separate direct problem solving from the game-based practice routine.

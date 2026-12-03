@@ -19,3 +19,5 @@
 - [x] Reorder games and progress metrics to emphasize reasoning and practical techniques.
 - [x] Run focused tests and verify the updated experience in the browser.
 - [x] Rename the app to Noesis everywhere (wordmark, titles, metadata, project name).
+
+- [x] Move the three-step daily workout to Games and make problem solving the Home focus; verify both pages.
