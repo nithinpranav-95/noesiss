@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { optionScore, practiceScore, requiresWrittenAnswer } from "@/lib/practice-rigor";
+import { canSelectOption, optionScore, practiceScore } from "@/lib/practice-rigor";
 import { emptyOpenPractice, readPracticeSession, savePracticeSession, type Challenge } from "@/lib/practice-session";
 
 const challenge: Challenge = { id: "test", title: "Test", scenario: "A decision", steps: [{ stage: "Define", prompt: "Which framing?", options: ["Partial", "Best", "Weak"], answer: 1, technique: "Framing", explanation: "Compare alternatives", optionScores: [3, 5, 1] }] };
@@ -12,11 +12,11 @@ describe("rigorous practice", () => {
   it("averages real grades once rather than doubling the final correct choice", () => {
     expect(practiceScore([5, 3, 1])).toBe(3); expect(practiceScore([5, 5, 5])).toBe(5); expect(practiceScore([2, 4, 3])).toBe(3); expect(practiceScore([])).toBe(0);
   });
-  it("requires own words for intermediate and advanced problems, not beginner drills", () => {
-    const meta = { pathway: "daily_drill" as const, estimatedMinutes: 8, frameworks: [], problemType: "Drill", tags: [] };
-    expect(requiresWrittenAnswer({ ...challenge, meta: { ...meta, difficulty: "advanced" } })).toBe(true);
-    expect(requiresWrittenAnswer({ ...challenge, meta: { ...meta, difficulty: "intermediate" } })).toBe(true);
-    expect(requiresWrittenAnswer({ ...challenge, meta: { ...meta, difficulty: "beginner" } })).toBe(false);
+  it("allows an immediate choice before writing, then locks the submitted answer", () => {
+    expect(canSelectOption({ picked: null, hasOwnReview: false, reviewingOwn: false })).toBe(true);
+    expect(canSelectOption({ picked: 0, hasOwnReview: false, reviewingOwn: false })).toBe(false);
+    expect(canSelectOption({ picked: null, hasOwnReview: true, reviewingOwn: false })).toBe(false);
+    expect(canSelectOption({ picked: null, hasOwnReview: false, reviewingOwn: true })).toBe(false);
   });
   it("restores grades and submitted answers after a reload", () => {
     const answer = { stage: "Define", technique: "Framing", answer: "Partial", sound: true, score: 3 };

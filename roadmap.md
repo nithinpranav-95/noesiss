@@ -1,9 +1,11 @@
 # Roadmap
+- [x] Show multiple-choice options immediately at every Problem Lab difficulty, with own-words and voice answers optional.
+- [x] Add source-only schematic diagrams for every library and generated scenario; verify desktop/mobile and existing answer flows.
 - [x] Prototype one animated library case with source-only facts and diagnosis revealed only after the learner responds.
 - [x] Verify the visual case controls and unchanged answer flow on desktop and mobile.
 - [x] Add fact maps and full-text access to Problem Lab.
 - [x] Upgrade all library choices with plausible, balanced alternatives and partial credit.
-- [x] Require own-words answers for harder problems and apply a strict evidence-based review rubric.
+- [x] Apply a strict evidence-based review rubric to optional own-words answers.
 - [x] Preserve graded answers on resume, save accurate scores, and verify the full learning flow.
 - [x] Save every completed Problem Lab and Investigation budget session, show real progress stats, and add pathway/difficulty/framework filters with a next-problem recommendation.
 

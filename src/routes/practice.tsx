@@ -9,7 +9,7 @@ import { BottleneckCase } from "@/components/app/BottleneckCase";
 import { hasVisualCase, VISUAL_CASE_ID } from "@/lib/visual-case";
 import { ReasoningStandards } from "@/components/app/ReasoningStandards";
 import { ProcessFeedback } from "@/components/app/ProcessFeedback";
-import { optionScore, practiceScore, requiresWrittenAnswer, type GradedAnswer } from "@/lib/practice-rigor";
+import { canSelectOption, optionScore, practiceScore, type GradedAnswer } from "@/lib/practice-rigor";
 import { useServerFn } from "@tanstack/react-start";
 import { generateProblemLabChallengeServer, pickLibraryChallengeServer, reviewStepAnswerServer } from "@/lib/problem-lab.functions";
 import { saveSessionServer } from "@/lib/progress.functions";
@@ -107,7 +107,6 @@ function ProblemLab() {
   const reviewStep = useServerFn(reviewStepAnswerServer);
   const challenge = challenges[challengeIndex];
   const step = challenge?.steps[stepIndex];
-  const writeFirst = !!challenge && requiresWrittenAnswer(challenge);
   const saveSession = useServerFn(saveSessionServer);
   const queryClient = useQueryClient();
   const [answers, setAnswers] = useState<GradedAnswer[]>([]);
@@ -161,7 +160,7 @@ function ProblemLab() {
   }, [ready, generating, freshPending, search.fresh, challenges, challengeIndex, mode, stepIndex, picked, correct, complete, feedback, open, own, answers]);
 
   function choose(index: number) {
-    if (picked !== null || own.review || !step || writeFirst) return;
+    if (!step || !canSelectOption({ picked, hasOwnReview: !!own.review, reviewingOwn })) return;
     setOwn(emptyOwnAnswer());
     setPicked(index);
     if (optionScore(step, index) >= 3) setCorrect((n) => n + 1);
@@ -305,7 +304,7 @@ function ProblemLab() {
       {mode === "guided" && <Progress value={complete ? 100 : ((stepIndex + 1) / challenge.steps.length) * 100} className="mb-6" />}
       {hasVisualCase(challenge.id, challenge.scenario)
         ? <BottleneckCase key={challenge.id} title={challenge.title} scenario={challenge.scenario} reveal={mode === "guided" && (stepIndex > 1 || complete || (stepIndex === 1 && (picked !== null || !!own.review)))} />
-        : <ScenarioMap key={challenge.id} title={challenge.title} scenario={challenge.scenario} />}
+        : <ScenarioMap key={challenge.id} title={challenge.title} scenario={challenge.scenario} frameworks={challenge.meta?.frameworks ?? []} />}
       {mode !== "guided" ? (
         <OpenPractice key={`${mode}-${challenge.id}`} scenario={challenge.scenario} socratic={mode === "socratic"} onNext={startNext} nextTitle={nextUp?.title} saved={savedState} onComplete={(r) => void record({ mode, ...r })} state={open[mode]} onChange={(state) => setOpen((current) => ({ ...current, [mode]: state }))} />
       ) : complete ? (
@@ -331,24 +330,23 @@ function ProblemLab() {
             <span className="rounded-full bg-accent px-3 py-1 text-xs text-accent-foreground">{step.technique}</span>
           </div>
           <h2 className="text-2xl font-semibold leading-snug">{step.prompt}</h2>
-          {writeFirst && !own.review && <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-primary"><PenLine className="h-4 w-4" />Independent response</p>}
-          {(!writeFirst || !!own.review) && <div className="space-y-3">
+          <div className="space-y-3">
             {step.options.map((option, index) => {
               const isAnswer = index === step.answer;
               const isPicked = index === picked;
               return (
-                <Button variant="ghost" key={option} onClick={() => choose(index)} disabled={picked !== null || !!own.review || reviewingOwn}
+                <Button variant="ghost" key={option} onClick={() => choose(index)} disabled={!canSelectOption({ picked, hasOwnReview: !!own.review, reviewingOwn })}
                   className={cn("h-auto w-full items-start justify-start gap-3 whitespace-normal rounded-lg border-2 bg-card p-4 text-left font-normal transition-colors disabled:opacity-100", picked === null && !own.review && "hover:border-primary", (picked !== null || !!own.review) && isAnswer && "border-success bg-success/10", isPicked && !isAnswer && (optionScore(step, index) >= 3 ? "border-warning bg-warning/10" : "border-destructive bg-destructive/10"))}>
                   <span className={cn("mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border font-mono text-xs", picked !== null && isAnswer && "border-success bg-success text-primary-foreground")}>{picked !== null && isAnswer ? <Check className="h-4 w-4" /> : String.fromCharCode(65 + index)}</span>
                   <span>{option}</span>
                 </Button>
               );
             })}
-          </div>}
-          {picked === null && !own.writing && !writeFirst && <Button variant="ghost" onClick={() => setOwn({ ...own, writing: true })} className="h-auto w-full justify-start gap-3 whitespace-normal rounded-lg border-2 border-dashed bg-card p-4 text-left"><PenLine className="h-5 w-5 shrink-0 text-primary" /><span className="font-medium">Write my own response</span></Button>}
-          {picked === null && (own.writing || writeFirst) && <div className="space-y-3 border-t pt-4">
+          </div>
+          {picked === null && !own.writing && <Button variant="ghost" onClick={() => setOwn({ ...own, writing: true })} className="h-auto w-full justify-start gap-3 whitespace-normal rounded-lg border-2 border-dashed bg-card p-4 text-left"><PenLine className="h-5 w-5 shrink-0 text-primary" /><span className="font-medium">Write my own response</span></Button>}
+          {picked === null && own.writing && <div className="space-y-3 border-t pt-4">
             <Textarea aria-label="Your own response" value={own.text} onChange={(e) => setOwn({ ...own, text: e.target.value })} disabled={!!own.review || reviewingOwn} rows={4} placeholder="In my own words…" />
-            {!own.review && <div className="flex flex-wrap justify-between gap-3"><div className="flex gap-2"><VoiceButton value={own.text} onChange={(v) => setOwn((o) => ({ ...o, text: v }))} disabled={reviewingOwn} />{!writeFirst && <Button variant="ghost" size="sm" onClick={() => setOwn(emptyOwnAnswer())} disabled={reviewingOwn}>Back to options</Button>}</div><Button onClick={submitOwn} disabled={reviewingOwn || own.text.trim().length < 10}><Send className="h-4 w-4" />{reviewingOwn ? "Reviewing…" : "Get feedback"}</Button></div>}
+            {!own.review && <div className="flex flex-wrap justify-between gap-3"><div className="flex gap-2"><VoiceButton value={own.text} onChange={(v) => setOwn((o) => ({ ...o, text: v }))} disabled={reviewingOwn} /><Button variant="ghost" size="sm" onClick={() => setOwn(emptyOwnAnswer())} disabled={reviewingOwn}>Back to options</Button></div><Button onClick={submitOwn} disabled={reviewingOwn || own.text.trim().length < 10}><Send className="h-4 w-4" />{reviewingOwn ? "Reviewing…" : "Get feedback"}</Button></div>}
             {own.review && <div className="space-y-2 rounded-lg bg-secondary p-4 text-sm">
               <p className="font-mono text-xs uppercase tracking-widest text-primary">Your answer · {own.review.score} / 5 · {own.review.score >= 3 ? "Sound reasoning" : "Needs work"}</p>
               <p><span className="font-medium">What worked: </span>{own.review.strength}</p>
