@@ -50,19 +50,19 @@ function Home() {
           ))}
         </ol>
         <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <Button asChild size="lg"><Link to="/practice" search={{ fresh: true }}>Throw me a problem <ArrowRight className="h-4 w-4" /></Link></Button>
           {done === 3 ? (
             <p className="font-display text-lg">Workout complete. See you tomorrow.</p>
           ) : !steps[0] ? (
-            <Button asChild size="lg"><Link to={workout.to}>Begin workout · ~12 min <ArrowRight className="h-4 w-4" /></Link></Button>
+            <Link to={workout.to} className="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">Begin today's workout · ~12 min</Link>
           ) : (
-            <Button asChild size="lg"><Link to="/practice" search={{ problem: workout.lab.problemId }}>Continue to the lab <ArrowRight className="h-4 w-4" /></Link></Button>
+            <Link to="/practice" search={{ problem: workout.lab.problemId }} className="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">Continue to the lab</Link>
           )}
           {!steps[0] && <Link to="/practice" search={{ problem: workout.lab.problemId }} className="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">Skip to the lab</Link>}
         </div>
       </section>
       <section aria-label="Other practice" className="flex flex-wrap items-center gap-3 rounded-xl border p-4">
         <p className="mr-auto text-sm text-muted-foreground">Rather solve something else?</p>
-        <Button asChild variant="outline"><Link to="/practice" search={{ fresh: true }}>Throw me a problem</Link></Button>
         {previous && <Button asChild variant="outline"><Link to="/practice" search={{ mode: previous.mode }}><Play className="h-4 w-4" />Continue previous problem</Link></Button>}
         <Button asChild variant="ghost"><Link to="/plan">This week's plan</Link></Button>
       </section>
