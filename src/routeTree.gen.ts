@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BaselineRouteImport } from './routes/baseline'
+import { Route as CrucibleRouteImport } from './routes/crucible'
 import { Route as FeedbackRouteImport } from './routes/feedback'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as PlanRouteImport } from './routes/plan'
@@ -41,6 +42,11 @@ const IndexRoute = IndexRouteImport.update({
 const BaselineRoute = BaselineRouteImport.update({
   id: '/baseline',
   path: '/baseline',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CrucibleRoute = CrucibleRouteImport.update({
+  id: '/crucible',
+  path: '/crucible',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FeedbackRoute = FeedbackRouteImport.update({
@@ -152,6 +158,7 @@ const SettingsNotificationsRoute = SettingsNotificationsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/baseline': typeof BaselineRoute
+  '/crucible': typeof CrucibleRoute
   '/feedback': typeof FeedbackRoute
   '/onboarding': typeof OnboardingRoute
   '/plan': typeof PlanRoute
@@ -177,6 +184,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/baseline': typeof BaselineRoute
+  '/crucible': typeof CrucibleRoute
   '/feedback': typeof FeedbackRoute
   '/onboarding': typeof OnboardingRoute
   '/plan': typeof PlanRoute
@@ -203,6 +211,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/baseline': typeof BaselineRoute
+  '/crucible': typeof CrucibleRoute
   '/feedback': typeof FeedbackRoute
   '/onboarding': typeof OnboardingRoute
   '/plan': typeof PlanRoute
@@ -230,6 +239,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/baseline'
+    | '/crucible'
     | '/feedback'
     | '/onboarding'
     | '/plan'
@@ -255,6 +265,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/baseline'
+    | '/crucible'
     | '/feedback'
     | '/onboarding'
     | '/plan'
@@ -280,6 +291,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/baseline'
+    | '/crucible'
     | '/feedback'
     | '/onboarding'
     | '/plan'
@@ -306,6 +318,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BaselineRoute: typeof BaselineRoute
+  CrucibleRoute: typeof CrucibleRoute
   FeedbackRoute: typeof FeedbackRoute
   OnboardingRoute: typeof OnboardingRoute
   PlanRoute: typeof PlanRoute
@@ -343,6 +356,13 @@ declare module '@tanstack/react-router' {
       path: '/baseline'
       fullPath: '/baseline'
       preLoaderRoute: typeof BaselineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/crucible': {
+      id: '/crucible'
+      path: '/crucible'
+      fullPath: '/crucible'
+      preLoaderRoute: typeof CrucibleRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/feedback': {
@@ -498,6 +518,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BaselineRoute: BaselineRoute,
+  CrucibleRoute: CrucibleRoute,
   FeedbackRoute: FeedbackRoute,
   OnboardingRoute: OnboardingRoute,
   PlanRoute: PlanRoute,

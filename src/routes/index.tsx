@@ -5,6 +5,7 @@ import { useLearnerSessions } from "@/lib/use-progress";
 import { computeStreaks, lastSevenDays } from "@/lib/progress-stats";
 import { readPracticeSession, type PracticeSession } from "@/lib/practice-session";
 import { Button } from "@/components/ui/button";
+import { DailySpark } from "@/components/app/DailySpark";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -45,6 +46,7 @@ function Home() {
         <Button asChild variant="outline"><Link to="/games">Reasoning games <ArrowRight className="h-4 w-4" /></Link></Button>
         <Button asChild variant="ghost"><Link to="/plan">This week's plan</Link></Button>
       </div>
+      <DailySpark />
       <section aria-label="Your week" className="rounded-xl border bg-card p-6">
         <div className="flex items-end justify-between gap-3">
           <div><p className="font-mono text-xs uppercase tracking-widest text-primary">Your week</p><h2 className="mt-1 text-2xl font-semibold">{week.filter((d) => d.active).length} of 7 days practised</h2></div>

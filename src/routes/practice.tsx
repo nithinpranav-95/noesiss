@@ -281,7 +281,8 @@ function ProblemLab() {
         <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Challenge {challengeIndex + 1} of {challenges.length} · {challenge.title}</p>
         <div className="flex items-center gap-3">{mode === "guided" && <p className="text-sm text-muted-foreground">{correct} sound so far</p>}
           {!hasVisualCase(challenge.id, challenge.scenario) && <Button size="sm" variant="ghost" onClick={() => void newChallenge(false, { id: VISUAL_CASE_ID })} disabled={generating}><Play className="h-4 w-4" />Try visual case</Button>}
-          <Button size="sm" variant="outline" onClick={() => void newChallenge()} disabled={generating}><Sparkles className="h-4 w-4" />{generating ? "Creating…" : "New challenge"}</Button></div>
+          <Button size="sm" variant="outline" onClick={() => void newChallenge()} disabled={generating}><Sparkles className="h-4 w-4" />{generating ? "Creating…" : "New challenge"}</Button>
+          <Button size="sm" variant="ghost" asChild><Link to="/crucible" search={{}}>Test your own idea</Link></Button></div>
       </div>
       <Card className="mb-5"><CardContent className="space-y-4 p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">

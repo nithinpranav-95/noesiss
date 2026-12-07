@@ -186,3 +186,28 @@ export async function reviewStepAnswer(input: { scenario: string; stage: string;
     parse: (v) => StepReviewSchema.parse(v),
   });
 }
+
+const textOnlySchema: JsonSchema = { type: "object", additionalProperties: false, required: ["text"], properties: { text: str } };
+const textOnly = (v: unknown) => z.object({ text: z.string().min(1) }).parse(v).text;
+
+/** Playful sparring: validate one angle, then add one lateral constraint. Never rewrites the idea. */
+export async function sparkReply(input: { prompt: string; idea: string }): Promise<string | null> {
+  return generateJson({
+    name: "spark_reply",
+    system: "You are a playful, sharp-witted creative sparring partner in a daily 5-minute creative thinking app for everyday people. Never rewrite, fix or generate new ideas for the user. First, in one short sentence, name the most original, funny or unexpected angle in their answer, specifically. Then add one surprising what-if constraint or twist question that forces one more leap of lateral thinking. Under 50 words total. Warm, curious, slightly mischievous, zero corporate jargon, no bullet points.",
+    input: `Daily prompt: ${input.prompt}\nUser's raw idea: ${input.idea}`,
+    schema: textOnlySchema,
+    parse: textOnly,
+  });
+}
+
+/** Stress-test interrogator: asks one sharp question for a stage, never supplies answers. */
+export async function crucibleQuestion(input: { idea: string; stage: string; history: { question: string; answer: string }[] }): Promise<string | null> {
+  return generateJson({
+    name: "crucible_question",
+    system: "You stress-test a person's real idea. Ask exactly one sharp, specific question for the named stage, grounded in the details of their idea and earlier answers. Never propose solutions, never write copy, never praise. One or two sentences.",
+    input: `Stage: ${input.stage}\nIdea: ${input.idea}\nEarlier: ${input.history.map((h) => `Q: ${h.question} A: ${h.answer}`).join(" | ") || "none"}`,
+    schema: textOnlySchema,
+    parse: textOnly,
+  });
+}

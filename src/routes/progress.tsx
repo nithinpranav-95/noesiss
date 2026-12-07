@@ -15,6 +15,8 @@ import { computeDashboard } from "@/lib/progress-stats";
 import { pathwayLabel } from "@/lib/pathways";
 import { computeMastery, masteryModels } from "@/lib/reasoning-loop";
 import { frameworks } from "@/lib/mock-data";
+import { IdeaVault } from "@/components/app/IdeaVault";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export const Route = createFileRoute("/progress")({ head: () => meta("Progress", "Problem-solving skill trends, streaks, techniques practised and weak spots."), component: ProgressPage });
 
@@ -33,6 +35,8 @@ function ProgressPage() {
   return (
     <div className="space-y-6">
       <PageHeader eyebrow="Progress" title="Your problem-solving dashboard" description="Every completed Problem Lab challenge and investigation game on this device is saved here." />
+      <Tabs defaultValue="progress"><TabsList><TabsTrigger value="progress">Cognitive progress</TabsTrigger><TabsTrigger value="vault">Idea Vault</TabsTrigger></TabsList>
+      <TabsContent value="progress" className="space-y-6">
       {(!learnerId || isLoading) ? <p role="status" className="text-muted-foreground">Loading your progress…</p> : data?.error ? <p className="text-muted-foreground">{data.error}</p> : d.total === 0 ? (
         <Card><CardContent className="p-8 text-center">
           <h2 className="text-2xl font-semibold">No sessions yet</h2>
@@ -90,6 +94,8 @@ function ProgressPage() {
           </CardContent></Card>
         </div>
       </>)}
+      </TabsContent>
+      <TabsContent value="vault"><IdeaVault /></TabsContent></Tabs>
     </div>
   );
 }

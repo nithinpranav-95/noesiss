@@ -16,15 +16,16 @@ export type Database = {
     Tables: {
       chart_traps: {
         Row: {
-          chart_data: Json
+          chart_data: NonNullable<Json>
           difficulty: number | null
           explanation: string | null
           id: string
           title: string
           trap: string | null
         }
+        ComputedFields: never
         Insert: {
-          chart_data?: Json
+          chart_data?: NonNullable<Json>
           difficulty?: number | null
           explanation?: string | null
           id?: string
@@ -32,7 +33,7 @@ export type Database = {
           trap?: string | null
         }
         Update: {
-          chart_data?: Json
+          chart_data?: NonNullable<Json>
           difficulty?: number | null
           explanation?: string | null
           id?: string
@@ -44,21 +45,22 @@ export type Database = {
       fallacies: {
         Row: {
           definition: string | null
-          examples: Json
+          examples: NonNullable<Json>
           how_to_counter: string | null
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           definition?: string | null
-          examples?: Json
+          examples?: NonNullable<Json>
           how_to_counter?: string | null
           id: string
           name: string
         }
         Update: {
           definition?: string | null
-          examples?: Json
+          examples?: NonNullable<Json>
           how_to_counter?: string | null
           id?: string
           name?: string
@@ -73,6 +75,7 @@ export type Database = {
           session_id: string
           timestamp: string
         }
+        ComputedFields: never
         Insert: {
           fallacy_id?: string | null
           id?: string
@@ -112,6 +115,7 @@ export type Database = {
           id: string
           question: string
         }
+        ComputedFields: never
         Insert: {
           answer?: number | null
           difficulty?: number | null
@@ -137,6 +141,7 @@ export type Database = {
           times_practised: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           framework_id: string
           id?: string
@@ -171,9 +176,10 @@ export type Database = {
           id: string
           name: string
           practice_prompt: string | null
-          steps: Json
+          steps: NonNullable<Json>
           when_to_use: string | null
         }
+        ComputedFields: never
         Insert: {
           analogy?: string | null
           definition?: string | null
@@ -181,7 +187,7 @@ export type Database = {
           id: string
           name: string
           practice_prompt?: string | null
-          steps?: Json
+          steps?: NonNullable<Json>
           when_to_use?: string | null
         }
         Update: {
@@ -191,7 +197,7 @@ export type Database = {
           id?: string
           name?: string
           practice_prompt?: string | null
-          steps?: Json
+          steps?: NonNullable<Json>
           when_to_use?: string | null
         }
         Relationships: []
@@ -205,6 +211,7 @@ export type Database = {
           headline_b: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           correct?: string | null
           difficulty?: number | null
@@ -223,17 +230,55 @@ export type Database = {
         }
         Relationships: []
       }
+      ideas: {
+        Row: {
+          body: string
+          created_at: string
+          crucible: NonNullable<Json>
+          id: string
+          learner_id: string
+          source: string
+          status: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          body?: string
+          created_at?: string
+          crucible?: NonNullable<Json>
+          id?: string
+          learner_id: string
+          source?: string
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          crucible?: NonNullable<Json>
+          id?: string
+          learner_id?: string
+          source?: string
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       mysteries: {
         Row: {
-          clues: Json
+          clues: NonNullable<Json>
           difficulty: number | null
           id: string
           scenario: string | null
           solution: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
-          clues?: Json
+          clues?: NonNullable<Json>
           difficulty?: number | null
           id?: string
           scenario?: string | null
@@ -241,7 +286,7 @@ export type Database = {
           title: string
         }
         Update: {
-          clues?: Json
+          clues?: NonNullable<Json>
           difficulty?: number | null
           id?: string
           scenario?: string | null
@@ -253,7 +298,7 @@ export type Database = {
       practice_sessions: {
         Row: {
           activity_type: string
-          answers: Json
+          answers: NonNullable<Json>
           created_at: string
           duration_seconds: number
           feedback: Json | null
@@ -266,9 +311,10 @@ export type Database = {
           score: number
           techniques: string[]
         }
+        ComputedFields: never
         Insert: {
           activity_type: string
-          answers?: Json
+          answers?: NonNullable<Json>
           created_at?: string
           duration_seconds?: number
           feedback?: Json | null
@@ -283,7 +329,7 @@ export type Database = {
         }
         Update: {
           activity_type?: string
-          answers?: Json
+          answers?: NonNullable<Json>
           created_at?: string
           duration_seconds?: number
           feedback?: Json | null
@@ -310,6 +356,7 @@ export type Database = {
           step_index: number
           technique: string | null
         }
+        ComputedFields: never
         Insert: {
           answer?: string
           created_at?: string
@@ -354,6 +401,7 @@ export type Database = {
           overall: number
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           adaptability?: number | null
           clarity?: number | null
@@ -397,6 +445,7 @@ export type Database = {
           overall: number | null
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           adaptability?: number | null
           clarity?: number | null
@@ -436,9 +485,10 @@ export type Database = {
           started_at: string
           sub_type: string | null
           topic_id: string | null
-          transcript: Json
+          transcript: NonNullable<Json>
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           difficulty?: number | null
           ended_at?: string | null
@@ -447,7 +497,7 @@ export type Database = {
           started_at?: string
           sub_type?: string | null
           topic_id?: string | null
-          transcript?: Json
+          transcript?: NonNullable<Json>
           user_id: string
         }
         Update: {
@@ -458,7 +508,7 @@ export type Database = {
           started_at?: string
           sub_type?: string | null
           topic_id?: string | null
-          transcript?: Json
+          transcript?: NonNullable<Json>
           user_id?: string
         }
         Relationships: [
@@ -478,6 +528,7 @@ export type Database = {
           id: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           difficulty?: number | null
@@ -501,6 +552,7 @@ export type Database = {
           technique: string
           times_practised: number
         }
+        ComputedFields: never
         Insert: {
           average_score?: number
           id?: string
@@ -527,6 +579,7 @@ export type Database = {
           longest_streak: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           current_streak?: number
           last_active_date?: string | null
@@ -549,6 +602,7 @@ export type Database = {
           id: string
           name: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id: string
@@ -570,6 +624,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           ref_id: string

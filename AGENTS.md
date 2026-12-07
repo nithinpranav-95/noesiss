@@ -50,3 +50,4 @@ use the editor.
 - Core games (balance, jugs, monty-hall) end in the 5-part `ReasoningBridge`, save to Progress via `useGameSave`, and pair with a library lab; content, pairings, process dimensions and mastery rules live in `src/lib/reasoning-loop.ts`. Why: game → bridge → applied lab is the product's core loop, defined in one tested place.
 
 - Home owns fresh/resumed Problem Lab entry; Games owns the daily game → bridge → lab workout presentation. Why: separate direct problem solving from the game-based practice routine.
+- Idea Vault rows (`ideas`) are keyed by learner_id and accessed only via `src/lib/ideas.functions.ts` (service role); status rules live in `src/lib/ideas.ts`. Why: same no-sign-in model as practice history.

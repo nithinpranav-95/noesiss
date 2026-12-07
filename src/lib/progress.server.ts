@@ -13,8 +13,8 @@ export async function saveSession(input: SaveSessionInput) {
   const db = supabaseAdmin;
   const { data: session, error } = await db.from("practice_sessions").insert({
     learner_id: input.learnerId, activity_type: input.activityType, item_id: input.itemId, item_title: input.itemTitle,
-    pathway: input.pathway, mode: input.mode, answers: input.answers as unknown as Json, score: input.score,
-    techniques: input.techniques, duration_seconds: input.durationSeconds, feedback: (input.feedback ?? null) as Json,
+    pathway: input.pathway, mode: input.mode, answers: input.answers as unknown as NonNullable<Json>, score: input.score,
+    techniques: input.techniques, duration_seconds: input.durationSeconds, feedback: (input.feedback ?? null) as NonNullable<Json>,
   }).select("id").single();
   if (error || !session) { console.error("save session failed", error?.message); return { ok: false as const }; }
 
